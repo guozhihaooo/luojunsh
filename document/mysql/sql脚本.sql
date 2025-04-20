@@ -14,6 +14,7 @@ CREATE TABLE users (
     modifier VARCHAR(255) COMMENT '修改人',
     modify_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间'
 ) COMMENT '用户信息表';
+
 -- 插入超级管理员用户信息
 INSERT INTO `users` (`id`, `username`, `nickname`, `password`, `phone`, `sex`, `id_card`, `status`, `creator`, `create_time`, `modifier`, `modify_time`) VALUES (1, '管理员', 'admin', 'e10adc3949ba59abbe56e057f20f883e', '13812312312', '1', '110101199001010047', 1, '1', '2021-05-10 02:24:09', '1', '2021-05-06 17:20:07');
 
