@@ -1,7 +1,7 @@
 // 查询列表接口
-const getCategoryPage = (params) => {
+const getCategoryList = (params) => {
   return $axios({
-    url: '/category/page',
+    url: '/product_category/list',
     method: 'get',
     params
   })
@@ -10,7 +10,7 @@ const getCategoryPage = (params) => {
 // 编辑页面反查详情接口
 const queryCategoryById = (id) => {
   return $axios({
-    url: `/category/${id}`,
+    url: `/product_category/${id}`,
     method: 'get'
   })
 }
@@ -25,19 +25,27 @@ const deleCategory = (ids) => {
 }
 
 // 修改接口
-const editCategory = (params) => {
+const editProductCategory = (params) => {
   return $axios({
-    url: '/category',
+    url: '/product_category/edit',
     method: 'put',
     data: { ...params }
   })
 }
 
 // 新增接口
-const addCategory = (params) => {
+const addProductCategory = (params) => {
   return $axios({
-    url: '/category',
+    url: '/product_category/add',
     method: 'post',
     data: { ...params }
+  })
+}
+
+// 一级下拉接口
+const getSelectList = (number) => {
+  return $axios({
+    url: `/product_category/select/${number}`,
+    method: 'get'
   })
 }

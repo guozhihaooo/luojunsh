@@ -47,11 +47,11 @@
         class="tableBox"
       >
         <el-table-column
-          prop="name"
+          prop="username"
           label="员工姓名"
         ></el-table-column>
         <el-table-column
-          prop="username"
+          prop="nickname"
           label="账号"
         ></el-table-column>
         <el-table-column
@@ -77,6 +77,15 @@
               :class="{notAdmin:user !== 'admin'}"
             >
               编辑
+            </el-button>
+            <el-button
+                    type="text"
+                    size="small"
+                    class="blueBug"
+                    @click="delMemberHandle(scope.row.id)"
+                    :class="{notAdmin:user !== 'admin'}"
+            >
+              删除
             </el-button>
             <el-button
               type="text"
@@ -156,16 +165,45 @@
             if (st === 'add'){
               window.parent.menuHandle({
                 id: '2',
-                url: '/backend/page/member/add.html',
+                url: '/backend/page/user/add.html',
                 name: '添加员工'
               },true)
             } else {
               window.parent.menuHandle({
                 id: '2',
-                url: '/backend/page/member/add.html?id='+st,
+                url: '/backend/page/user/add.html?id='+st,
                 name: '修改员工'
               },true)
             }
+          },
+          //删除用户
+          delMemberHandle(id){
+            this.$confirm('是否删除该用户?', '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              const params = {
+                id: id,
+                isDeleted: 1
+              }
+              editEmployee(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('员工信息删除成功！')
+                  this.init();
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }).catch(() => {
+              this.$message({
+                type: 'info',
+                message: '已取消删除'
+              });
+            });
+
           },
           //状态修改
           statusHandle (row) {

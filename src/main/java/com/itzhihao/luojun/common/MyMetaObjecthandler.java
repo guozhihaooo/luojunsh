@@ -18,16 +18,16 @@ public class MyMetaObjecthandler implements MetaObjectHandler {
         log.info(metaObject.toString());
         log.info("公共字段填充【insert】");
         metaObject.setValue("createTime", LocalDateTime.now());
-        metaObject.setValue("updateTime", LocalDateTime.now());
-        metaObject.setValue("createUser", BaseContext.getCurrentId());
-        metaObject.setValue("updateUser", BaseContext.getCurrentId());
+        metaObject.setValue("modifyTime", LocalDateTime.now());
+        metaObject.setValue("creator", BaseContext.getCurrentId());
+        metaObject.setValue("modifier", BaseContext.getCurrentId());
     }
 
     @Override
     public void updateFill(MetaObject metaObject) {
         log.info(metaObject.toString());
         log.info("公共字段填充【update】");
-        metaObject.setValue("updateTime", LocalDateTime.now());
-        metaObject.setValue("updateUser", BaseContext.getCurrentId());
+        metaObject.setValue("modifyTime", LocalDateTime.now());
+        metaObject.setValue("modifier", BaseContext.getCurrentId());
     }
 }

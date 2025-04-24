@@ -83,6 +83,7 @@ public class UsersController {
         //构造条件构造器
         LambdaQueryWrapper<Users> queryWrapper = new LambdaQueryWrapper();
         //添加过滤条件
+        queryWrapper.eq(Users::getIsDeleted,0);
         queryWrapper.like(StringUtils.isNotEmpty(name), Users::getUsername,name);
         //添加排序条件
         queryWrapper.orderByDesc(Users::getModifyTime);
