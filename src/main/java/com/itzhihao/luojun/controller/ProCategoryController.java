@@ -1,11 +1,13 @@
 package com.itzhihao.luojun.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.itzhihao.luojun.common.R;
 import com.itzhihao.luojun.dto.ProCategoryDto;
 import com.itzhihao.luojun.entity.ProductCategory;
 import com.itzhihao.luojun.service.ProCategoryService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +35,7 @@ public class ProCategoryController {
         LambdaQueryWrapper<ProductCategory> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(ProductCategory::getCategoryLevel,1);
         queryWrapper.eq(ProductCategory::getIsDeleted,0);
-        queryWrapper.orderByDesc(ProductCategory::getSortValue);
+        queryWrapper.orderByAsc(ProductCategory::getSortValue);
         List<ProductCategory> list = proCategoryService.list(queryWrapper);
         //将实体类数据转到dto
         List<ProCategoryDto> proCategoryDTO = list.stream().map((item) -> {
@@ -42,13 +44,42 @@ public class ProCategoryController {
             LambdaQueryWrapper<ProductCategory> queryWrapperTwo = new LambdaQueryWrapper<>();
             queryWrapperTwo.eq(ProductCategory::getParentId,item.getId());
             queryWrapperTwo.eq(ProductCategory::getIsDeleted,0);
-            queryWrapperTwo.orderByDesc(ProductCategory::getSortValue);
+            queryWrapperTwo.orderByAsc(ProductCategory::getSortValue);
             List<ProductCategory> listTwo = proCategoryService.list(queryWrapperTwo);
             proCategoryDto.setChildren(listTwo);
             return proCategoryDto;
 
         }).collect(Collectors.toList());
         return R.success(proCategoryDTO);
+    }
+
+    /**
+     * 获取产品分类分页数据
+     * @param page
+     * @param pageSize
+     * @param name
+     * @param proId
+     * @return
+     */
+    @GetMapping("/page")
+    public R<Page> page(int page, int pageSize, String name,String proId) {
+        log.info("page = {},pageSize = {},name = {}" ,page,pageSize,name);
+        //构造分页构造器
+        Page pageInfo = new Page<>(page,pageSize);
+        //构建条件构造器
+        LambdaQueryWrapper<ProductCategory> queryWrapper = new LambdaQueryWrapper<>();
+        //getParentId等于null
+        if(!StringUtils.isNotEmpty(proId)){
+            queryWrapper.isNull(ProductCategory::getParentId);
+        }else {
+            queryWrapper.eq(ProductCategory::getParentId, proId);
+        }
+        queryWrapper.eq(ProductCategory::getIsDeleted,0);
+        queryWrapper.like(StringUtils.isNotEmpty(name),ProductCategory::getCategoryName,name);
+        queryWrapper.orderByAsc(ProductCategory::getSortValue);
+        Page page1 = proCategoryService.page(pageInfo, queryWrapper);
+
+        return R.success(page1);
     }
     /**
      * 产品分类下拉列表

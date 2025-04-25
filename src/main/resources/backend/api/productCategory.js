@@ -1,7 +1,15 @@
-// 查询列表接口
+// 查询树结构输接口
 const getCategoryList = (params) => {
   return $axios({
     url: '/product_category/list',
+    method: 'get',
+    params
+  })
+}
+//查询产品列表数据接口
+const getProductCategoryList = (params) => {
+  return $axios({
+    url: '/product_category/page',
     method: 'get',
     params
   })
