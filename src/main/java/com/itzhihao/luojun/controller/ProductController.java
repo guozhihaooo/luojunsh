@@ -53,7 +53,7 @@ public class ProductController {
      */
     @PostMapping("/add")
     public R<String> save(@RequestBody Product model) {
-        log.info("新增入参 = {}",model);
+        log.info("新增入参数据 = {}",model);
         productService.save(model);
         return R.success("新增产品成功");
     }
