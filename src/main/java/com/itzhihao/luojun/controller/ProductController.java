@@ -3,14 +3,19 @@ package com.itzhihao.luojun.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.itzhihao.luojun.common.R;
+import com.itzhihao.luojun.dto.ProductDto;
 import com.itzhihao.luojun.entity.Product;
 import com.itzhihao.luojun.entity.ProductCategory;
 import com.itzhihao.luojun.service.ProCategoryService;
 import com.itzhihao.luojun.service.ProductService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @RestController
@@ -31,19 +36,34 @@ public class ProductController {
         Page pageInfo = new Page<>(page,pageSize);
         //构造条件构造器
         LambdaQueryWrapper<Product> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(Product::getId,Product::getProductMainImage,Product::getProductName,Product::getProductCategoryId,Product::getProductModel,Product::getManufacturerNature,Product::getProductDetail,Product::getProStatus);
         queryWrapper.eq(Product::getIsDeleted,0);
         queryWrapper.like(StringUtils.isNotEmpty(name),Product::getProductName,name);
         queryWrapper.eq(StringUtils.isNotEmpty(proId),Product::getProductCategoryId,proId);
         queryWrapper.orderByDesc(Product::getCreateTime);
-        Page<Product> page1 = productService.page(pageInfo, queryWrapper);
-        //查询出产品关联分类名称
-        for (Object record : page1.getRecords()) {
-            Long id  = ((Product) record).getProductCategoryId();
-            ProductCategory byId = proCategoryService.getById(id);
-            ((Product) record).setProductCategoryName(byId.getCategoryName());
-        }
+        Page page1 = productService.page(pageInfo, queryWrapper);
+        Page<ProductDto> page2 = new Page<>();
+        List<ProductDto> dtoList = (List<ProductDto>) page1.getRecords().stream()
+                .map(product -> {
+                    ProductDto productDto = new ProductDto();
+                    BeanUtils.copyProperties(product,productDto);
+                    return productDto;
+                }).collect(Collectors.toList());
 
-        return R.success(page1);
+
+        //查询出产品关联分类名称
+        for (ProductDto record : dtoList) {
+            Long id  = record.getProductCategoryId();
+            ProductCategory byId = proCategoryService.getById(id);
+            if(byId != null) {
+                record.setProductCategoryName(byId.getCategoryName());
+            }
+        }
+        //将page1中的数据拷贝到page2中
+        page2.setRecords(dtoList);
+        page2.setTotal(page1.getTotal());
+
+        return R.success(page2);
     }
 
     /**

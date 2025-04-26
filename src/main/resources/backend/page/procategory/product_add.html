@@ -21,31 +21,32 @@
             label-width="180px"
             class="demo-ruleForm"
     >
-      <el-form-item label="类别名称:" prop="categoryName">
-        <el-input v-model="ruleForm.categoryName" placeholder="请输入名称" maxlength="20"/>
+      <el-form-item label="产品主图:" class="uploadImg">
+        <el-upload
+                class="avatar-uploader"
+                action="/common/upload"
+                :show-file-list="false"
+                :on-success="handleAvatarSuccess"
+                :on-change="onChange"
+                ref="upload"
+        >
+          <img v-if="imageUrl" :src="imageUrl" class="avatar"></img>
+          <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+        </el-upload>
       </el-form-item>
-      <el-form-item label="类别描述:" prop="categoryDescription">
+      <el-form-item label="产品名称:" prop="productName">
+        <el-input v-model="ruleForm.productName" placeholder="请输入名称" maxlength="20"/>
+      </el-form-item>
+      <el-form-item label="产品描述:" prop="productDescription">
         <el-input
-                v-model="ruleForm.categoryDescription"
-                placeholder="请输入类别描述"
-                maxlength="20"
+                v-model="ruleForm.productDescription"
+                placeholder="请输入产品描述"
+                maxlength="100"
         />
       </el-form-item>
 
-      <el-form-item label="分类级别:" prop="categoryLevel">
-        <el-select  v-model="ruleForm.categoryLevel" clearable placeholder="请选择分类"
-                    @change="chick()">
-          <el-option
-                  v-for="item in options"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value">
-          </el-option>
-        </el-select>
-      </el-form-item>
-
-      <el-form-item label="上级分类:" prop="parentId" v-if="isShow">
-        <el-select  v-model="ruleForm.parentId" clearable placeholder="请选择一级产品">
+      <el-form-item label="产品类别:" prop="productCategoryId">
+        <el-select  v-model="ruleForm.productCategoryId" clearable placeholder="请选择产品类别">
           <el-option
                   v-for="item in seleteDate"
                   :key="item.value"
@@ -54,10 +55,24 @@
           </el-option>
         </el-select>
       </el-form-item>
+      <el-form-item label="产品型号:" prop="productModel">
+        <el-input
+                v-model="ruleForm.productModel"
+                placeholder="请输入产品型号"
+                maxlength="100"
+        />
+      </el-form-item>
+      <el-form-item label="产品性质:" prop="manufacturerNature">
+        <el-input
+                v-model="ruleForm.manufacturerNature"
+                placeholder="请输入产品性质"
+                maxlength="50"
+        />
+      </el-form-item>
 
-      <el-form-item label="状态:" prop="categoryStatus">
+      <el-form-item label="上架状态:" prop="proStatus">
         <el-switch
-                v-model="ruleForm.categoryStatus"
+                v-model="ruleForm.proStatus"
                 active-color="#13ce66"
                 inactive-color="#ff4949"
                 active-value="1"
@@ -65,8 +80,9 @@
         >
         </el-switch>
       </el-form-item>
-      <el-form-item label="排序号:" prop="sortValue">
-        <el-input-number  style="width: auto" v-model="ruleForm.sortValue" :min="1" :max="1000"></el-input-number>
+      <el-form-item label="产品详情:" >
+        <textarea name="editor" id="editor"></textarea>
+
       </el-form-item>
       <div class="subBox address">
         <el-form-item>
@@ -99,9 +115,13 @@
 <!-- 引入axios -->
 <script src="../../plugins/axios/axios.min.js"></script>
 <script src="../../js/request.js"></script>
-<script src="../../api/productCategory.js"></script>
+<script src="../../api/product.js"></script>
 <script src="../../js/validate.js"></script>
 <script src="../../js/index.js"></script>
+<!-- 引入CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<!-- 引入 CKEditor 5 -->
+<!--<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>-->
 <script>
   new Vue({
     el: '#member-add-app',
@@ -109,18 +129,21 @@
       return {
         id: '',
         actionType : '',
+        imageUrl: '',
         seleteDate:[],
         //控制选择上级分类是否显示
         isShow:false,
         //分类级别
         options:[{label:"一级分类",value:1},{label:"二级分类",value:2}],
         ruleForm : {
-          sortValue:1,
-          categoryName:'',
-          categoryDescription:'',
-          categoryLevel:1,
-          categoryStatus:'1',
-          parentId: ''
+          productMainImage:'',
+          productName:'',
+          productDescription:'',
+          productCategoryId:'',
+          productModel:'',
+          manufacturerNature:'',
+          proStatus:'1',
+
         }
       }
     },
@@ -150,16 +173,29 @@
       this.getSeleteList();
     },
     mounted() {
+       CKEDITOR.replace('editor');
+      CKEDITOR.config.versionCheck = false;
+      // ClassicEditor
+      //         .create(document.querySelector('#editor'))
+      //         .then(editor => {
+      //           console.log('Editor is ready', editor);
+      //         })
+      //         .catch(error => {
+      //           console.error('Error:', error);
+      //         });
     },
+
     methods: {
       //获取详情
       async init () {
-        queryCategoryById(this.id).then(res => {
+        queryProductById(this.id).then(res => {
           console.log(res)
           if (String(res.code) === '1') {
             console.log(res.data)
             this.ruleForm = res.data
-            this.ruleForm.categoryStatus = String(this.ruleForm.categoryStatus)
+            this.ruleForm.proStatus = String(this.ruleForm.proStatus)
+            this.imageUrl = `/common/download?name=${res.data.productMainImage}`
+            CKEDITOR.instances.editor.setData(res.data.productDetail)
           } else {
             this.$message.error(res.msg || '操作失败')
           }
@@ -167,7 +203,7 @@
       },
       //获取一级下拉列表
       getSeleteList(){
-        getSelectList(1).then(res => {
+        getSelectList(2).then(res => {
           console.log(res)
           debugger;
           this.seleteDate = [];
@@ -181,16 +217,19 @@
       },
       //保存/修改
       submitForm (formName, st) {
+        var editorContent = CKEDITOR.instances.editor.getData();
+        debugger;
         this.$refs[formName].validate((valid) => {
           if (valid){
             //新增
             if (this.actionType === 'add'){
               const params = {
-                ...this.ruleForm
+                ...this.ruleForm,
+                productDetail:editorContent
               }
-              addProductCategory(params).then(res => {
+              addProduct(params).then(res => {
                 if (res.code === 1) {
-                  this.$message.success('产品类别添加成功！')
+                  this.$message.success('产品添加成功！')
                   if (!st) {
                     this.goBack()
                   } else {
@@ -215,11 +254,12 @@
               debugger;
               //修改
               const params = {
-                ...this.ruleForm
+                ...this.ruleForm,
+                productDetail:editorContent
               }
-              editProductCategory(params).then(res => {
+              editProduct(params).then(res => {
                 if (res.code === 1) {
-                  this.$message.success('产品类别信息修改成功！')
+                  this.$message.success('产品信息修改成功！')
                   this.goBack()
                 } else {
                   this.$message.error(res.msg || '操作失败')
@@ -241,6 +281,33 @@
         }else{
           this.isShow = false;
           this.ruleForm.parentId = '';
+        }
+      },
+      //请求上传图片接口
+      handleAvatarSuccess (response, file, fileList) {
+        // this.imageUrl = response.data
+        if(response.code === 0 && response.msg === '未登录'){
+          window.top.location.href = '/backend/page/login/login.html'
+        }else{
+          this.imageUrl = `/common/download?name=${response.data}`
+          this.ruleForm.productMainImage = response.data
+        }
+      },
+      //验证图片格式
+      onChange (file) {
+        if(file){
+          const suffix = file.name.split('.')[1]
+          const size = file.size / 1024 / 1024 < 2
+          if(['png','jpeg','jpg'].indexOf(suffix) < 0){
+            this.$message.error('上传图片只支持 png、jpeg、jpg 格式！')
+            this.$refs.upload.clearFiles()
+            return false
+          }
+          if(!size){
+            this.$message.error('上传文件大小不能超过 2MB!')
+            return false
+          }
+          return file
         }
       },
       goBack(){

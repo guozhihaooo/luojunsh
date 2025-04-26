@@ -21,7 +21,6 @@ public class Product implements Serializable {
     private String productDescription;
 
     private Long productCategoryId;
-    private String productCategoryName;
 
     private String productModel;
 
@@ -34,18 +33,14 @@ public class Product implements Serializable {
     private Integer isDeleted = 0;
 
     @TableField(fill = FieldFill.INSERT)
-
-    private String creator;
+    private Long creator;
 
     @TableField(fill = FieldFill.INSERT)
-
     private LocalDateTime createTime;
 
     @TableField(fill = FieldFill.INSERT_UPDATE)
-
-    private String modifier;
+    private Long modifier;
 
     @TableField(fill = FieldFill.INSERT_UPDATE)
-
     private LocalDateTime modifyTime;
 }

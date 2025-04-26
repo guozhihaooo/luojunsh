@@ -19,13 +19,13 @@
       >
         <el-button
           type="primary"
-          class="continue"
           @click="addClass('add')"
         >
           + 新增产品分类
         </el-button>
         <el-button
           type="primary"
+          class="continue"
           @click="reset('reset')"
         >
           重置
@@ -35,15 +35,24 @@
                 placeholder="请输入搜索名称"
                 style="width: 250px;margin-left: 150px"
                 clearable
-                @keyup.enter.native="getPageList"
+                @keyup.enter.native="getList"
         >
           <i
                   slot="prefix"
                   class="el-input__icon el-icon-search"
                   style="cursor: pointer"
-                  @click="getPageList"
+                  @click="getList"
           ></i>
         </el-input>
+        <el-button
+                style="margin-left: 880px"
+                v-if="!state"
+                type="primary"
+                @click="addProClass('add')"
+        >
+          + 新增产品
+        </el-button>
+
       </div>
       <div style="display: flex">
         <el-tree style="width: 30%" :data="data" :props="defaultProps" @node-click="handleNodeClick">
@@ -74,7 +83,7 @@
         <div style="width: 100%">
           <!--产品类别子表-->
           <el-table
-                  v-if="state"
+                  v-show="state"
                   :data="tableData"
                   stripe
                   class="tableBox"
@@ -120,7 +129,6 @@
                         size="small"
                         class="blueBug"
                         @click="addClass(scope.row.id)"
-                        :class="{notAdmin:user !== 'admin'}"
                 >
                   编辑
                 </el-button>
@@ -129,7 +137,6 @@
                         size="small"
                         class="blueBug"
                         @click="delMemberHandle(scope.row.id)"
-                        :class="{notAdmin:user !== 'admin'}"
                 >
                   删除
                 </el-button>
@@ -139,7 +146,7 @@
           </el-table>
           <!--产品子表-->
           <el-table
-                  v-if="!state"
+                  v-show="!state"
                   :data="proTableData"
                   stripe
                   class="tableBox"
@@ -148,12 +155,19 @@
                     prop="productName"
                     label="产品名称"
             ></el-table-column>
-            <el-table-column  prop="productCategoryName" label="产品类别">
-            </el-table-column>
             <el-table-column
-                    prop="productMainImage"
-                    label="产品主图"
+                    prop="productCategoryName"
+                    label="产品类别"
             ></el-table-column>
+            <el-table-column prop="image" label="产品主图"  align="center">
+              <template slot-scope="{ row }">
+                <el-image style="width: auto; height: 40px; border:none;cursor: pointer;" :src="getImage(row.productMainImage)" :preview-src-list="[ `/common/download?name=${row.productMainImage}` ]" >
+                  <div slot="error" class="image-slot">
+                    <img src="./../../images/noImg.png"  style="width: auto; height: 40px; border:none;" >
+                  </div>
+                </el-image>
+              </template>
+            </el-table-column>
             <el-table-column
                     prop="productModel"
                     label="产品型号"
@@ -170,31 +184,18 @@
             >
               <template slot-scope="scope">
                 <el-button
-                        v-if="scope.row.categoryStatus == 0"
                         type="text"
                         size="small"
                         class="blueBug"
-                        @click="addMemberHandle(scope.row.id)"
-                        :class="{notAdmin:user !== 'admin'}"
+                        @click="statusHandleTow(scope.row)"
                 >
-                  启用
-                </el-button>
-                <el-button
-                        v-if="scope.row.categoryStatus == 1"
-                        type="text"
-                        size="small"
-                        class="blueBug"
-                        @click="addMemberHandle(scope.row.id)"
-                        :class="{notAdmin:user !== 'admin'}"
-                >
-                  禁用
+                  {{ scope.row.proStatus == '1' ? '下架' : '上架' }}
                 </el-button>
                 <el-button
                         type="text"
                         size="small"
                         class="blueBug"
-                        @click="addMemberHandle(scope.row.id)"
-                        :class="{notAdmin:user !== 'admin'}"
+                        @click="addProClass(scope.row.id)"
                 >
                   编辑
                 </el-button>
@@ -202,20 +203,11 @@
                         type="text"
                         size="small"
                         class="blueBug"
-                        @click="delMemberHandle(scope.row.id)"
-                        :class="{notAdmin:user !== 'admin'}"
+                        @click="delProduct(scope.row.id)"
                 >
                   删除
                 </el-button>
-                <el-button
-                        type="text"
-                        size="small"
-                        class="delBut non"
-                        @click="statusHandle(scope.row)"
-                        v-if="user === 'admin'"
-                >
-                  {{ scope.row.status == '1' ? '禁用' : '启用' }}
-                </el-button>
+
               </template>
             </el-table-column>
           </el-table>
@@ -284,6 +276,7 @@
     <script src="../../plugins/axios/axios.min.js"></script>
     <script src="../../js/request.js"></script>
     <script src="../../api/productCategory.js"></script>
+<!--    <script src="../../api/product.js"></script>-->
     <script>
       new Vue({
         el: '#category-app',
@@ -348,20 +341,53 @@
               this.counts = res.data.total;
             })
           },
-           // 添加
+          //搜索刷新页面
+          getList(){
+            this.getPageList();
+            this.getProPageList();
+          },
+          //获取产品列表
+          getProPageList(){
+            getProductList({
+              page: this.page,
+              pageSize: this.pageSize,
+              name: this.name,
+              proId:this.proId
+            }).then(res => {
+              debugger;
+              this.proTableData = res.data.records || [];
+              this.counts = res.data.total;
+            })
+          },
+           // 添加产品类别
           addClass(st) {
-            debugger;
             if (st === 'add'){
               window.parent.menuHandle({
                 id: '3',
-                url: '/backend/page/procategory/product_add.html',
+                url: '/backend/page/procategory/proCategory_add.html',
                 name: '添加分类'
               },true)
             } else {
               window.parent.menuHandle({
-                id: '3  ',
+                id: '3',
+                url: '/backend/page/procategory/proCategory_add.html?id='+st,
+                name: '修改分类'
+              },true)
+            }
+          },
+          //添加产品
+          addProClass(st){
+            if (st === 'add'){
+              window.parent.menuHandle({
+                id: '3',
+                url: '/backend/page/procategory/product_add.html',
+                name: '添加产品'
+              },true)
+            } else {
+              window.parent.menuHandle({
+                id: '3',
                 url: '/backend/page/procategory/product_add.html?id='+st,
-                name: '修改员工'
+                name: '修改产品'
               },true)
             }
           },
@@ -375,17 +401,16 @@
           },
           //树结构点击触发事件
           handleNodeClick(item){
-            debugger;
+            this.proId = item.id;
             if (item.categoryLevel === 1){
               this.state = true;
-              this.proId = item.id;
               this.getPageList();
             }else if(item.categoryLevel === 2){
               this.state = false;
-
+              this.getProPageList();
             }
           },
-          //删除列表数据
+          //删除产品类别列表数据
           delMemberHandle(id){
             this.$confirm('是否删除该分类?', '提示', {
               confirmButtonText: '确定',
@@ -414,6 +439,34 @@
               });
             });
           },
+          //删除产品数据
+          delProduct(id){
+            this.$confirm('是否删除该产品?', '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              const params = {
+                id: id,
+                isDeleted: 1
+              }
+              editProduct(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('产品删除成功！')
+                  this.getProPageList();
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }).catch(() => {
+              this.$message({
+                type: 'info',
+                message: '已取消删除'
+              });
+            });
+          },
           //启用-禁用
           statusHandle(item){
             const t =  item.categoryStatus == 1 ? "禁用" : "启用";
@@ -422,7 +475,6 @@
               cancelButtonText: '取消',
               type: 'warning'
             }).then(() => {
-              debugger;
               const params = {
                 id: item.id,
                 categoryStatus: item.categoryStatus == 1 ? 0 : 1
@@ -444,6 +496,39 @@
                   message: '已取消删除'
                 });
               });
+          },
+          //产品上下架
+          statusHandleTow(item){
+            const t =  item.proStatus == 1 ? "下架" : "上架";
+            this.$confirm('是否'+t+'该分类?', '提示', {
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).then(() => {
+              const params = {
+                id: item.id,
+                proStatus: item.proStatus == 1 ? 0 : 1
+              }
+              editProduct(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('产品分类' + t + '成功！')
+                  this.getProPageList();
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }).catch(() => {
+              this.$message({
+                type: 'info',
+                message: '已取消删除'
+              });
+            });
+          },
+          //获取图片地址
+          getImage (image) {
+            return `/common/download?name=${image}`
           },
           // 关闭弹窗
           handleClose(st) {
