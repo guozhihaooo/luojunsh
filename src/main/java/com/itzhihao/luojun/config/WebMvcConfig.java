@@ -24,6 +24,7 @@ public class WebMvcConfig extends WebMvcConfigurationSupport {
         // 映射根路径到 index 页面
         registry.addResourceHandler("/backend/**").addResourceLocations("classpath:/backend/");
         registry.addResourceHandler("/front/**").addResourceLocations("classpath:/front/");
+        registry.addResourceHandler("/gateway/**").addResourceLocations("classpath:/gateway/");
     }
 
 

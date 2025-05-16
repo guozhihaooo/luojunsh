@@ -34,7 +34,8 @@ public class loginCheckFilter implements Filter {
                 "/employee/logout",
                 "/backend/**",
                 "/front/**",
-                "/common/**"
+                "/common/**",
+                "/gateway/**"
         };
 
 

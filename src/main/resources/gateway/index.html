@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="plugins/element-ui/index.css" />
+  <link rel="stylesheet" href="styles/common.css" />
+  <link rel="stylesheet" href="styles/page.css" />
+  <style>
+    .el-header, .el-footer {
+      /*background-color: #B3C0D1;*/
+      color: #333;
+      text-align: center;
+      line-height: 60px;
+    }
+
+    .el-aside {
+      background-color: #D3DCE6;
+      color: #333;
+      text-align: center;
+      line-height: 200px;
+    }
+
+    .el-main {
+      background-color: #E9EEF3;
+      color: #333;
+      text-align: center;
+      line-height: 160px;
+    }
+
+    body > .el-container {
+      margin-bottom: 40px;
+    }
+
+    .el-container:nth-child(5) .el-aside,
+    .el-container:nth-child(6) .el-aside {
+      line-height: 260px;
+    }
+
+    .el-container:nth-child(7) .el-aside {
+      line-height: 320px;
+    }
+    .label_home{
+      background-color: #4ba4ff;
+      color: aliceblue;
+      text-align: left;
+      padding-left: 5%;
+    }
+    .menu-container {
+       display: flex;
+       justify-content: center;
+     }
+
+    .el-menu-demo {
+      width: auto; /* 让菜单宽度自适应内容 */
+    }
+    .el-menu-item{
+      font-size: 20px;
+    }
+    .el-menu.el-menu--horizontal {
+      border-bottom: solid 0px #e6e6e6;
+    }
+    .el-menu--horizontal>.el-menu-item {
+      float: left;
+      height: 60px;
+      line-height: 60px;
+      margin: 0px 40px;
+      border-bottom: 2px solid transparent;
+      color: #666666;
+    }
+    .home_de1{
+      display: flex;
+      justify-content: right;
+      align-items: center;
+      font-size: 20px;
+      margin-right: 20px;
+      width: 50%;
+    }
+  </style>
+</head>
+<body>
+<div id="combo-app">
+  <el-container>
+    <el-header height="250px" style="padding:0px">
+      <div class="label_home">欢迎进入上海洛钧公司官网!</div>
+      <div style="height: 100px;text-align: left;display: flex">
+        <div style="width: 50%;">
+          <img src="images/login/homeLogin.jpg" alt="" style="width: 100%; height: 120px" />
+        </div>
+        <div class="home_de1">
+          <span>联系电话:</span>
+          <span style="font-size: 30px;color: #0075c1">18674686709</span>
+          <el-input
+                v-model="input"
+                suffix-icon = "el-icon-search"
+                placeholder="请输入产品关键字"
+                style="width: 250px;margin-left: 30px"
+                clearable
+                @keyup.enter.native="handleQuery"
+        >
+        </div>
+        <div>
+
+        </div>
+      </div>
+      <div class="menu-container">
+        <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
+          <el-menu-item index="1">网站首页</el-menu-item>
+          <el-menu-item index="2">产品中心</el-menu-item>
+          <el-menu-item index="3" >新闻中心</el-menu-item>
+          <el-menu-item index="4">技术文章</el-menu-item>
+          <el-menu-item index="5">荣誉资质</el-menu-item>
+          <el-menu-item index="6">在线留言</el-menu-item>
+          <el-menu-item index="7">关于我们</el-menu-item>
+          <el-menu-item index="8">联系我们</el-menu-item>
+        </el-menu>
+      </div>
+      <el-divider></el-divider>
+
+    </el-header>
+    <el-main>
+      <iframe
+              id="cIframe"
+              class="c_iframe"
+              name="cIframe"
+              :src="iframeUrl"
+              width="100%"
+              height="auto"
+              frameborder="0"
+              v-show="!loading"
+      ></iframe>
+    </el-main>
+    <el-footer>Footer</el-footer>
+  </el-container>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="plugins/axios/axios.min.js"></script>
+<script src="js/request.js"></script>
+<script src="api/document.js"></script>
+<script>
+  new Vue({
+    el: '#combo-app',
+    data() {
+      return {
+        input: '',
+        counts: 0,
+        page: 1,
+        iframeUrl:'page/product.html',
+        pageSize: 10,
+        tableData : [],
+        dishState : '',
+        checkList: [],
+        // loading: true,
+        // timer: null
+      }
+    },
+    computed: {},
+    created() {
+      this.init()
+    },
+    mounted() {
+    },
+    methods: {
+      async init () {
+        const params = {
+          page: this.page,
+          pageSize: this.pageSize,
+          name: this.input ? this.input : undefined
+        }
+        await getDocumentPage(params).then(res => {
+          if (String(res.code) === '1') {
+            this.tableData = res.data.records || []
+            this.counts = res.data.total
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err)
+        })
+      },
+      getImage (image) {
+        return `/common/download?name=${image}`
+      },
+      handleQuery() {
+        this.page = 1;
+        this.init();
+      },
+
+      // 删除
+      deleteHandle (type, id) {
+        this.$confirm('是否删除该文档?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          const params = {
+            id: id,
+            isDeleted: 1
+          }
+          editDocument(params).then(res => {
+            if (res.code === 1) {
+              this.$message.success('文档删除成功！')
+              this.init();
+            } else {
+              this.$message.error(res.msg || '操作失败')
+            }
+          }).catch(err => {
+            this.$message.error('请求出错了：' + err)
+          })
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });
+        });
+      },
+      //导航栏选择页面
+      handleSelect(val){
+        debugger
+        if(val === "1"){
+          this.iframeUrl = 'page/home.html';
+        }else if(val === "2"){
+          this.iframeUrl = 'page/product.html';
+        }
+      },
+
+      // 全部操作
+      handleSelectionChange (val){
+        let checkArr = []
+        val.forEach((n) => {
+          checkArr.push(n.id)
+        })
+        this.checkList = checkArr
+      },
+      handleSizeChange (val) {
+        this.pageSize = val
+        this.init()
+      },
+      handleCurrentChange (val) {
+        this.page = val
+        this.init()
+      }
+    }
+  })
+</script>
+</body>
+</html>
