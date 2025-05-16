@@ -53,6 +53,13 @@
       "font_class": "food",
       "unicode": "e60c",
       "unicode_decimal": 58892
+    },
+    {
+      "icon_id": "1167181",
+      "name": "system",
+      "font_class": "system",
+      "unicode": "e643",
+      "unicode_decimal": 58947
     }
   ]
 }

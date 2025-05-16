@@ -1,4 +1,4 @@
-
+//产品请求配置
 // 获取产品列表
 const getProductList = (params) => {
     return $axios({

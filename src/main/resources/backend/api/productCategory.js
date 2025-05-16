@@ -1,3 +1,4 @@
+//产品类别请求配置
 // 查询树结构输接口
 const getCategoryList = (params) => {
   return $axios({
