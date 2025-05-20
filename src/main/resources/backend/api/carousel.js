@@ -1,3 +1,4 @@
+//轮播图请求接口
 // 查询列表接口
 const getCarouselPage = (params) => {
   return $axios({

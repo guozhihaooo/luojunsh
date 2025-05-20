@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../../styles/common.css" />
+    <link rel="stylesheet" href="../../styles/page.css" />
+    <style>
+        .addBrand-container .avatar {
+            width: 80px;
+            height: 80px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="addBrand-container" id="combo-app">
+    <el-tabs type="border-card">
+        <el-tab-pane>
+            <span slot="label"><i class="el-icon-date"></i>公司信息</span>
+            <div class="container">
+                <el-form
+                        ref="ruleForm"
+                        :model="ruleForm"
+                        :rules="rules"
+                        :inline="false"
+                        label-width="180px"
+                        class="demo-ruleForm"
+                >
+                    <el-form-item label="公司log图片:" class="uploadImg">
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess1"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl1" :src="imageUrl1" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="页面主图:" class="uploadImg">
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess2"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl2" :src="imageUrl2" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="关注二维码:" class="uploadImg">
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess3"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl3" :src="imageUrl3" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="联系电话:" prop="productName">
+                        <el-input v-model="ruleForm.contactPhone" placeholder="请输入联系电话" maxlength="20"/>
+                    </el-form-item>
+
+                    <el-form-item label="公司邮箱:" prop="productName">
+                        <el-input v-model="ruleForm.email" placeholder="请输入邮箱" maxlength="20"/>
+                    </el-form-item>
+
+                    <el-form-item label="公司地址:" prop="productName">
+                        <el-input v-model="ruleForm.address" placeholder="请输入公司地址" maxlength="150"/>
+                    </el-form-item>
+
+                    <el-form-item label="版权信息:" prop="productName">
+                        <el-input v-model="ruleForm.copyrightInfo" placeholder="请输入版权信息" maxlength="100"/>
+                    </el-form-item>
+
+                    <el-form-item label="备案号:" prop="productName">
+                        <el-input v-model="ruleForm.recordNumber" placeholder="请输入备案号" maxlength="100"/>
+                    </el-form-item>
+
+                    <div class="subBox address">
+                        <el-form-item>
+                            <el-button
+                                    type="primary"
+                                    @click="submitForm('ruleForm', false)"
+                            >
+                                保存
+                            </el-button>
+                        </el-form-item>
+                    </div>
+                </el-form>
+            </div>
+        </el-tab-pane>
+        <el-tab-pane>
+            <span slot="label"><i class="el-icon-office-building"></i>关于我们</span>
+            <div>公司介绍：</div>
+                <textarea name="editor" id="editor"></textarea>
+            <div style="align-items: center;text-align: center;margin-top: 20px;">
+                <el-button
+                        type="primary"
+                        @click="submitForm('ruleForm', false)"
+                >
+                    保存
+                </el-button>
+            </div>
+        </el-tab-pane>
+        <el-tab-pane>
+            <span slot="label"><i class="el-icon-tickets"></i>留言列表</span>
+            留言列表
+        </el-tab-pane>
+    </el-tabs>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../../plugins/axios/axios.min.js"></script>
+<script src="../../js/request.js"></script>
+<script src="../../api/system.js"></script>
+<!-- 引入CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+    new Vue({
+        el: '#combo-app',
+        data() {
+            return {
+                imageUrl1:'',
+                imageUrl2:'',
+                imageUrl3:'',
+                input: '',
+                counts: 0,
+                page: 1,
+                pageSize: 10,
+                tableData : [],
+                dishState : '',
+                checkList: [],
+                ruleForm: {
+                    logImg: '',
+                    hostImg: '',
+                    contactPhone:'',
+                    email:'',
+                    address:'',
+                    contactImg:'',
+                    copyrightInfo:'',
+                    recordNumber:'',
+                    aboutUs:'',
+                }
+            }
+        },
+        computed: {},
+        created() {
+            this.init()
+        },
+        mounted() {
+            CKEDITOR.replace('editor');
+            CKEDITOR.config.versionCheck = false;
+        },
+        methods: {
+            async init () {
+                const params = {
+                }
+                await getSystemPage(params).then(res => {
+                    if (String(res.code) === '1') {
+                        this.ruleForm = res.data;
+                        this.imageUrl1 = `/common/download?name=${res.data.logImg}`
+                        this.imageUrl2 = `/common/download?name=${res.data.hostImg}`
+                        this.imageUrl3 = `/common/download?name=${res.data.contactImg}`
+                        CKEDITOR.instances.editor.setData(res.data.aboutUs);
+                    }
+                }).catch(err => {
+                    this.$message.error('请求出错了：' + err)
+                })
+            },
+            //保存/修改
+            submitForm (formName, st) {
+                this.ruleForm.aboutUs = CKEDITOR.instances.editor.getData();
+                debugger;
+                this.$refs[formName].validate((valid) => {
+                    const params = {
+                        ...this.ruleForm,
+                    }
+                    SystemSave(params).then(res => {
+                        if (res.code === 1) {
+                            this.$message.success('公司信息保存成功！')
+                            this.init();
+                        } else {
+                            this.$message.error(res.msg || '操作失败')
+                        }
+                    }).catch(err => {
+                        this.$message.error('请求出错了：' + err)
+                    })
+                })
+            },
+            getImage (image) {
+                return `/common/download?name=${image}`
+            },
+            handleQuery() {
+                this.page = 1;
+                this.init();
+            },
+            //请求上传图片接口
+            handleAvatarSuccess1 (response, file, fileList) {
+                // this.imageUrl = response.data
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl1 = `/common/download?name=${response.data}`
+                    this.ruleForm.logImg = response.data
+                }
+            },
+            handleAvatarSuccess2 (response, file, fileList) {
+                // this.imageUrl = response.data
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl2 = `/common/download?name=${response.data}`
+                    this.ruleForm.hostImg = response.data
+                }
+            },
+            handleAvatarSuccess3 (response, file, fileList) {
+                // this.imageUrl = response.data
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl3 = `/common/download?name=${response.data}`
+                    this.ruleForm.contactImg = response.data
+                }
+            },
+            //验证图片格式
+            onChange (file) {
+                if(file){
+                    const suffix = file.name.split('.')[1]
+                    const size = file.size / 1024 / 1024 < 2
+                    if(['png','jpeg','jpg'].indexOf(suffix) < 0){
+                        this.$message.error('上传图片只支持 png、jpeg、jpg 格式！')
+                        this.$refs.upload.clearFiles()
+                        return false
+                    }
+                    if(!size){
+                        this.$message.error('上传文件大小不能超过 2MB!')
+                        return false
+                    }
+                    return file
+                }
+            },
+
+            // 全部操作
+            handleSelectionChange (val){
+                let checkArr = []
+                val.forEach((n) => {
+                    checkArr.push(n.id)
+                })
+                this.checkList = checkArr
+            },
+            handleSizeChange (val) {
+                this.pageSize = val
+                this.init()
+            },
+            handleCurrentChange (val) {
+                this.page = val
+                this.init()
+            }
+        }
+    })
+</script>
+</body>
+</html>

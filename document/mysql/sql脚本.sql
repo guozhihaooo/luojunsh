@@ -23,11 +23,12 @@ VALUES (1, '管理员', 'admin', 'e10adc3949ba59abbe56e057f20f883e', '1381231231
 -- 创建系统配置表
 CREATE TABLE system_config (
                                id BIGINT NOT NULL AUTO_INCREMENT COMMENT '系统配置表主键ID',
-                               log_img VARCHAR(255) COMMENT '日志图片路径',
+                               log_img VARCHAR(255) COMMENT '公司log图片',
+                               host_img VARCHAR(255) COMMENT '页面主图',
                                contact_phone VARCHAR(150) COMMENT '联系电话',
                                email VARCHAR(100) COMMENT '联系邮箱',
                                address VARCHAR(255) COMMENT '系统地址',
-                               contact_qrcode VARCHAR(255) COMMENT '联系二维码路径',
+                               contact_img VARCHAR(255) COMMENT '二维码图片',
                                copyright_info VARCHAR(255) COMMENT '版权信息',
                                record_number VARCHAR(100) COMMENT '备案号',
                                about_us TEXT COMMENT '关于我们信息',
@@ -125,7 +126,7 @@ CREATE TABLE document (
 CREATE TABLE honor (
                        id BIGINT NOT NULL AUTO_INCREMENT COMMENT '荣誉资质表主键ID',
                        honor_name VARCHAR(200) NOT NULL COMMENT '荣誉名称',
-                       honor_image LONGBLOB COMMENT '荣誉图片二进制数据',
+                       honor_image VARCHAR(255) '荣誉图片',
                        honor_description VARCHAR(255) COMMENT '荣誉描述',
                        click_count INT DEFAULT 0 COMMENT '点击量',
                        is_deleted TINYINT DEFAULT 0 COMMENT '是否删除标记',
