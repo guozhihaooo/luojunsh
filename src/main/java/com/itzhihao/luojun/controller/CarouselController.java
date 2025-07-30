@@ -10,6 +10,8 @@ import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequestMapping("/carousel")
@@ -37,6 +39,11 @@ public class CarouselController {
         Page page1 = carouselService.page(pageInfo, queryWrapper);
 
         return R.success(page1);
+    }
+    @GetMapping("/list")
+    public R<List<Carousel>> getList(){
+        List<Carousel> list = carouselService.getBylist();
+        return R.success(list);
     }
 
     /**

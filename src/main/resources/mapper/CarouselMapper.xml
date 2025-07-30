@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itzhihao.luojun.mapper.CarouselMapper">
+    <select id="getByList" resultType="com.itzhihao.luojun.entity.Carousel">
+        SELECT
+        id,
+        carousel_image,
+        image_introduction,
+        validity_start,
+        validity_end,
+        is_deleted,
+        create_time
+        FROM carousel
+        where ifnull(is_deleted,0) = 0
+        AND validity_start &lt;= NOW()
+        AND validity_end >= NOW()
+        ORDER BY create_time DESC
+    </select>
+</mapper>

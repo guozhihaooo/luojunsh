@@ -7,6 +7,15 @@ const getCarouselPage = (params) => {
   })
 }
 
+
+const getlist = (params) => {
+  return $axios({
+    url: '/carousel/list',
+    method: 'get',
+    params
+  })
+}
+
 // 修改接口
 const editCarousel = (params) => {
   return $axios({

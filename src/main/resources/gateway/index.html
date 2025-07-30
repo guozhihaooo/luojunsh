@@ -10,9 +10,36 @@
   <link rel="stylesheet" href="styles/common.css" />
   <link rel="stylesheet" href="styles/page.css" />
   <style>
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 图片：充满容器 */
+    .carousel-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 文字：绝对定位在容器正中间 */
+    .carousel-text {
+      /* 定位到容器中心 */
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      /* 文字样式（可根据需求调整） */
+      color: revert; /* 白色文字，与图片对比 */
+      font-size: 18px;
+      margin: 0; /* 清除默认margin */
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
     .el-carousel__item h3 {
-      color: #475669;
-      font-size: 14px;
+      font-size: 18px;
       opacity: 0.75;
       line-height: 200px;
       margin: 0;
@@ -59,7 +86,7 @@
       line-height: 320px;
     }
     .label_home{
-      background-color: #4ba4ff;
+      background-color: #363634;
       color: aliceblue;
       text-align: left;
       padding-left: 5%;
@@ -112,15 +139,15 @@
 <body>
 <div id="combo-app">
   <el-container>
-    <el-header height="620px" style="padding:0px">
-      <div class="label_home">欢迎进入上海洛钧公司官网!</div>
-      <div style="height: 100px;text-align: left;display: flex">
+    <el-header height="720px" style="padding:0px">
+      <div class="label_home" @click="chick()">欢迎进入上海洛钧公司官网!</div>
+      <div style="height: 150px;text-align: left;display: flex">
         <div style="width: 50%;">
-          <img src="images/login/homeLogin.jpg" alt="" style="width: 100%; height: 120px" />
+          <img :src="imageUrl2" alt="" style="width: 100%; height: 120px;margin-top:20px"/>
         </div>
         <div class="home_de1">
           <span>联系电话:</span>
-          <span style="font-size: 30px;color: #0075c1">18674686709</span>
+          <span style="font-size: 30px;color: #0075c1">{{ruleForm.contactPhone}}</span>
           <el-input
                 v-model="input"
                 suffix-icon = "el-icon-search"
@@ -132,8 +159,8 @@
       </div>
       <div class="menu-container">
         <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
-          <el-menu-item index="1">网站首页</el-menu-item>
-          <el-menu-item index="2">产品中心</el-menu-item>
+          <el-menu-item index="home.html">网站首页</el-menu-item>
+          <el-menu-item index="product.html">产品中心</el-menu-item>
           <el-menu-item index="3" >新闻中心</el-menu-item>
           <el-menu-item index="4">技术文章</el-menu-item>
           <el-menu-item index="5">荣誉资质</el-menu-item>
@@ -144,16 +171,23 @@
       </div>
       <el-divider></el-divider>
       <template>
-        <el-carousel :interval="4000" type="card" height="320px">
-          <el-carousel-item v-for="item in 6" :key="item">
-            <h3 class="medium">{{ item }}</h3>
+        <el-carousel :interval="3000" type="card" height="320px">
+          <el-carousel-item v-for="item in imgFrom" :key="item">
+            <img
+                    :src="item.carouselImage"
+                    alt="轮播图"
+                    style="width: 100%; height: 100%; object-fit: cover;"
+            >
+            <h3 class="carousel-text">{{ item.imageIntroduction }}</h3>
           </el-carousel-item>
         </el-carousel>
       </template>
 
     </el-header>
-    <el-main>
+    <el-main style="backgroundColor: #ffffff">
       <iframe
+              @click="a()"
+              scrolling="no"
               id="cIframe"
               class="c_iframe"
               name="cIframe"
@@ -164,31 +198,32 @@
               v-show="!loading"
       ></iframe>
     </el-main>
-    <el-footer style="height: 260px;background-color: #4ba4ff;color: rgb(233 238 243)">
+    <el-footer style="height: 260px;background-color: #363634;color: rgb(233 238 243)">
       <div>
         <template>
           <div  class="label-footer">
-            <span style="width: 370px">雨纷纷</span>
+            <img :src="imageUrl1" alt="" style="width: 200px; height: 60px"/>
+            <div style="width: 100px"></div>
             <el-divider direction="vertical"></el-divider>
               <div style="width: 370px;display: grid">
                 <span style="height: 10px" class="el-icon-message">邮箱</span>
-                <span style="height: 30px">1689401287@qq.com</span>
+                <span style="height: 30px">{{ruleForm.email}}</span>
               </div>
             <el-divider direction="vertical"></el-divider>
               <div style="width: 370px;display: grid">
                 <span style="height: 10px" class="el-icon-message">地址</span>
-                <span style="height: 30px">上海市松江区青城山路180弄</span>
+                <span style="height: 30px">{{ruleForm.address}}</span>
               </div>
             <el-divider direction="vertical"></el-divider>
               <div style="width: 370px;display: grid">
-                <span style="margin-top: 120px"><img src="images/login/homeLogin.jpg" alt="" style="width: 140px; height: 140px" /></span>
+                <span style="margin-top: 120px"><img :src="imageUrl3" alt="" style="width: 140px; height: 140px" /></span>
                 <span style="height: 30px;color: white">扫一扫,关注我们</span>
               </div>
           </div>
         </template>
         <div class="label-item2">
-          <span style="margin-right: 30px">©2025 上海桤亚科技有限公司(www.qiyakj.com) 版权所有 All Rights Reserved.</span>
-          <span>备案号：沪ICP备2021012732号-2</span>
+          <span style="margin-right: 30px">{{ruleForm.copyrightInfo}}</span>
+          <span>备案号：{{ruleForm.recordNumber}}</span>
         </div>
       </div>
     </el-footer>
@@ -201,14 +236,20 @@
 <!-- 引入axios -->
 <script src="plugins/axios/axios.min.js"></script>
 <script src="js/request.js"></script>
-<script src="api/document.js"></script>
+<script src="./api/system.js"></script>
+<script src="./api/carousel.js"></script>
 <script>
   new Vue({
     el: '#combo-app',
     data() {
       return {
+        imgFrom:{},
+        ruleForm: {},
         input: '',
         counts: 0,
+        imageUrl1:'',
+        imageUrl2:'',
+        imageUrl3:'',
         activeIndex:'1',
         page: 1,
         iframeUrl:'page/product.html',
@@ -216,17 +257,143 @@
         tableData : [],
         dishState : '',
         checkList: [],
-        // loading: true,
-        // timer: null
+        loading: false,
+        observer: null, // MutationObserver实例
+        resizeTimer: null // 防抖计时器
       }
     },
-    computed: {},
+    computed: {
+    },
     created() {
+
       this.init()
+      this.getImgList();
     },
     mounted() {
+      // 初始加载iframe
+      this.loadIframe();
+
+      // 监听窗口大小变化，处理响应式布局
+      window.addEventListener('resize', this.handleWindowResize);
+    },
+    beforeDestroy() {
+      // 清理资源
+      this.disconnectObserver();
+      window.removeEventListener('resize', this.handleWindowResize);
     },
     methods: {
+      init () {
+        debugger;
+        const params = {
+        }
+        getSystemPage(params).then(res => {
+          debugger;
+          if (String(res.code) === '1') {
+            this.ruleForm = res.data;
+            this.imageUrl1 = `/common/download?name=${res.data.logImg}`
+            this.imageUrl2 = `/common/download?name=${res.data.hostImg}`
+            this.imageUrl3 = `/common/download?name=${res.data.contactImg}`
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err)
+        })
+      },
+      getImgList(){
+        getlist().then(res => {
+          this.imgFrom = res.data;
+          for(let item of this.imgFrom){
+            item.carouselImage = `/common/download?name=${item.carouselImage}`
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err)
+        })
+      },
+      loadIframe() {
+        const iframe = document.getElementById('cIframe');
+
+        // 断开之前的observer（如果有）
+        this.disconnectObserver();
+
+        // 监听iframe加载完成事件
+        iframe.onload = () => {
+          this.loading = false;
+
+          try {
+            // 获取iframe内部文档
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+
+            // 设置初始高度
+            this.updateIframeHeight(iframe);
+
+            // 同源检查：尝试访问内部文档属性
+            if (doc.body) {
+              // 创建MutationObserver监听DOM变化
+              this.observer = new MutationObserver(() => {
+                this.debounceUpdateIframeHeight(iframe);
+              });
+
+              // 配置观察选项
+              const config = {
+                childList: true,      // 监听子节点变化
+                subtree: true,        // 监听所有后代节点
+                attributes: true,     // 监听属性变化
+                characterData: true   // 监听文本内容变化
+              };
+
+              // 开始观察
+              this.observer.observe(doc.body, config);
+
+              // 监听iframe内部窗口大小变化
+              iframe.contentWindow.addEventListener('resize', () => {
+                this.debounceUpdateIframeHeight(iframe);
+              });
+            }
+          } catch (e) {
+            console.error('同源策略阻止访问iframe内容:', e);
+            // 跨域情况，使用轮询方式
+            this.pollingUpdateIframeHeight(iframe);
+          }
+        };
+      },
+      updateIframeHeight(iframe) {
+        try {
+          const height = iframe.contentDocument.body.scrollHeight;
+          iframe.style.height = `${height}px`;
+        } catch (e) {
+          console.error('无法获取iframe高度:', e);
+        }
+      },
+      debounceUpdateIframeHeight(iframe) {
+        // 防抖处理，避免频繁调整高度
+        clearTimeout(this.resizeTimer);
+        this.resizeTimer = setTimeout(() => {
+          this.updateIframeHeight(iframe);
+        }, 100);
+      },
+      pollingUpdateIframeHeight(iframe) {
+        // 轮询方式（用于跨域场景）
+        let lastHeight = 0;
+        const interval = setInterval(() => {
+          try {
+            const height = iframe.contentDocument.body.scrollHeight;
+            if (height !== lastHeight) {
+              iframe.style.height = `${height}px`;
+              lastHeight = height;
+            }
+          } catch (e) {
+            // 跨域时会进入这里
+            clearInterval(interval);
+            console.warn('无法通过轮询获取iframe高度，可能跨域');
+          }
+        }, 500);
+      },
+      disconnectObserver() {
+        // 断开MutationObserver连接
+        if (this.observer) {
+          this.observer.disconnect();
+          this.observer = null;
+        }
+      },
       // async init () {
       //   const params = {
       //     page: this.page,
@@ -281,11 +448,7 @@
       //导航栏选择页面
       handleSelect(val){
         debugger
-        if(val === "1"){
-          this.iframeUrl = 'page/home.html';
-        }else if(val === "2"){
-          this.iframeUrl = 'page/product.html';
-        }
+        this.iframeUrl = 'page/'+val
       },
 
       // 全部操作

@@ -26,8 +26,11 @@ public class SystemController {
         LambdaQueryWrapper<SystemConfig> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.eq(SystemConfig::getIsDeleted,0);
         List<SystemConfig> list = systemService.list(queryWrapper);
+        if(list.size() == 0) {
+            return R.error("没有数据");
+        }
         //获取集合中第一条数据赋值到实体类
-        SystemConfig one = list.get(0);
+        SystemConfig one =  list.get(0);
         return R.success(one);
     }
     /**
