@@ -1,4 +1,4 @@
-package com.itzhihao.luojun.controller;
+package com.itzhihao.luojun.controller.adminController;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @RestController
-@RequestMapping("/product_category")
+@RequestMapping("/admin/product_category")
 public class ProCategoryController {
 
     @Autowired

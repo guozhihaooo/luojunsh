@@ -1,4 +1,4 @@
-package com.itzhihao.luojun.controller;
+package com.itzhihao.luojun.controller.clientController;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.itzhihao.luojun.common.R;
@@ -12,8 +12,8 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/system")
-public class SystemController {
+@RequestMapping("/client/system")
+public class ClientSystemController {
 
     @Autowired
     private SystemService systemService;

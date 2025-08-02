@@ -1,4 +1,4 @@
-package com.itzhihao.luojun.controller;
+package com.itzhihao.luojun.controller.clientController;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -8,14 +8,16 @@ import com.itzhihao.luojun.service.CarouselService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/carousel")
-public class CarouselController {
+@RequestMapping("/client/carousel")
+@Component("clientCarouselController")
+public class ClientCarouselController {
 
     @Autowired
     private CarouselService carouselService;

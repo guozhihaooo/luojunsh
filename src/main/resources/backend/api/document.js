@@ -2,7 +2,7 @@
 // 查询列表数据
 const getDocumentPage = (params) => {
   return $axios({
-    url: '/document/page',
+    url: '/admin/document/page',
     method: 'get',
     params
   })
@@ -13,7 +13,7 @@ const getDocumentPage = (params) => {
 // 修改数据接口
 const editDocument = (params) => {
   return $axios({
-    url: '/document/edit',
+    url: '/admin/document/edit',
     method: 'put',
     data: { ...params }
   })
@@ -22,7 +22,7 @@ const editDocument = (params) => {
 // 新增数据接口
 const addDocument = (params) => {
   return $axios({
-    url: '/document/add',
+    url: '/admin/document/add',
     method: 'post',
     data: { ...params }
   })
@@ -31,7 +31,7 @@ const addDocument = (params) => {
 // 查询详情接口
 const queryDocumentById = (id) => {
   return $axios({
-    url: `/document/${id}`,
+    url: `/admin/document/${id}`,
     method: 'get'
   })
 }

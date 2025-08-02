@@ -1,9 +1,8 @@
-package com.itzhihao.luojun.controller;
+package com.itzhihao.luojun.controller.clientController;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.itzhihao.luojun.common.R;
-import com.itzhihao.luojun.entity.Document;
 import com.itzhihao.luojun.entity.Honor;
 import com.itzhihao.luojun.service.HonorService;
 import lombok.extern.slf4j.Slf4j;
@@ -13,8 +12,8 @@ import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RestController
-@RequestMapping("/honor")
-public class HonorController {
+@RequestMapping("/client/honor")
+public class ClientHonorController {
     @Autowired
     private HonorService honorService;
 

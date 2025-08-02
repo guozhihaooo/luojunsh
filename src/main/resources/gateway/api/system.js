@@ -2,7 +2,7 @@
 // 查询详情页接口
 const getSystemPage = (params) => {
     return $axios({
-        url: '/system/model',
+        url: '/client/system/model',
         method: 'get',
         params
     })
@@ -11,7 +11,7 @@ const getSystemPage = (params) => {
 // 新增接口
 const SystemSave = (params) => {
     return $axios({
-        url: `/system/save`,
+        url: `/client/system/save`,
         method: 'post',
         data: { ...params }
     })

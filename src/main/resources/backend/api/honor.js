@@ -2,7 +2,7 @@
 // 查询列表页接口
 const getHonorPage = (params) => {
   return $axios({
-    url: '/honor/page',
+    url: '/admin/honor/page',
     method: 'get',
     params
   })
@@ -11,7 +11,7 @@ const getHonorPage = (params) => {
 // 查看接口
 const queryHonorById = (id) => {
   return $axios({
-    url: `/honor/${id}`,
+    url: `/admin/honor/${id}`,
     method: 'get'
   })
 }
@@ -19,7 +19,7 @@ const queryHonorById = (id) => {
 // 编辑接口
 const editHonor = (params) => {
   return $axios({
-    url: '/honor/edit',
+    url: '/admin/honor/edit',
     method: 'put',
     data: { ...params }
   })
@@ -29,7 +29,7 @@ const editHonor = (params) => {
 // 新增数据接口
 const addHonor = (params) => {
   return $axios({
-    url: '/honor/add',
+    url: '/admin/honor/add',
     method: 'post',
     data: { ...params }
   })

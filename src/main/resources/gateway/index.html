@@ -300,6 +300,7 @@
       },
       getImgList(){
         getlist().then(res => {
+          debugger;
           this.imgFrom = res.data;
           for(let item of this.imgFrom){
             item.carouselImage = `/common/download?name=${item.carouselImage}`

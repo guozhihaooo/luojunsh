@@ -2,7 +2,7 @@
 // 查询树结构输接口
 const getCategoryList = (params) => {
   return $axios({
-    url: '/product_category/list',
+    url: '/admin/product_category/list',
     method: 'get',
     params
   })
@@ -10,7 +10,7 @@ const getCategoryList = (params) => {
 //查询产品列表数据接口
 const getProductCategoryList = (params) => {
   return $axios({
-    url: '/product_category/page',
+    url: '/admin/product_category/page',
     method: 'get',
     params
   })
@@ -19,7 +19,7 @@ const getProductCategoryList = (params) => {
 // 编辑页面反查详情接口
 const queryCategoryById = (id) => {
   return $axios({
-    url: `/product_category/${id}`,
+    url: `/admin/product_category/${id}`,
     method: 'get'
   })
 }
@@ -27,7 +27,7 @@ const queryCategoryById = (id) => {
 // 删除当前列的接口
 const deleCategory = (ids) => {
   return $axios({
-    url: '/category',
+    url: '/admin/category',
     method: 'delete',
     params: { ids }
   })
@@ -36,7 +36,7 @@ const deleCategory = (ids) => {
 // 修改接口
 const editProductCategory = (params) => {
   return $axios({
-    url: '/product_category/edit',
+    url: '/admin/product_category/edit',
     method: 'put',
     data: { ...params }
   })
@@ -45,7 +45,7 @@ const editProductCategory = (params) => {
 // 新增接口
 const addProductCategory = (params) => {
   return $axios({
-    url: '/product_category/add',
+    url: '/admin/product_category/add',
     method: 'post',
     data: { ...params }
   })
@@ -54,7 +54,7 @@ const addProductCategory = (params) => {
 // 一级下拉接口
 const getSelectList = (number) => {
   return $axios({
-    url: `/product_category/select/${number}`,
+    url: `/admin/product_category/select/${number}`,
     method: 'get'
   })
 }
@@ -62,7 +62,7 @@ const getSelectList = (number) => {
 // 获取产品列表
 const getProductList = (params) => {
   return $axios({
-    url: '/product/page',
+    url: '/admin/product/page',
     method: 'get',
     params
   })
@@ -70,7 +70,7 @@ const getProductList = (params) => {
 // 修改产品接口
 const editProduct = (params) => {
   return $axios({
-    url: '/product/edit',
+    url: '/admin/product/edit',
     method: 'put',
     data: { ...params }
   })

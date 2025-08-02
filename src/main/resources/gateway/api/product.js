@@ -2,7 +2,7 @@
 // 获取产品列表
 const getProductList = (params) => {
     return $axios({
-        url: '/product/page',
+        url: '/client/product/page',
         method: 'get',
         params
     })
@@ -11,7 +11,7 @@ const getProductList = (params) => {
 // 编辑页面反查详情接口
 const queryProductById = (id) => {
     return $axios({
-        url: `/product/${id}`,
+        url: `/client/product/${id}`,
         method: 'get'
     })
 }
@@ -19,7 +19,7 @@ const queryProductById = (id) => {
 // 修改接口
 const editProduct = (params) => {
     return $axios({
-        url: '/product/edit',
+        url: '/client/product/edit',
         method: 'put',
         data: { ...params }
     })
@@ -28,7 +28,7 @@ const editProduct = (params) => {
 // 新增接口
 const addProduct= (params) => {
     return $axios({
-        url: '/product/add',
+        url: '/client/product/add',
         method: 'post',
         data: { ...params }
     })
@@ -36,7 +36,7 @@ const addProduct= (params) => {
 // 一级下拉接口
 const getSelectList = (number) => {
     return $axios({
-        url: `/product_category/select/${number}`,
+        url: `/client/product_category/select/${number}`,
         method: 'get'
     })
 }

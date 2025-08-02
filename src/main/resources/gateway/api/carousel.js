@@ -1,7 +1,7 @@
 // 查询列表接口
 const getCarouselPage = (params) => {
   return $axios({
-    url: '/carousel/page',
+    url: '/client/carousel/page',
     method: 'get',
     params
   })
@@ -10,7 +10,7 @@ const getCarouselPage = (params) => {
 
 const getlist = (params) => {
   return $axios({
-    url: '/carousel/list',
+    url: '/client/carousel/list',
     method: 'get',
     params
   })
@@ -19,7 +19,7 @@ const getlist = (params) => {
 // 修改接口
 const editCarousel = (params) => {
   return $axios({
-    url: '/carousel/edit',
+    url: '/client/carousel/edit',
     method: 'put',
     data: { ...params }
   })
@@ -28,7 +28,7 @@ const editCarousel = (params) => {
 // 新增接口
 const addCarousel = (params) => {
   return $axios({
-    url: '/carousel/add',
+    url: '/client/carousel/add',
     method: 'post',
     data: { ...params }
   })
@@ -37,7 +37,7 @@ const addCarousel = (params) => {
 // 查询详情
 const queryCarouselById = (id) => {
   return $axios({
-    url: `/carousel/${id}`,
+    url: `/client/carousel/${id}`,
     method: 'get'
   })
 }

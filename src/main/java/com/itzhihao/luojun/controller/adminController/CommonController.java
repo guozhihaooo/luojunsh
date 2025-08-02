@@ -1,4 +1,4 @@
-package com.itzhihao.luojun.controller;
+package com.itzhihao.luojun.controller.adminController;
 
 import com.itzhihao.luojun.common.R;
 import lombok.extern.slf4j.Slf4j;

@@ -30,15 +30,18 @@
 
                         <template slot="title" >
                             <div @click="chick(index)">
-                                <i class="el-icon-location"></i>
+                                <i class="el-icon-minus"></i>
                                 <span >{{item.categoryName}}</span>
-                                <i v-if="!item.status && item.children.length>0" class="el-icon-arrow-down"></i>
-                                <i v-if="item.status && item.children.length>0" class="el-icon-location"></i>
+<!--                                <i v-if="!item.status" class="el-icon-arrow-down"></i>-->
+<!--                                <i v-if="item.status" class="el-icon-location"></i>-->
                             </div>
                         </template>
                         <div v-if="item.children.length>0">
                             <el-menu-item-group  v-for="(child, indexs) in item.children" :key="indexs">
-                                <el-menu-item :index="indexs">{{child.categoryName}}</el-menu-item>
+                                <el-menu-item :index="indexs">
+                                    <i class="el-icon-shopping-cart-2"></i>
+                                    <span>{{child.categoryName}}</span>
+                                </el-menu-item>
                             </el-menu-item-group>
                         </div>
 
@@ -83,12 +86,12 @@
                     this.$message.error('请求出错了：' + err)
                 })
             },
-            // chick(index){
-            //     debugger;
-            //     this.datas.forEach((item, i) => {
-            //         item.status = i === index ? !item.status : item.status; // 仅下标1设为false
-            //     });
-            // }
+            chick(index){
+                debugger;
+                this.datas.forEach((item, i) => {
+                    item.status = i === index ? !item.status : item.status; // 仅下标1设为false
+                });
+            }
         }
     })
 </script>

@@ -30,12 +30,13 @@ public class loginCheckFilter implements Filter {
 
         //定义不需要处理的请求路径
         String[] urls = new String[]{
-                "/employee/login",
-                "/employee/logout",
+                "/admin/employee/login",
+                "/admin/employee/logout",
                 "/backend/**",
                 "/front/**",
                 "/common/**",
-                "/gateway/**"
+                "/gateway/**",
+                "/client/**"
         };
 
 

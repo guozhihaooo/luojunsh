@@ -1,4 +1,4 @@
-package com.itzhihao.luojun.controller;
+package com.itzhihao.luojun.controller.clientController;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RestController
-@RequestMapping("/document")
-public class DocumentController {
+@RequestMapping("/client/document")
+public class ClientDocumentController {
 
     @Autowired
     private DocumentService documentService;
