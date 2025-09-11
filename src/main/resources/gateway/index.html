@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles/common.css" />
   <link rel="stylesheet" href="styles/page.css" />
   <style>
+
     .carousel-container {
       position: relative;
       width: 100%;
@@ -97,7 +98,7 @@
      }
 
     .el-menu-demo {
-      width: auto; /* 让菜单宽度自适应内容 */
+      width: 1200px; /* 让菜单宽度自适应内容 */
     }
     .el-menu-item{
       font-size: 20px;
@@ -114,12 +115,12 @@
       color: #666666;
     }
     .home_de1{
-      display: flex;
+      /*display: flex;*/
       justify-content: right;
       align-items: center;
-      font-size: 20px;
-      margin-right: 20px;
-      width: 50%;
+      font-size: 16px;
+      margin-left: 8%;
+      width: auto;
     }
     .label-footer{
       display: flex;
@@ -134,34 +135,48 @@
       font-size: 18px;
       margin-top: 60px;
     }
+    .el-menu--horizontal>.el-menu-item  {
+      width: 150px;
+      float: left;
+      height: 60px;
+      margin: 0 0 0;
+      line-height: 60px;
+      border-bottom: 2px solid transparent;
+      color: #666666;
+    }
   </style>
 </head>
 <body>
 <div id="combo-app">
   <el-container>
-    <el-header height="720px" style="padding:0px">
+    <el-header height="820px" style="padding:0px">
       <div class="label_home" @click="chick()">欢迎进入上海洛钧公司官网!</div>
       <div style="height: 150px;text-align: left;display: flex">
-        <div style="width: 50%;">
+        <div style="width: 751px; margin-left: 5%">
           <img :src="imageUrl2" alt="" style="width: 100%; height: 120px;margin-top:20px"/>
         </div>
         <div class="home_de1">
-          <span>联系电话:</span>
-          <span style="font-size: 30px;color: #0075c1">{{ruleForm.contactPhone}}</span>
-          <el-input
-                v-model="input"
-                suffix-icon = "el-icon-search"
-                placeholder="请输入产品关键字"
-                style="width: 250px;margin-left: 30px"
-                clearable
-                @keyup.enter.native="handleQuery">
+          <div>
+            <span>联系电话:</span>
+            <span style="font-size: 30px;color: #0075c1;font-weight: bold;">{{ruleForm.contactPhone}}</span>
+          </div>
+
+          <div>
+            <el-input
+                    v-model="input"
+                    suffix-icon = "el-icon-search"
+                    placeholder="请输入产品关键字"
+                    style="width: 250px;margin-left: 30px"
+                    clearable
+                    @keyup.enter.native="handleQuery">
+          </div>
         </div>
       </div>
       <div class="menu-container">
         <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
           <el-menu-item index="home.html">网站首页</el-menu-item>
           <el-menu-item index="product.html">产品中心</el-menu-item>
-          <el-menu-item index="3" >新闻中心</el-menu-item>
+          <el-menu-item index="3">新闻中心</el-menu-item>
           <el-menu-item index="4">技术文章</el-menu-item>
           <el-menu-item index="5">荣誉资质</el-menu-item>
           <el-menu-item index="6">在线留言</el-menu-item>
@@ -170,9 +185,22 @@
         </el-menu>
       </div>
       <el-divider></el-divider>
+<!--      <template>-->
+<!--        <el-carousel :interval="3000" type="card" height="500px">-->
+<!--          <el-carousel-item v-for="item in imgFrom">-->
+<!--            <img-->
+<!--                    :src="item.carouselImage"-->
+<!--                    alt="轮播图"-->
+<!--                    style="width: 100%; height: 100%; object-fit: cover;"-->
+<!--            >-->
+<!--            <h3 class="carousel-text">{{ item.imageIntroduction }}</h3>-->
+<!--          </el-carousel-item>-->
+<!--        </el-carousel>-->
+<!--      </template>-->
+
       <template>
-        <el-carousel :interval="3000" type="card" height="320px">
-          <el-carousel-item v-for="item in imgFrom" :key="item">
+        <el-carousel height="500px" direction="vertical" :interval="3000">
+          <el-carousel-item v-for="item in imgFrom">
             <img
                     :src="item.carouselImage"
                     alt="轮播图"
@@ -184,7 +212,7 @@
       </template>
 
     </el-header>
-    <el-main style="backgroundColor: #ffffff">
+    <el-main style="backgroundColor: #ffffff;height: auto">
       <iframe
               @click="a()"
               scrolling="no"
@@ -250,7 +278,7 @@
         imageUrl1:'',
         imageUrl2:'',
         imageUrl3:'',
-        activeIndex:'1',
+        activeIndex:'home.html',
         page: 1,
         iframeUrl:'page/product.html',
         pageSize: 10,
@@ -270,6 +298,7 @@
       this.getImgList();
     },
     mounted() {
+
       // 初始加载iframe
       this.loadIframe();
 
@@ -283,11 +312,9 @@
     },
     methods: {
       init () {
-        debugger;
         const params = {
         }
         getSystemPage(params).then(res => {
-          debugger;
           if (String(res.code) === '1') {
             this.ruleForm = res.data;
             this.imageUrl1 = `/common/download?name=${res.data.logImg}`
@@ -300,7 +327,6 @@
       },
       getImgList(){
         getlist().then(res => {
-          debugger;
           this.imgFrom = res.data;
           for(let item of this.imgFrom){
             item.carouselImage = `/common/download?name=${item.carouselImage}`
@@ -310,86 +336,132 @@
         })
       },
       loadIframe() {
+        debugger;
         const iframe = document.getElementById('cIframe');
 
         // 断开之前的observer（如果有）
         this.disconnectObserver();
 
-        // 监听iframe加载完成事件
+        // 监听iframe加载新页面完成事件（关键：确保新页面完全加载后再获取高度）
         iframe.onload = () => {
           this.loading = false;
 
           try {
-            // 获取iframe内部文档
-            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            // 获取新页面的window和document对象
+            const iframeWindow = iframe.contentWindow;
+            const doc = iframeWindow.document;
 
-            // 设置初始高度
-            this.updateIframeHeight(iframe);
+            // 等待新页面DOM完全渲染（解决新页面图片/动态内容加载延迟问题）
+            const checkRenderComplete = () => {
+              // 新页面的实际内容高度
+              const contentHeight = Math.max(
+                      doc.body.scrollHeight,
+                      doc.body.offsetHeight,
+                      doc.documentElement.clientHeight,
+                      doc.documentElement.scrollHeight,
+                      doc.documentElement.offsetHeight
+              );
 
-            // 同源检查：尝试访问内部文档属性
+              // 新页面的窗口可视高度
+              const windowHeight = iframeWindow.innerHeight;
+
+              // 取内容高度和窗口高度的最大值（确保内容完全显示）
+              const finalHeight = Math.max(contentHeight, windowHeight);
+
+              // 应用高度（无论新页面高度比之前大还是小）
+              iframe.style.height = 'auto'; // 先重置
+              iframe.style.height = `${finalHeight}px`;
+
+              // 如果是动态加载的内容，可能需要多次检查
+              if (contentHeight < 100) { // 假设最小内容高度不会小于100px
+                setTimeout(checkRenderComplete, 100);
+              }
+            };
+
+            // 立即执行一次，然后处理可能的动态内容
+            checkRenderComplete();
+
+            // 监听新页面内部的尺寸变化（包括窗口和内容）
             if (doc.body) {
-              // 创建MutationObserver监听DOM变化
               this.observer = new MutationObserver(() => {
                 this.debounceUpdateIframeHeight(iframe);
               });
 
-              // 配置观察选项
-              const config = {
-                childList: true,      // 监听子节点变化
-                subtree: true,        // 监听所有后代节点
-                attributes: true,     // 监听属性变化
-                characterData: true   // 监听文本内容变化
-              };
+              this.observer.observe(doc.body, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                characterData: true
+              });
 
-              // 开始观察
-              this.observer.observe(doc.body, config);
-
-              // 监听iframe内部窗口大小变化
-              iframe.contentWindow.addEventListener('resize', () => {
+              // 监听新页面的window resize事件
+              iframeWindow.addEventListener('resize', () => {
                 this.debounceUpdateIframeHeight(iframe);
               });
             }
           } catch (e) {
-            console.error('同源策略阻止访问iframe内容:', e);
-            // 跨域情况，使用轮询方式
-            this.pollingUpdateIframeHeight(iframe);
+            console.error('跨域限制，无法访问新页面内容:', e);
+            // 跨域时尝试使用iframe自身的offsetHeight作为 fallback
+            setTimeout(() => {
+              iframe.style.height = 'auto';
+              iframe.style.height = `${iframe.offsetHeight}px`;
+            }, 500);
           }
         };
+
+        // 主动触发一次加载（如果需要立即加载新页面）
+        if (iframe.src) {
+          iframe.src = iframe.src; // 强制刷新iframe以加载新页面并触发onload
+        }
       },
       updateIframeHeight(iframe) {
         try {
-          const height = iframe.contentDocument.body.scrollHeight;
-          iframe.style.height = `${height}px`;
+          const iframeWindow = iframe.contentWindow;
+          const doc = iframeWindow.document;
+
+          // 同时获取新页面的内容高度和窗口高度
+          const contentHeight = Math.max(
+                  doc.body.scrollHeight,
+                  doc.body.offsetHeight,
+                  doc.documentElement.clientHeight
+          );
+          const windowHeight = iframeWindow.innerHeight;
+
+          // 确保高度同步（包括减少的情况）
+          iframe.style.height = 'auto';
+          iframe.style.height = `${Math.max(contentHeight, windowHeight)}px`;
         } catch (e) {
-          console.error('无法获取iframe高度:', e);
+          console.error('无法更新新页面高度:', e);
         }
       },
+// 其他方法（debounceUpdateIframeHeight、pollingUpdateIframeHeight、disconnectObserver）保持不变
       debounceUpdateIframeHeight(iframe) {
-        // 防抖处理，避免频繁调整高度
         clearTimeout(this.resizeTimer);
         this.resizeTimer = setTimeout(() => {
           this.updateIframeHeight(iframe);
-        }, 100);
+        }, 50);
       },
       pollingUpdateIframeHeight(iframe) {
-        // 轮询方式（用于跨域场景）
         let lastHeight = 0;
         const interval = setInterval(() => {
           try {
-            const height = iframe.contentDocument.body.scrollHeight;
-            if (height !== lastHeight) {
-              iframe.style.height = `${height}px`;
-              lastHeight = height;
+            const iframeWindow = iframe.contentWindow;
+            const currentHeight = Math.max(
+                    iframeWindow.document.body.scrollHeight,
+                    iframeWindow.innerHeight
+            );
+
+            if (currentHeight !== lastHeight) {
+              iframe.style.height = 'auto';
+              iframe.style.height = `${currentHeight}px`;
+              lastHeight = currentHeight;
             }
           } catch (e) {
-            // 跨域时会进入这里
             clearInterval(interval);
-            console.warn('无法通过轮询获取iframe高度，可能跨域');
           }
-        }, 500);
+        }, 300);
       },
       disconnectObserver() {
-        // 断开MutationObserver连接
         if (this.observer) {
           this.observer.disconnect();
           this.observer = null;
@@ -448,7 +520,6 @@
       },
       //导航栏选择页面
       handleSelect(val){
-        debugger
         this.iframeUrl = 'page/'+val
       },
 

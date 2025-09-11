@@ -9,48 +9,252 @@
     <link rel="stylesheet" href="../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../styles/common.css" />
     <link rel="stylesheet" href="../styles/page.css" />
+    <style>
+        .title_a {
+            width: 290px;
+            height: 110px;
+            background-color: #363634;
+        }
+
+        .title_a .a {
+            font-size: 27px;
+            color: #fff;
+            line-height: 26px;
+            padding-top: 30px;
+            text-align: center;
+        }
+        .title_a .b {
+            font-size: 18px;
+            line-height: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            padding-top: 10px;
+            color: #fff;
+            text-align: center;
+        }
+        .list_right {
+            margin-left: 20px;
+            float: right;
+            width: 73.5%;
+        }
+        .box_bt {
+            width: 100%;
+            overflow: hidden;
+            font-size: 14px;
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        .bt_text_y {
+            font-size: 14px;
+            line-height: 31px;
+            float: right;
+            min-height: 30px;
+            margin-top: -36px;
+            max-width: 81%;
+            /*background: url(../images/home.png) left center no-repeat;*/
+            padding-left: 20px;
+        }
+        .box_right_title {
+            color: #555;
+            line-height: 38px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .img_text{
+            text-align: center;
+            width: 250px;
+            float: left;
+            margin: 0px 35px 20px 0;
+        }
+        .img_a{
+             width: 100%;
+             height: 250px;
+             border: 1px solid #dfdfdf;
+             position: relative;
+             display: table-cell;
+             text-align: center;
+             vertical-align: middle;
+             background-color: #fff;
+             margin-bottom: 10px;
+         }
+        .bt_text_y span {
+              float: right;
+              color: rgb(102, 102, 102);
+              width: 100%;
+              text-overflow: ellipsis;
+              display: block;
+              overflow: hidden;
+              white-space: nowrap;
+          }
+        /*富文本*/
+        .formatted-content {
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+            padding: 20px;
+        }
+
+        /* 基础间距重置 */
+        .formatted-content > * {
+            box-sizing: border-box;
+        }
+
+        /* 表格间距控制 - 增大间距 */
+        .formatted-content table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin: 20px 0 !important; /* 表格上下间距增大到20px */
+        }
+
+        /* 段落与表格之间的间距 */
+        .formatted-content p {
+            margin: 0 0 15px 0 !important; /* 段落下方间距15px */
+            line-height: 1.5;
+        }
+
+        /* 表格标题与表格的距离 */
+        .formatted-content p + table {
+            margin-top: -10px !important; /* 标题下方的表格顶部间距减少，避免双重间距 */
+        }
+
+        /* 表格内部样式 */
+        .rich-table th,
+        .rich-table td {
+            padding: 10px 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .rich-table th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+
+        /* 图片间距 */
+        .rich-img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0 !important; /* 图片上下间距增大到20px */
+            border-radius: 4px;
+        }
+
+        /* 换行间距 */
+        .formatted-content br {
+            display: block;
+            margin: 8px 0 !important;
+        }
+    </style>
 </head>
-<body>
+<body style="height: auto">
 <div id="home-app">
-    <el-row class="tac">
-        <el-col :span="6">
-            <el-menu
-                    collapse-transition="true"
-                    :default-openeds="defaultOpeneds"
-                    menu-trigger="none"
-                    default-active="2"
-                    class="el-menu-vertical-demo"
-                    @open="handleOpen"
-                    @close="handleClose"
-                    background-color="#545c64"
-                    text-color="#fff"
-                    active-text-color="#ffd04b">
-                <div v-for="(item, index) in datas" :key="index">
-                    <el-submenu  :index="index">
-
-                        <template slot="title" >
-                            <div @click="chick(index)">
-                                <i class="el-icon-minus"></i>
-                                <span >{{item.categoryName}}</span>
-<!--                                <i v-if="!item.status" class="el-icon-arrow-down"></i>-->
-<!--                                <i v-if="item.status" class="el-icon-location"></i>-->
-                            </div>
-                        </template>
-                        <div v-if="item.children.length>0">
-                            <el-menu-item-group  v-for="(child, indexs) in item.children" :key="indexs">
-                                <el-menu-item :index="indexs">
-                                    <i class="el-icon-shopping-cart-2"></i>
-                                    <span>{{child.categoryName}}</span>
-                                </el-menu-item>
-                            </el-menu-item-group>
-                        </div>
-
-                    </el-submenu>
+    <!-- 外层容器：手动控制宽度和居中 -->
+    <div style="height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;display: flex;height: auto" >
+            <div>
+                <!-- 标题区域 -->
+                <div class="title_a">
+                    <div class="a">产品展示</div>
+                    <div class="b">PRODUCT DISPLAY</div>
                 </div>
 
-            </el-menu>
-        </el-col>
-    </el-row>
+                <!-- 菜单区域 -->
+                <el-menu
+                        class="title_a"
+                        background-color="#363634"
+                        text-color="#fff"
+                        active-text-color="#ffd04b"
+                        menu-trigger="click"
+                >
+                    <el-submenu
+                            v-for="(item, index) in datas"
+                            :key="index"
+                            :index="index.toString()"
+                    >
+                        <template slot="title">
+                            <i class="el-icon-minus"></i>
+                            <span>{{ item.categoryName }}</span>
+                        </template>
+                        <el-menu-item
+                                v-for="(child, childIndex) in item.children"
+                                :key="childIndex"
+                                :index="childIndex.toString()"
+                                @click="chickProduct(child)"
+                        >
+                            <i class="el-icon-shopping-cart-2"></i>
+                            <span>{{ child.categoryName }}</span>
+                        </el-menu-item>
+                    </el-submenu>
+                </el-menu>
+            </div>
+            <div class="list_right" v-if="showStatus">
+                <div class="box_bt">
+                    <div class="box_right_title">产品展示</div>
+<!--                    <span>-->
+<!--                        <el-breadcrumb >-->
+<!--                            <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>-->
+<!--                            <el-breadcrumb-item>活动管理</el-breadcrumb-item>-->
+<!--                        </el-breadcrumb>-->
+<!--                    </span>-->
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>产品展示
+                        </span>
+                    </div>
+                </div>
+                <div style="display: flex;flex-wrap: wrap;">
+                    <div v-for="(item, index) in proTableData" class="img_text" @click="chickTail(item)">
+
+                        <img :src="item.productMainImage" alt="" class="img_a">
+                        <div>{{item.productName}}</div>
+                    </div>
+                </div>
+                <div class="block">
+                    <el-pagination
+                            @size-change="handleSizeChange"
+                            @current-change="handleCurrentChange"
+                            :current-page="currentPage"
+                            :page-sizes="[6, 18, 200, 400]"
+                            :page-size="pageSize"
+                            layout="total, sizes, prev, pager, next, jumper"
+                            :total="counts">
+                    </el-pagination>
+                    <div style="height: 10px"></div>
+                </div>
+
+            </div>
+            <div class="list_right" v-if="!showStatus">
+                <!--标题-->
+                <div class="box_bt">
+                    <div class="box_right_title">产品详情</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>
+                            <el-link href="/gateway/page/product.html"  :underline="false" >产品展示</el-link>>
+                            <el-link  :underline="false">{{productName}}</el-link>
+                        </span>
+                    </div>
+                </div>
+                <!--详情-->
+                <div>
+                    <img :src="FromProductTail.productMainImage" alt="" class="img_a">
+                    <div>
+
+                    </div>
+                </div>
+                <!--内容-->
+                <div class="box_bt">
+                    <div class="box_right_title">产品详细介绍</div>
+<!--                    <div>{{formatRichText(FromProductTail.productDetail)}}</div>-->
+                    <div class="formatted-text" v-html="processedContent"></div>
+<!--                    {{FromProductTail.productDetail}}-->
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 <!-- 开发环境版本，包含了有帮助的命令行警告 -->
 <script src="../plugins/vue/vue.js"></script>
@@ -60,22 +264,34 @@
 <script src="../plugins/axios/axios.min.js"></script>
 <script src="../js/request.js"></script>
 <script src="../api/productCategory.js"></script>
+<script src="../api/product.js"></script>
 <script>
     new Vue({
         el: '#home-app',
         data: {
             defaultOpeneds: ['1', '1-4'],
-            datas:[]
+            datas:[],
+            page: 1,
+            pageSize: 6,
+            proId:'',
+            counts:null,
+            proTableData:{},
+            currentPage:null,
+            showStatus:true,
+            productName:'',//选择产品后面包屑名称
+            FromProductTail:{},
+            processedContent:'',
 
         },
         created(){
             this.init();
+            this.getProPageList();
         },
         mounted(){},
         methods: {
             init () {
+                //获取产品分类
                 getCategoryList().then(res => {
-                    debugger;
                     if (String(res.code) === '1') {
                       this.datas = res.data || [];
                       for(let item of this.datas){
@@ -86,11 +302,107 @@
                     this.$message.error('请求出错了：' + err)
                 })
             },
+            //控制产品分类图标(暂未使用)
             chick(index){
-                debugger;
                 this.datas.forEach((item, i) => {
                     item.status = i === index ? !item.status : item.status; // 仅下标1设为false
                 });
+            },
+            //获取产品列表
+            getProPageList(proId){
+                getClientProductList({
+                    page: this.page,
+                    pageSize: this.pageSize,
+                    proId:proId
+                }).then(res => {
+                    this.proTableData = res.data.records || [];
+                    for(let i of this.proTableData){
+                        i.productMainImage = `/common/download?name=${i.productMainImage}`
+                    }
+                    this.counts = res.data.total;
+                })
+            },
+            //获取产品详情
+            getProductTail(id){
+                debugger
+                queryProductById(id).then(res => {
+                    debugger;
+                    console.log(res)
+                    if (String(res.code) === '1') {
+                        console.log(res.data)
+                        this.FromProductTail = res.data
+                        this.FromProductTail.proStatus = String(this.FromProductTail.proStatus)
+                        this.FromProductTail.productMainImage = `/common/download?name=${res.data.productMainImage}`
+                        this.processedContent = this.formatRichText(this.FromProductTail.productDetail);
+                        // CKEDITOR.instances.editor.setData(res.data.productDetail)
+                    } else {
+                        this.$message.error(res.msg || '操作失败')
+                    }
+                })
+            },
+            //点击产品详情
+            chickTail(item){
+                debugger;
+                this.showStatus = item ? false :true;
+                if(item){
+                    this.productName = item.productName;
+                    this.getProductTail(item.id);
+                }
+            },
+            // 过滤 HTML 标签的方法
+            formatRichText(html) {
+                if (!html) return '';
+
+                // 步骤1：先清除所有多余的<br>和换行符（关键处理）
+                let content = html
+                    // 合并连续的<br>标签（保留最多1个）
+                    .replace(/(<br\s*\/?>)+/gi, '<br>')
+                    // 清除表格前的冗余<br>
+                    .replace(/<br\s*\/?>\s*<table/gi, '<table')
+                    // 清除段落前的冗余<br>
+                    .replace(/<br\s*\/?>\s*<p/gi, '<p')
+                    // 清除文本中的多余空行（\n）
+                    .replace(/\n+/g, '\n');
+
+                // 步骤2：保留需要的标签
+                const allowedTags = ['table', 'tr', 'td', 'th', 'img', 'br', 'p'];
+                content = content.replace(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi, (match, tag) => {
+                    if (allowedTags.includes(tag.toLowerCase())) {
+                        return match;
+                    } else {
+                        return '';
+                    }
+                });
+
+                // 步骤3：处理表格和图片样式
+                content = content
+                    .replace(/<table/gi, '<table class="rich-table"')
+                    .replace(/<table[^>]*>/gi, match =>
+                        match.includes('border') ? match : match.replace('<table', '<table border="1"')
+                    )
+                    .replace(/<img/gi, '<img class="rich-img"');
+
+                // 步骤4：解码HTML实体实体实体
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = content;
+                content = tempDiv.innerHTML;
+
+                return content;
+            },
+            //选择产品分类
+            chickProduct(item){
+                debugger;
+                this.getProPageList(item.id)
+            },
+            //切换列表条数
+            handleSizeChange(val) {
+                this.pageSize = val
+                this.getProPageList();
+            },
+            //切换列表页
+            handleCurrentChange(val) {
+                this.page = val
+                this.getProPageList();
             }
         }
     })

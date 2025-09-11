@@ -59,14 +59,7 @@ const getSelectList = (number) => {
   })
 }
 
-// 获取产品列表
-const getProductList = (params) => {
-  return $axios({
-    url: '/client/product/page',
-    method: 'get',
-    params
-  })
-}
+
 // 修改产品接口
 const editProduct = (params) => {
   return $axios({
