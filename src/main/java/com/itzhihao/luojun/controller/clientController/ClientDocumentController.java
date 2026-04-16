@@ -75,4 +75,21 @@ public class ClientDocumentController {
         Document document = documentService.getById(id);
         return R.success(document);
     }
+
+    /**
+     * 文章点击量+1
+     * @param id
+     * @return
+     */
+    @PostMapping("/click/{id}")
+    public R<String> addClickCount(@PathVariable Long id) {
+        log.info("增加文章点击量, id = {}", id);
+        Document document = documentService.getById(id);
+        if (document != null) {
+            document.setClickCount((document.getClickCount() == null ? 0 : document.getClickCount()) + 1);
+            documentService.updateById(document);
+            return R.success("点击量增加成功");
+        }
+        return R.error("文章不存在");
+    }
 }

@@ -274,6 +274,7 @@
             page: 1,
             pageSize: 6,
             proId:'',
+            keyword:'', // 搜索关键字
             counts:null,
             proTableData:{},
             currentPage:null,
@@ -284,11 +285,43 @@
 
         },
         created(){
+            // 获取URL参数
+            this.getUrlParams();
             this.init();
             this.getProPageList();
         },
-        mounted(){},
+        mounted(){
+            // 监听数据变化，通知父窗口调整高度
+            this.$nextTick(() => {
+                this.notifyParentResize();
+            });
+        },
+        watch: {
+            showStatus(newVal) {
+                // 显示状态改变时通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            proTableData: {
+                handler() {
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.notifyParentResize();
+                        }, 200);
+                    });
+                },
+                deep: true
+            }
+        },
         methods: {
+            // 获取URL参数
+            getUrlParams() {
+                const urlParams = new URLSearchParams(window.location.search);
+                this.keyword = urlParams.get('keyword') || '';
+            },
             init () {
                 //获取产品分类
                 getCategoryList().then(res => {
@@ -297,10 +330,30 @@
                       for(let item of this.datas){
                           item.status = true;
                       }
+                      // 数据加载完成后通知父窗口
+                      this.$nextTick(() => {
+                          setTimeout(() => {
+                              this.notifyParentResize();
+                          }, 300);
+                      });
                     }
                 }).catch(err => {
                     this.$message.error('请求出错了：' + err)
                 })
+            },
+            // 通知父窗口调整iframe高度
+            notifyParentResize() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        // 使用postMessage通知父窗口
+                        window.parent.postMessage({
+                            type: 'resizeIframe',
+                            height: document.body.scrollHeight
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法通知父窗口');
+                }
             },
             //控制产品分类图标(暂未使用)
             chick(index){
@@ -313,20 +366,25 @@
                 getClientProductList({
                     page: this.page,
                     pageSize: this.pageSize,
-                    proId:proId
+                    proId: proId || this.proId,
+                    name: this.keyword
                 }).then(res => {
                     this.proTableData = res.data.records || [];
                     for(let i of this.proTableData){
                         i.productMainImage = `/common/download?name=${i.productMainImage}`
                     }
                     this.counts = res.data.total;
+                    // 数据加载完成后通知父窗口
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.notifyParentResize();
+                        }, 200);
+                    });
                 })
             },
             //获取产品详情
             getProductTail(id){
-                debugger
                 queryProductById(id).then(res => {
-                    debugger;
                     console.log(res)
                     if (String(res.code) === '1') {
                         console.log(res.data)
@@ -334,7 +392,12 @@
                         this.FromProductTail.proStatus = String(this.FromProductTail.proStatus)
                         this.FromProductTail.productMainImage = `/common/download?name=${res.data.productMainImage}`
                         this.processedContent = this.formatRichText(this.FromProductTail.productDetail);
-                        // CKEDITOR.instances.editor.setData(res.data.productDetail)
+                        // 详情加载完成后通知父窗口
+                        this.$nextTick(() => {
+                            setTimeout(() => {
+                                this.notifyParentResize();
+                            }, 300);
+                        });
                     } else {
                         this.$message.error(res.msg || '操作失败')
                     }
@@ -342,7 +405,6 @@
             },
             //点击产品详情
             chickTail(item){
-                debugger;
                 this.showStatus = item ? false :true;
                 if(item){
                     this.productName = item.productName;
@@ -391,18 +453,36 @@
             },
             //选择产品分类
             chickProduct(item){
-                debugger;
-                this.getProPageList(item.id)
+                this.keyword = ''; // 清空搜索关键字
+                this.getProPageList(item.id);
+                // 点击分类后延迟通知父窗口调整高度
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 400);
+                });
             },
             //切换列表条数
             handleSizeChange(val) {
-                this.pageSize = val
+                this.pageSize = val;
                 this.getProPageList();
+                // 分页大小改变后通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
             },
             //切换列表页
             handleCurrentChange(val) {
-                this.page = val
+                this.page = val;
                 this.getProPageList();
+                // 分页切换后通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
             }
         }
     })

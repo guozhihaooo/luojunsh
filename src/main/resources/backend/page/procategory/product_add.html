@@ -21,7 +21,7 @@
             label-width="180px"
             class="demo-ruleForm"
     >
-      <el-form-item label="产品主图:" class="uploadImg">
+      <el-form-item label="产品主图:" class="uploadImg" prop="productMainImage" required>
         <el-upload
                 class="avatar-uploader"
                 action="/common/upload"
@@ -34,7 +34,7 @@
           <i v-else class="el-icon-plus avatar-uploader-icon"></i>
         </el-upload>
       </el-form-item>
-      <el-form-item label="产品名称:" prop="productName">
+      <el-form-item label="产品名称:" prop="productName" required>
         <el-input v-model="ruleForm.productName" placeholder="请输入名称" maxlength="20"/>
       </el-form-item>
       <el-form-item label="产品描述:" prop="productDescription">
@@ -45,7 +45,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="产品类别:" prop="productCategoryId">
+      <el-form-item label="产品类别:" prop="productCategoryId" required>
         <el-select  v-model="ruleForm.productCategoryId" clearable placeholder="请选择产品类别">
           <el-option
                   v-for="item in seleteDate"
@@ -55,14 +55,14 @@
           </el-option>
         </el-select>
       </el-form-item>
-      <el-form-item label="产品型号:" prop="productModel">
+      <el-form-item label="产品型号:" prop="productModel" required>
         <el-input
                 v-model="ruleForm.productModel"
                 placeholder="请输入产品型号"
                 maxlength="100"
         />
       </el-form-item>
-      <el-form-item label="产品性质:" prop="manufacturerNature">
+      <el-form-item label="产品性质:" prop="manufacturerNature" required>
         <el-input
                 v-model="ruleForm.manufacturerNature"
                 placeholder="请输入产品性质"
@@ -70,7 +70,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="上架状态:" prop="proStatus">
+      <el-form-item label="上架状态:" prop="proStatus" required>
         <el-switch
                 v-model="ruleForm.proStatus"
                 active-color="#13ce66"
@@ -80,7 +80,8 @@
         >
         </el-switch>
       </el-form-item>
-      <el-form-item label="产品详情:" >
+      <el-form-item label="产品详情:" prop="productDetail">
+        <span slot="label"><span style="color: #f56c6c">*</span>产品详情:</span>
         <textarea name="editor" id="editor"></textarea>
 
       </el-form-item>
@@ -144,45 +145,43 @@
           manufacturerNature:'',
           proStatus:'1',
 
-        }
-      }
-    },
-    computed: {
-      rules () {
-        return {
-          //账号
-          // username: [
-          //   {
-          //     required: true, 'validator': checkUserName, trigger: 'blur'
-          //   }
-          // ],
-          // //姓名
-          // name: [{ required: true, 'validator': checkName, 'trigger': 'blur' }],
-          // 'phone': [{ 'required': true, 'validator': checkPhone, 'trigger': 'blur' }],
-          // 'idCard': [{ 'required': true, 'validator': validID, 'trigger': 'blur' }]
+        },
+        rules: {
+          productMainImage: [
+            { required: true, message: '请上传产品主图', trigger: 'change' }
+          ],
+          productName: [
+            { required: true, message: '请输入产品名称', trigger: 'blur' }
+          ],
+          productCategoryId: [
+            { required: true, message: '请选择产品类别', trigger: 'change' }
+          ],
+          productModel: [
+            { required: true, message: '请输入产品型号', trigger: 'blur' }
+          ],
+          manufacturerNature: [
+            { required: true, message: '请输入产品性质', trigger: 'blur' }
+          ]
         }
       }
     },
     created() {
       this.id = requestUrlParam('id')
       this.actionType = this.id ? 'edit' : 'add'
-      if (this.id) {
-        this.init()
-      }
       //获取下拉列表
       this.getSeleteList();
     },
     mounted() {
-       CKEDITOR.replace('editor');
+      const editor = CKEDITOR.replace('editor');
       CKEDITOR.config.versionCheck = false;
-      // ClassicEditor
-      //         .create(document.querySelector('#editor'))
-      //         .then(editor => {
-      //           console.log('Editor is ready', editor);
-      //         })
-      //         .catch(error => {
-      //           console.error('Error:', error);
-      //         });
+      // 监听编辑器实例就绪事件
+      editor.on('instanceReady', () => {
+        console.log('CKEditor 已就绪');
+        // 如果是编辑模式，在编辑器就绪后加载数据
+        if (this.id) {
+          this.init();
+        }
+      });
     },
 
     methods: {
@@ -195,7 +194,12 @@
             this.ruleForm = res.data
             this.ruleForm.proStatus = String(this.ruleForm.proStatus)
             this.imageUrl = `/common/download?name=${res.data.productMainImage}`
-            CKEDITOR.instances.editor.setData(res.data.productDetail)
+            // 此时 CKEditor 已经就绪，直接设置内容
+            if (CKEDITOR.instances && CKEDITOR.instances.editor) {
+              CKEDITOR.instances.editor.setData(res.data.productDetail || '');
+            } else {
+              console.error('CKEditor 实例不存在');
+            }
           } else {
             this.$message.error(res.msg || '操作失败')
           }
@@ -217,15 +221,26 @@
       },
       //保存/修改
       submitForm (formName, st) {
-        var editorContent = CKEDITOR.instances.editor.getData();
-        debugger;
+        // 手动校验CKEditor内容
+        if (CKEDITOR.instances.editor) {
+          var content = CKEDITOR.instances.editor.getData();
+          var text = content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim();
+          if (!text) {
+            this.$message.error('请输入产品详情');
+            return false;
+          }
+          this.ruleForm.productDetail = content;
+        } else {
+          this.$message.error('编辑器未加载，请刷新页面');
+          return false;
+        }
+        
         this.$refs[formName].validate((valid) => {
           if (valid){
             //新增
             if (this.actionType === 'add'){
               const params = {
-                ...this.ruleForm,
-                productDetail:editorContent
+                ...this.ruleForm
               }
               addProduct(params).then(res => {
                 if (res.code === 1) {
@@ -233,16 +248,25 @@
                   if (!st) {
                     this.goBack()
                   } else {
-                    debugger;
                     this.getSeleteList();
                     this.ruleForm = {
-                      sortValue:1,
-                      categoryName:'',
-                      categoryDescription:'',
-                      categoryLevel:1,
-                      categoryStatus:'1',
-                      parentId: ''
+                      productMainImage:'',
+                      productName:'',
+                      productDescription:'',
+                      productCategoryId:'',
+                      productModel:'',
+                      manufacturerNature:'',
+                      proStatus:'1',
+                      productDetail:''
                     }
+                    // 清空富文本编辑器
+                    CKEDITOR.instances.editor.setData('');
+                    this.imageUrl = '';
+                    this.$refs.upload.clearFiles();
+                    // 清除验证状态
+                    this.$nextTick(() => {
+                      this.$refs[formName].clearValidate();
+                    });
                   }
                 } else {
                   this.$message.error(res.msg || '操作失败')
@@ -251,11 +275,9 @@
                 this.$message.error('请求出错了：' + err)
               })
             }else{
-              debugger;
               //修改
               const params = {
-                ...this.ruleForm,
-                productDetail:editorContent
+                ...this.ruleForm
               }
               editProduct(params).then(res => {
                 if (res.code === 1) {

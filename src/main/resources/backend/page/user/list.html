@@ -117,6 +117,7 @@
                     class="blueBug"
                     @click="delMemberHandle(scope.row.id)"
                     :class="{notAdmin:user !== 'admin'}"
+                    v-if="scope.row.id != 1"
             >
               删除
             </el-button>

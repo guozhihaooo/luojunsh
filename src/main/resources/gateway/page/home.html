@@ -2,9 +2,610 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海洛钧科技 - 首页</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        /* 首屏Banner */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+        }
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        .hero-btn {
+            display: inline-block;
+            padding: 15px 50px;
+            background: #fff;
+            color: #667eea;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 区块标题 */
+        .section-title {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .section-title p {
+            font-size: 16px;
+            color: #999;
+        }
+        .section-title .line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* 产品展示 */
+        .product-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            padding: 0 10% 60px;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            width: 280px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-card .card-body {
+            padding: 20px;
+        }
+        .product-card .card-body h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product-card .card-body p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .more-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .more-link a {
+            display: inline-block;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .more-link a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* 售后服务 */
+        .service-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            padding: 0 10% 60px;
+            overflow: hidden;
+        }
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .marquee-content {
+            display: flex;
+            gap: 30px;
+            animation: scrollLeft 30s linear infinite;
+            width: max-content;
+        }
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .service-card {
+            width: 280px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .service-card .card-body {
+            padding: 20px;
+        }
+        .service-card .card-body h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .service-card .card-body p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* 荣誉资质 */
+        .honor-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            padding: 0 10% 60px;
+        }
+        .honor-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .honor-card {
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .honor-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .honor-card:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .honor-card h4 {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        /* 关于我们 */
+        .about-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 10%;
+            color: #fff;
+        }
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+        .about-image img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        /* 联系我们 */
+        .contact-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            padding: 60px 10%;
+        }
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contact-item {
+            text-align: center;
+        }
+        .contact-item i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .contact-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .contact-item p {
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
 </head>
 <body>
-<div>首页1</div>
+<div id="home-app">
+    <!-- 首屏Banner -->
+    <div class="hero-banner">
+        <div class="hero-content">
+            <h1>上海洛钧科技有限公司</h1>
+            <p>专注科技创新，引领行业发展</p>
+            <a href="#" class="hero-btn" @click.prevent="goToProducts">探索我们的产品</a>
+        </div>
+    </div>
+    
+    <!-- 产品中心 -->
+    <div class="product-section">
+        <div class="section-title">
+            <h2>产品中心</h2>
+            <p>PRODUCT CENTER</p>
+            <div class="line"></div>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" v-for="(item, index) in products" :key="index" @click="goToProducts">
+                <img :src="item.productMainImage" :alt="item.productName">
+                <div class="card-body">
+                    <h3>{{ item.productName }}</h3>
+                    <p>{{ item.productDescription }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="more-link">
+            <a href="#" @click.prevent="goToProducts">查看更多产品 →</a>
+        </div>
+    </div>
+    
+    <!-- 售后服务 -->
+    <div class="service-section">
+        <div class="section-title">
+            <h2>售后服务</h2>
+            <p>AFTER-SALES SERVICE</p>
+            <div class="line"></div>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <div class="service-card" v-for="(item, index) in serviceCases" :key="index" @click="goToAfterSales">
+                    <img :src="item.caseMainImage" :alt="item.caseName">
+                    <div class="card-body">
+                        <h3>{{ item.caseName }}</h3>
+                        <p>{{ item.customerName }}</p>
+                    </div>
+                </div>
+                <!-- 复制一份实现无缝滚动 -->
+                <div class="service-card" v-for="(item, index) in serviceCases" :key="'copy-' + index" @click="goToAfterSales">
+                    <img :src="item.caseMainImage" :alt="item.caseName">
+                    <div class="card-body">
+                        <h3>{{ item.caseName }}</h3>
+                        <p>{{ item.customerName }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="more-link">
+            <a href="#" @click.prevent="goToAfterSales">查看更多案例 →</a>
+        </div>
+    </div>
+    
+    <!-- 技术文章 -->
+    <div class="product-section">
+        <div class="section-title">
+            <h2>技术文章</h2>
+            <p>TECHNICAL ARTICLES</p>
+            <div class="line"></div>
+        </div>
+        <div class="news-grid">
+            <div class="news-card" v-for="(item, index) in techArticles" :key="index" @click="goToNews('2')">
+                <h3>{{ item.articleName }}</h3>
+                <div class="date">{{ item.createTime }}</div>
+            </div>
+        </div>
+        <div class="more-link">
+            <a href="#" @click.prevent="goToNews('2')">查看更多文章 →</a>
+        </div>
+    </div>
+    
+    <!-- 荣誉资质 -->
+    <div class="honor-section">
+        <div class="section-title">
+            <h2>荣誉资质</h2>
+            <p>HONORS & QUALIFICATIONS</p>
+            <div class="line"></div>
+        </div>
+        <div class="honor-grid">
+            <div class="honor-card" v-for="(item, index) in honors" :key="index" @click="goToHonors">
+                <img :src="item.honorImageUrl" :alt="item.honorName">
+                <h4>{{ item.honorName }}</h4>
+            </div>
+        </div>
+        <div class="more-link">
+            <a href="#" @click.prevent="goToHonors">查看更多荣誉 →</a>
+        </div>
+    </div>
+    
+    <!-- 关于我们 -->
+    <div class="about-section">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>关于我们</h2>
+                <div v-html="aboutContent"></div>
+            </div>
+            <div class="about-image">
+                <img :src="companyImage" alt="公司图片">
+            </div>
+        </div>
+    </div>
+    
+    <!-- 联系我们 -->
+<!--    <div class="contact-section">-->
+<!--        <div class="section-title">-->
+<!--            <h2>联系我们</h2>-->
+<!--            <p>CONTACT US</p>-->
+<!--            <div class="line"></div>-->
+<!--        </div>-->
+<!--        <div class="contact-grid">-->
+<!--            <div class="contact-item">-->
+<!--                <i class="el-icon-phone"></i>-->
+<!--                <h4>联系电话</h4>-->
+<!--                <p>{{ systemInfo.contactPhone }}</p>-->
+<!--            </div>-->
+<!--            <div class="contact-item">-->
+<!--                <i class="el-icon-message"></i>-->
+<!--                <h4>电子邮箱</h4>-->
+<!--                <p>{{ systemInfo.email }}</p>-->
+<!--            </div>-->
+<!--            <div class="contact-item">-->
+<!--                <i class="el-icon-location"></i>-->
+<!--                <h4>公司地址</h4>-->
+<!--                <p>{{ systemInfo.address }}</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../plugins/axios/axios.min.js"></script>
+<script src="../js/request.js"></script>
+<script src="../api/product.js"></script>
+<script src="../api/afterSalesCase.js"></script>
+<script src="../api/document.js"></script>
+<script src="../api/honor.js"></script>
+<script src="../api/system.js"></script>
+<script>
+    new Vue({
+        el: '#home-app',
+        data: {
+            products: [],
+            serviceCases: [],
+            techArticles: [],
+            honors: [],
+            aboutContent: '',
+            companyImage: '',
+            systemInfo: {}
+        },
+        created() {
+            this.getProducts();
+            this.getServiceCases();
+            this.getTechArticles();
+            this.getHonors();
+            this.getSystemInfo();
+        },
+        methods: {
+            // 获取产品列表
+            getProducts() {
+                getClientProductList({
+                    page: 1,
+                    pageSize: 6,
+                    proId: ''
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.products = res.data.records || [];
+                        for (let item of this.products) {
+                            item.productMainImage = `/common/download?name=${item.productMainImage}`;
+                        }
+                    }
+                });
+            },
+            // 获取售后服务案例
+            getServiceCases() {
+                getAfterSalesCasePageList({
+                    page: 1,
+                    pageSize: 6
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.serviceCases = res.data.records || [];
+                        for (let item of this.serviceCases) {
+                            item.caseMainImage = `/common/download?name=${item.caseMainImage}`;
+                        }
+                    }
+                });
+            },
+            // 获取技术文章
+            getTechArticles() {
+                getDocumentPage({
+                    page: 1,
+                    pageSize: 3,
+                    name: '',
+                    articleType: '2'
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.techArticles = res.data.records || [];
+                    }
+                });
+            },
+            // 获取荣誉资质
+            getHonors() {
+                getHonorPage({
+                    page: 1,
+                    pageSize: 4,
+                    name: ''
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.honors = res.data.records || [];
+                        for (let item of this.honors) {
+                            item.honorImageUrl = `/common/download?name=${item.honorImage}`;
+                        }
+                    }
+                });
+            },
+            // 获取系统信息
+            getSystemInfo() {
+                getSystemPage({}).then(res => {
+                    if (String(res.code) === '1') {
+                        this.systemInfo = res.data;
+                        this.aboutContent = res.data.aboutUs || '';
+                        this.companyImage = res.data.hostImg ? `/common/download?name=${res.data.hostImg}` : '';
+                    }
+                });
+            },
+            // 跳转到产品中心
+            goToProducts() {
+                window.parent.postMessage({
+                    type: 'navigate',
+                    url: 'page/product.html'
+                }, '*');
+            },
+            // 跳转到售后服务
+            goToAfterSales() {
+                window.parent.postMessage({
+                    type: 'navigate',
+                    url: 'page/afterSales.html'
+                }, '*');
+            },
+            // 跳转到新闻/技术文章
+            goToNews(type) {
+                window.parent.postMessage({
+                    type: 'navigate',
+                    url: 'page/news.html?articleType=' + type
+                }, '*');
+            },
+            // 跳转到荣誉资质
+            goToHonors() {
+                window.parent.postMessage({
+                    type: 'navigate',
+                    url: 'page/honor.html'
+                }, '*');
+            }
+        }
+    });
+</script>
 </body>
 </html>

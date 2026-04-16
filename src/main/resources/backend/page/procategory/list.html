@@ -33,7 +33,7 @@
         <el-input
                 v-model="name"
                 placeholder="请输入搜索名称"
-                style="width: 250px;margin-left: 150px"
+                style="width: 250px;margin-left: 60px"
                 clearable
                 @keyup.enter.native="getList"
         >
@@ -45,7 +45,6 @@
           ></i>
         </el-input>
         <el-button
-                style="margin-left: 880px"
                 v-if="!state"
                 type="primary"
                 @click="addProClass('add')"

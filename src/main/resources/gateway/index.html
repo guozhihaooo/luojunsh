@@ -5,10 +5,13 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>上海洛钧科技</title>
+  <link rel="shortcut icon" href="favicon.png">
   <!-- 引入样式 -->
   <link rel="stylesheet" href="plugins/element-ui/index.css" />
   <link rel="stylesheet" href="styles/common.css" />
   <link rel="stylesheet" href="styles/page.css" />
+  <!-- 智能客服样式 -->
+  <link rel="stylesheet" href="styles/customer-service.css" />
   <style>
 
     .carousel-container {
@@ -87,13 +90,13 @@
       line-height: 320px;
     }
     .label_home{
-      background-color: #363634;
+      background-color: #6879e2;
       color: aliceblue;
       text-align: left;
       padding-left: 5%;
     }
     .menu-container {
-       display: flex;
+       /*display: flex;*/
        justify-content: center;
      }
 
@@ -144,6 +147,73 @@
       border-bottom: 2px solid transparent;
       color: #666666;
     }
+
+    /* 图片导航栏样式 */
+    .nav-image-menu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 60px;
+      padding: 0 5%;
+      border-radius: 30px;
+      margin: 10px 5%;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 35px;
+      height: 44px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 22px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .nav-item:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .nav-item:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+    .nav-item:active {
+      transform: scale(0.95);
+    }
+    .nav-icon {
+      max-width: 100%;
+      max-height: 40px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+
   </style>
 </head>
 <body>
@@ -164,39 +234,28 @@
           <div>
             <el-input
                     v-model="input"
-                    suffix-icon = "el-icon-search"
                     placeholder="请输入产品关键字"
                     style="width: 250px;margin-left: 30px"
                     clearable
-                    @keyup.enter.native="handleQuery">
+                    @keyup.enter.native="handleQuery"
+                    @click.native="handleSearchClick">
+              <i slot="suffix" class="el-input__icon el-icon-search" style="cursor: pointer;" @click="handleQuery"></i>
+            </el-input>
           </div>
         </div>
       </div>
       <div class="menu-container">
-        <el-menu :default-active="activeIndex" class="el-menu-demo" mode="horizontal" @select="handleSelect">
-          <el-menu-item index="home.html">网站首页</el-menu-item>
-          <el-menu-item index="product.html">产品中心</el-menu-item>
-          <el-menu-item index="3">新闻中心</el-menu-item>
-          <el-menu-item index="4">技术文章</el-menu-item>
-          <el-menu-item index="5">荣誉资质</el-menu-item>
-          <el-menu-item index="6">在线留言</el-menu-item>
-          <el-menu-item index="7">关于我们</el-menu-item>
-          <el-menu-item index="8">联系我们</el-menu-item>
-        </el-menu>
+        <div class="nav-image-menu">
+          <div class="nav-item" :class="{active: activeNav === 'home.html'}" @click="handleSelect('home.html')">网站首页</div>
+          <div class="nav-item" :class="{active: activeNav === 'product.html'}" @click="handleSelect('product.html')">产品中心</div>
+          <div class="nav-item" :class="{active: activeNav === 'afterSales.html'}" @click="handleSelect('afterSales.html')">售后服务</div>
+          <div class="nav-item" :class="{active: activeNav === 'news2'}" @click="handleSelect('news.html?articleType=2')">技术文章</div>
+          <div class="nav-item" :class="{active: activeNav === 'honor.html'}" @click="handleSelect('honor.html')">荣誉资质</div>
+          <div class="nav-item" :class="{active: activeNav === 'message.html'}" @click="handleSelect('message.html')">在线留言</div>
+          <div class="nav-item" :class="{active: activeNav === 'about.html'}" @click="handleSelect('about.html')">关于我们</div>
+        </div>
       </div>
       <el-divider></el-divider>
-<!--      <template>-->
-<!--        <el-carousel :interval="3000" type="card" height="500px">-->
-<!--          <el-carousel-item v-for="item in imgFrom">-->
-<!--            <img-->
-<!--                    :src="item.carouselImage"-->
-<!--                    alt="轮播图"-->
-<!--                    style="width: 100%; height: 100%; object-fit: cover;"-->
-<!--            >-->
-<!--            <h3 class="carousel-text">{{ item.imageIntroduction }}</h3>-->
-<!--          </el-carousel-item>-->
-<!--        </el-carousel>-->
-<!--      </template>-->
 
       <template>
         <el-carousel height="500px" direction="vertical" :interval="3000">
@@ -214,48 +273,103 @@
     </el-header>
     <el-main style="backgroundColor: #ffffff;height: auto">
       <iframe
-              @click="a()"
-              scrolling="no"
               id="cIframe"
-              class="c_iframe"
-              name="cIframe"
               :src="iframeUrl"
               width="100%"
-              height="auto"
               frameborder="0"
-              v-show="!loading"
+              @load="onIframeLoad"
+              style="display: block;"
       ></iframe>
     </el-main>
-    <el-footer style="height: 260px;background-color: #363634;color: rgb(233 238 243)">
+    <el-footer style="height: 290px;background-color: #6879e2;color: rgb(233 238 243)">
       <div>
         <template>
-          <div  class="label-footer">
-            <img :src="imageUrl1" alt="" style="width: 200px; height: 60px"/>
-            <div style="width: 100px"></div>
+          <div  class="label-footer" style="margin-top: 30px">
+            <img :src="imageUrl1" alt="" style="width: 100px; height: 100px"/>
+            <div style="width: 50px"></div>
             <el-divider direction="vertical"></el-divider>
-              <div style="width: 370px;display: grid">
+              <div style="width: 280px;display: grid">
+                <span style="height: 10px" class="el-icon-phone">电话</span>
+                <span style="height: 30px">{{ruleForm.contactPhone}}</span>
+              </div>
+            <el-divider direction="vertical"></el-divider>
+              <div style="width: 300px;display: grid">
                 <span style="height: 10px" class="el-icon-message">邮箱</span>
                 <span style="height: 30px">{{ruleForm.email}}</span>
               </div>
             <el-divider direction="vertical"></el-divider>
-              <div style="width: 370px;display: grid">
-                <span style="height: 10px" class="el-icon-message">地址</span>
+              <div style="width: 350px;display: grid">
+                <span style="height: 10px" class="el-icon-location">地址</span>
                 <span style="height: 30px">{{ruleForm.address}}</span>
               </div>
             <el-divider direction="vertical"></el-divider>
-              <div style="width: 370px;display: grid">
-                <span style="margin-top: 120px"><img :src="imageUrl3" alt="" style="width: 140px; height: 140px" /></span>
-                <span style="height: 30px;color: white">扫一扫,关注我们</span>
+              <div style="width: 180px;display: grid">
+                <span style="margin-top: 100px"><img :src="imageUrl3" alt="" style="width: 120px; height: 120px" /></span>
+                <span style="color: white">扫一扫,关注我们</span>
               </div>
           </div>
         </template>
         <div class="label-item2">
           <span style="margin-right: 30px">{{ruleForm.copyrightInfo}}</span>
-          <span>备案号：{{ruleForm.recordNumber}}</span>
+          <span>备案号：<a :href="'https://beian.miit.gov.cn/#/Integrated/index'" target="_blank" style="color: rgb(233 238 243); text-decoration: none; cursor: pointer;">{{ruleForm.recordNumber}}</a></span>
         </div>
       </div>
     </el-footer>
   </el-container>
+
+  <!-- 智能客服悬浮按钮 -->
+  <div class="customer-service-btn" @click="toggleChat" v-show="!chatVisible">
+    <span class="icon">💬</span>
+    <span class="badge" v-if="unreadCount > 0">{{unreadCount}}</span>
+  </div>
+
+  <!-- 聊天窗口 -->
+  <div class="chat-window" v-show="chatVisible">
+    <!-- 聊天头部 -->
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <div class="avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>洛钧智能客服</h4>
+          <p>在线服务中</p>
+        </div>
+      </div>
+      <span class="chat-close" @click="toggleChat">✕</span>
+    </div>
+
+    <!-- 消息列表 -->
+    <div class="chat-messages" ref="chatMessages">
+      <div v-for="(msg, index) in chatMessages" :key="index" :class="['chat-message', msg.type]">
+        <div class="msg-avatar">{{ msg.type === 'bot' ? '🤖' : '👤' }}</div>
+        <div class="msg-content">
+          <div v-html="msg.content"></div>
+          <div class="msg-time" style="font-size: 11px; margin-top: 4px; opacity: 0.6;">{{ msg.time }}</div>
+        </div>
+      </div>
+      <!-- 正在输入指示器 -->
+      <div class="chat-message bot" v-if="isTyping">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-content">
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷回复 -->
+    <div class="chat-quick-replies">
+      <button class="quick-reply-btn" v-for="(reply, index) in quickReplies" :key="index" @click="sendQuickReply(reply)">
+        {{ reply }}
+      </button>
+    </div>
+
+    <!-- 输入框 -->
+    <div class="chat-input">
+      <input v-model="userInput" @keyup.enter="sendMessage" placeholder="请输入您的问题..." />
+      <button @click="sendMessage">📤</button>
+    </div>
+  </div>
 </div>
 <!-- 开发环境版本，包含了有帮助的命令行警告 -->
 <script src="plugins/vue/vue.js"></script>
@@ -264,11 +378,14 @@
 <!-- 引入axios -->
 <script src="plugins/axios/axios.min.js"></script>
 <script src="js/request.js"></script>
+<script src="js/customer-service.js"></script>
 <script src="./api/system.js"></script>
 <script src="./api/carousel.js"></script>
+<script src="./api/product.js"></script>
 <script>
   new Vue({
     el: '#combo-app',
+    mixins: [customerServiceMixin],
     data() {
       return {
         imgFrom:{},
@@ -279,15 +396,16 @@
         imageUrl2:'',
         imageUrl3:'',
         activeIndex:'home.html',
+        activeNav: 'home.html',
         page: 1,
-        iframeUrl:'page/product.html',
-        pageSize: 10,
+        iframeUrl:'page/home.html',
+        pageSize: 12,
         tableData : [],
         dishState : '',
         checkList: [],
         loading: false,
-        observer: null, // MutationObserver实例
-        resizeTimer: null // 防抖计时器
+        productList: [], // 产品列表
+        showSearchResult: false // 是否显示搜索结果
       }
     },
     computed: {
@@ -298,17 +416,19 @@
       this.getImgList();
     },
     mounted() {
-
-      // 初始加载iframe
-      this.loadIframe();
-
-      // 监听窗口大小变化，处理响应式布局
-      window.addEventListener('resize', this.handleWindowResize);
+      // 监听子页面发送的高度调整消息
+      window.addEventListener('message', this.handleMessage);
+      // 初始设置iframe高度
+      setTimeout(() => {
+        this.adjustIframeHeight();
+      }, 500);
     },
     beforeDestroy() {
       // 清理资源
-      this.disconnectObserver();
-      window.removeEventListener('resize', this.handleWindowResize);
+      window.removeEventListener('message', this.handleMessage);
+      if (this.heightCheckInterval) {
+        clearInterval(this.heightCheckInterval);
+      }
     },
     methods: {
       init () {
@@ -335,136 +455,51 @@
           this.$message.error('请求出错了：' + err)
         })
       },
-      loadIframe() {
-        debugger;
+      // iframe加载完成时调整高度
+      onIframeLoad() {
+        this.adjustIframeHeight();
+      },
+      // 调整iframe高度
+      adjustIframeHeight() {
         const iframe = document.getElementById('cIframe');
-
-        // 断开之前的observer（如果有）
-        this.disconnectObserver();
-
-        // 监听iframe加载新页面完成事件（关键：确保新页面完全加载后再获取高度）
-        iframe.onload = () => {
-          this.loading = false;
-
+        if (iframe) {
           try {
-            // 获取新页面的window和document对象
-            const iframeWindow = iframe.contentWindow;
-            const doc = iframeWindow.document;
-
-            // 等待新页面DOM完全渲染（解决新页面图片/动态内容加载延迟问题）
-            const checkRenderComplete = () => {
-              // 新页面的实际内容高度
-              const contentHeight = Math.max(
-                      doc.body.scrollHeight,
-                      doc.body.offsetHeight,
-                      doc.documentElement.clientHeight,
-                      doc.documentElement.scrollHeight,
-                      doc.documentElement.offsetHeight
-              );
-
-              // 新页面的窗口可视高度
-              const windowHeight = iframeWindow.innerHeight;
-
-              // 取内容高度和窗口高度的最大值（确保内容完全显示）
-              const finalHeight = Math.max(contentHeight, windowHeight);
-
-              // 应用高度（无论新页面高度比之前大还是小）
-              iframe.style.height = 'auto'; // 先重置
-              iframe.style.height = `${finalHeight}px`;
-
-              // 如果是动态加载的内容，可能需要多次检查
-              if (contentHeight < 100) { // 假设最小内容高度不会小于100px
-                setTimeout(checkRenderComplete, 100);
-              }
-            };
-
-            // 立即执行一次，然后处理可能的动态内容
-            checkRenderComplete();
-
-            // 监听新页面内部的尺寸变化（包括窗口和内容）
-            if (doc.body) {
-              this.observer = new MutationObserver(() => {
-                this.debounceUpdateIframeHeight(iframe);
-              });
-
-              this.observer.observe(doc.body, {
-                childList: true,
-                subtree: true,
-                attributes: true,
-                characterData: true
-              });
-
-              // 监听新页面的window resize事件
-              iframeWindow.addEventListener('resize', () => {
-                this.debounceUpdateIframeHeight(iframe);
-              });
-            }
-          } catch (e) {
-            console.error('跨域限制，无法访问新页面内容:', e);
-            // 跨域时尝试使用iframe自身的offsetHeight作为 fallback
-            setTimeout(() => {
-              iframe.style.height = 'auto';
-              iframe.style.height = `${iframe.offsetHeight}px`;
-            }, 500);
-          }
-        };
-
-        // 主动触发一次加载（如果需要立即加载新页面）
-        if (iframe.src) {
-          iframe.src = iframe.src; // 强制刷新iframe以加载新页面并触发onload
-        }
-      },
-      updateIframeHeight(iframe) {
-        try {
-          const iframeWindow = iframe.contentWindow;
-          const doc = iframeWindow.document;
-
-          // 同时获取新页面的内容高度和窗口高度
-          const contentHeight = Math.max(
-                  doc.body.scrollHeight,
-                  doc.body.offsetHeight,
-                  doc.documentElement.clientHeight
-          );
-          const windowHeight = iframeWindow.innerHeight;
-
-          // 确保高度同步（包括减少的情况）
-          iframe.style.height = 'auto';
-          iframe.style.height = `${Math.max(contentHeight, windowHeight)}px`;
-        } catch (e) {
-          console.error('无法更新新页面高度:', e);
-        }
-      },
-// 其他方法（debounceUpdateIframeHeight、pollingUpdateIframeHeight、disconnectObserver）保持不变
-      debounceUpdateIframeHeight(iframe) {
-        clearTimeout(this.resizeTimer);
-        this.resizeTimer = setTimeout(() => {
-          this.updateIframeHeight(iframe);
-        }, 50);
-      },
-      pollingUpdateIframeHeight(iframe) {
-        let lastHeight = 0;
-        const interval = setInterval(() => {
-          try {
-            const iframeWindow = iframe.contentWindow;
-            const currentHeight = Math.max(
-                    iframeWindow.document.body.scrollHeight,
-                    iframeWindow.innerHeight
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            const height = Math.max(
+              iframeDoc.body.scrollHeight,
+              iframeDoc.body.offsetHeight,
+              iframeDoc.documentElement.scrollHeight,
+              iframeDoc.documentElement.offsetHeight
             );
-
-            if (currentHeight !== lastHeight) {
-              iframe.style.height = 'auto';
-              iframe.style.height = `${currentHeight}px`;
-              lastHeight = currentHeight;
-            }
+            iframe.style.height = height + 'px';
           } catch (e) {
-            clearInterval(interval);
+            console.log('无法调整iframe高度:', e);
           }
-        }, 300);
+        }
       },
-      disconnectObserver() {
-        if (this.observer) {
-          this.observer.disconnect();
-          this.observer = null;
+      // 定时检查iframe高度变化
+      startHeightCheck() {
+        if (this.heightCheckInterval) {
+          clearInterval(this.heightCheckInterval);
+        }
+        this.heightCheckInterval = setInterval(() => {
+          this.adjustIframeHeight();
+        }, 1000); // 每秒检查一次
+      },
+      // 处理子页面发送的消息
+      handleMessage(event) {
+        if (event.data && event.data.type === 'resizeIframe') {
+          const iframe = document.getElementById('cIframe');
+          if (iframe && event.data.height) {
+            iframe.style.height = event.data.height + 'px';
+          }
+        }
+        // 处理子页面导航请求
+        if (event.data && event.data.type === 'navigate') {
+          this.iframeUrl = event.data.url;
+          setTimeout(() => {
+            this.startHeightCheck();
+          }, 500);
         }
       },
       // async init () {
@@ -486,8 +521,48 @@
         return `/common/download?name=${image}`
       },
       handleQuery() {
-        this.page = 1;
-        this.init();
+        if (this.input && this.input.trim()) {
+          // 调用产品搜索接口
+          this.searchProducts();
+        } else {
+          this.$message.warning('请输入搜索关键字');
+        }
+      },
+      // 处理搜索框点击事件
+      handleSearchClick(event) {
+        // 如果点击的是清除按钮，不执行搜索
+        if (event.target.classList.contains('el-icon-circle-close')) {
+          return;
+        }
+      },
+      // 搜索产品
+      searchProducts() {
+        this.showSearchResult = true;
+        getClientProductList({
+          page: this.page,
+          pageSize: this.pageSize,
+          name: this.input.trim()
+        }).then(res => {
+          if (String(res.code) === '1') {
+            this.productList = res.data.records || [];
+            this.counts = res.data.total;
+            // 处理图片路径
+            for(let item of this.productList) {
+              if (item.productMainImage) {
+                item.productMainImage = `/common/download?name=${item.productMainImage}`;
+              }
+            }
+            // 切换到产品中心页面展示搜索结果
+            this.iframeUrl = 'page/product.html?keyword=' + encodeURIComponent(this.input.trim());
+            setTimeout(() => {
+              this.startHeightCheck();
+            }, 500);
+          } else {
+            this.$message.error(res.msg || '搜索失败');
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err);
+        });
       },
 
       // 删除
@@ -520,7 +595,12 @@
       },
       //导航栏选择页面
       handleSelect(val){
-        this.iframeUrl = 'page/'+val
+        this.activeNav = val.includes('?') ? (val.includes('articleType=1') ? 'news1' : 'news2') : val;
+        this.iframeUrl = 'page/' + val;
+        // 切换页面后启动高度检查
+        setTimeout(() => {
+          this.startHeightCheck();
+        }, 500);
       },
 
       // 全部操作
@@ -533,11 +613,19 @@
       },
       handleSizeChange (val) {
         this.pageSize = val
-        this.init()
+        if (this.showSearchResult) {
+          this.searchProducts();
+        } else {
+          this.init()
+        }
       },
       handleCurrentChange (val) {
         this.page = val
-        this.init()
+        if (this.showSearchResult) {
+          this.searchProducts();
+        } else {
+          this.init()
+        }
       }
     }
   })

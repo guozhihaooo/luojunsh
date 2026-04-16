@@ -38,6 +38,8 @@ public class ClientProductController {
         LambdaQueryWrapper<Product> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.select(Product::getId,Product::getProductMainImage,Product::getProductName,Product::getProductCategoryId,Product::getProductModel,Product::getManufacturerNature,Product::getProductDetail,Product::getProStatus);
         queryWrapper.eq(Product::getIsDeleted,0);
+        // 只查询已上架的产品
+        queryWrapper.eq(Product::getProStatus,1);
         queryWrapper.like(StringUtils.isNotEmpty(name),Product::getProductName,name);
         queryWrapper.eq(StringUtils.isNotEmpty(proId),Product::getProductCategoryId,proId);
         queryWrapper.orderByDesc(Product::getCreateTime);
@@ -99,6 +101,10 @@ public class ClientProductController {
     public R<Product> getById(@PathVariable Long id) {
         log.info("根据id查询产品信息 = {}",id);
         Product product = productService.getById(id);
+        // 检查产品是否存在且已上架
+        if (product == null || product.getIsDeleted() == 1 || product.getProStatus() != 1) {
+            return R.error("产品不存在或已下架");
+        }
         return R.success(product);
     }
 

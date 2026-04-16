@@ -23,12 +23,12 @@
                 class="demo-ruleForm"
         >
             <div>
-                <el-form-item label="荣誉名称:" prop="name" >
-                    <el-input v-model="ruleForm.honorName" placeholder="请填写文章名称" maxlength="20"/>
+                <el-form-item label="荣誉名称:" prop="honorName" required>
+                    <el-input v-model="ruleForm.honorName" placeholder="请填写荣誉名称" maxlength="20"/>
                 </el-form-item>
             </div>
             <div>
-                <el-form-item label="荣誉图片:" class="uploadImg">
+                <el-form-item label="荣誉图片:" class="uploadImg" prop="honorImage" required>
                     <el-upload
                             class="avatar-uploader"
                             action="/common/upload"
@@ -43,7 +43,7 @@
                 </el-form-item>
             </div>
             <div>
-                <el-form-item label="荣誉描述:" prop="name" >
+                <el-form-item label="荣誉描述:" prop="honorDescription" required>
                     <el-input
                             type="textarea"
                             placeholder="请输入内容"
@@ -66,7 +66,7 @@
                             class="continue"
                             @click="submitForm('ruleForm', true)"
                     >
-                        保存并继续添加套餐
+                        保存并继续添加
                     </el-button>
                 </el-form-item>
             </div>
@@ -97,7 +97,18 @@
                     honorImage:'',
                     honorDescription:'',
                 },
-
+                // 将 rules 移到 data 中以确保验证规则稳定生效
+                rules: {
+                    honorName: [
+                        { required: true, message: '请输入荣誉名称', trigger: 'blur' }
+                    ],
+                    honorImage: [
+                        { required: true, message: '请上传荣誉图片', trigger: 'change' }
+                    ],
+                    honorDescription: [
+                        { required: true, message: '请输入荣誉描述', trigger: 'blur' }
+                    ]
+                }
             }
         },
         computed: {

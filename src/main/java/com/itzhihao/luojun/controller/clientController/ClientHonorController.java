@@ -86,4 +86,21 @@ public class ClientHonorController {
         return R.success(byId);
     }
 
+    /**
+     * 荣誉资质点击量+1
+     * @param id
+     * @return
+     */
+    @PostMapping("/click/{id}")
+    public R<String> addClickCount(@PathVariable Long id) {
+        log.info("增加荣誉资质点击量, id = {}", id);
+        Honor honor = honorService.getById(id);
+        if (honor != null) {
+            honor.setClickCount((honor.getClickCount() == null ? 0 : honor.getClickCount()) + 1);
+            honorService.updateById(honor);
+            return R.success("点击量增加成功");
+        }
+        return R.error("荣誉不存在");
+    }
+
 }

@@ -21,7 +21,7 @@
             label-width="180px"
             class="demo-ruleForm"
     >
-      <el-form-item label="类别名称:" prop="categoryName">
+      <el-form-item label="类别名称:" prop="categoryName" required>
         <el-input v-model="ruleForm.categoryName" placeholder="请输入名称" maxlength="20"/>
       </el-form-item>
       <el-form-item label="类别描述:" prop="categoryDescription">
@@ -32,7 +32,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="分类级别:" prop="categoryLevel">
+      <el-form-item label="分类级别:" prop="categoryLevel" required>
         <el-select  v-model="ruleForm.categoryLevel" clearable placeholder="请选择分类"
                     @change="chick()">
           <el-option
@@ -44,7 +44,7 @@
         </el-select>
       </el-form-item>
 
-      <el-form-item label="上级分类:" prop="parentId" v-if="isShow">
+      <el-form-item label="上级分类:" prop="parentId" required v-if="isShow">
         <el-select  v-model="ruleForm.parentId" clearable placeholder="请选择一级产品">
           <el-option
                   v-for="item in seleteDate"
@@ -121,22 +121,17 @@
           categoryLevel:1,
           categoryStatus:'1',
           parentId: ''
-        }
-      }
-    },
-    computed: {
-      rules () {
-        return {
-          //账号
-          // username: [
-          //   {
-          //     required: true, 'validator': checkUserName, trigger: 'blur'
-          //   }
-          // ],
-          // //姓名
-          // name: [{ required: true, 'validator': checkName, 'trigger': 'blur' }],
-          // 'phone': [{ 'required': true, 'validator': checkPhone, 'trigger': 'blur' }],
-          // 'idCard': [{ 'required': true, 'validator': validID, 'trigger': 'blur' }]
+        },
+        rules: {
+          categoryName: [
+            { required: true, message: '请输入类别名称', trigger: 'blur' }
+          ],
+          categoryLevel: [
+            { required: true, message: '请选择分类级别', trigger: 'change' }
+          ],
+          parentId: [
+            { required: true, message: '请选择上级分类', trigger: 'change' }
+          ]
         }
       }
     },
@@ -204,6 +199,10 @@
                       categoryStatus:'1',
                       parentId: ''
                     }
+                    // 清除验证状态
+                    this.$nextTick(() => {
+                      this.$refs[formName].clearValidate();
+                    });
                   }
                 } else {
                   this.$message.error(res.msg || '操作失败')

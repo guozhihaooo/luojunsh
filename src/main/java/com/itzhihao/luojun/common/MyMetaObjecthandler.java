@@ -19,8 +19,17 @@ public class MyMetaObjecthandler implements MetaObjectHandler {
         log.info("公共字段填充【insert】");
         metaObject.setValue("createTime", LocalDateTime.now());
         metaObject.setValue("modifyTime", LocalDateTime.now());
-        metaObject.setValue("creator", BaseContext.getCurrentId());
-        metaObject.setValue("modifier", BaseContext.getCurrentId());
+        // 如果 creator 为空，则填充默认值 0（匿名用户）
+        if (metaObject.getValue("creator") == null) {
+            metaObject.setValue("creator", 0L);
+        } else {
+            metaObject.setValue("creator", BaseContext.getCurrentId());
+        }
+        if (metaObject.getValue("modifier") == null) {
+            metaObject.setValue("modifier", 0L);
+        } else {
+            metaObject.setValue("modifier", BaseContext.getCurrentId());
+        }
     }
 
     @Override

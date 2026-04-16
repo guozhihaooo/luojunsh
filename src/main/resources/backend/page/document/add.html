@@ -23,12 +23,12 @@
           class="demo-ruleForm"
         >
           <div>
-            <el-form-item label="文章名称:" prop="name" >
+            <el-form-item label="文章名称:" prop="articleName" required>
               <el-input v-model="ruleForm.articleName" placeholder="请填写文章名称" maxlength="20"/>
             </el-form-item>
           </div>
           <div>
-            <el-form-item label="文章类型:" prop="name" >
+            <el-form-item label="文章类型:" prop="articleType" required>
               <el-select v-model="ruleForm.articleType" placeholder="请选择">
                 <el-option
                         v-for="item in options"
@@ -39,7 +39,7 @@
               </el-select>
             </el-form-item>
           </div>
-            <el-form-item label="文档详情:" >
+            <el-form-item label="文档详情:" prop="articleDetail" required>
               <textarea name="editor" id="editor"></textarea>
             </el-form-item>
 
@@ -93,7 +93,33 @@
               value: '2',
               label: '技术文档'
             }],
-
+            // 将 rules 移到 data 中以确保验证规则稳定生效
+            rules: {
+              articleName: [
+                { required: true, message: '请输入文章名称', trigger: 'blur' }
+              ],
+              articleType: [
+                { required: true, message: '请选择文章类型', trigger: 'change' }
+              ],
+              articleDetail: [
+                { 
+                  validator: function(rule, value, callback) {
+                    if (!CKEDITOR.instances || !CKEDITOR.instances.editor) {
+                      callback();
+                      return;
+                    }
+                    var content = CKEDITOR.instances.editor.getData();
+                    var text = content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim();
+                    if (!text) {
+                      callback(new Error('请输入文档详情'));
+                    } else {
+                      callback();
+                    }
+                  },
+                  trigger: 'change'
+                }
+              ]
+            }
           }
         },
         computed: {
@@ -104,39 +130,55 @@
         created() {
           this.id = requestUrlParam('id')
           this.actionType = this.id ? 'edit' : 'add'
-          if (this.id) {
-            this.init()
-          }
+          // 不在这里调用 init()，等到 mounted 中 CKEditor 就绪后再调用
         },
         mounted() {
-          CKEDITOR.replace('editor');
+          const editor = CKEDITOR.replace('editor');
           CKEDITOR.config.versionCheck = false;
+          // 监听编辑器实例就绪事件
+          editor.on('instanceReady', () => {
+            console.log('CKEditor 已就绪');
+            // 如果是编辑模式，在编辑器就绪后加载数据
+            if (this.id) {
+              this.init();
+            }
+          });
         },
         methods: {
           //获取详情数据
           init(){
             queryDocumentById(this.id).then(res => {
-              console.log(res)
+              console.log('获取文档详情:', res)
               if (String(res.code) === '1') {
-                console.log(res.data)
+                console.log('文档数据:', res.data)
                 this.ruleForm = res.data
-                CKEDITOR.instances.editor.setData(res.data.articleDetail)
+                // 此时 CKEditor 已经就绪，直接设置内容
+                if (CKEDITOR.instances && CKEDITOR.instances.editor) {
+                  CKEDITOR.instances.editor.setData(res.data.articleDetail || '');
+                  console.log('富文本内容已设置，长度:', (res.data.articleDetail || '').length);
+                } else {
+                  console.error('CKEditor 实例不存在');
+                }
               } else {
                 this.$message.error(res.msg || '操作失败')
               }
+            }).catch(err => {
+              console.error('获取文档详情失败:', err);
+              this.$message.error('获取文档详情失败')
             })
           },
           //提交保存
           submitForm(formName, st) {
-            //获取富文本内容
-            var articleDetail = CKEDITOR.instances.editor.getData();
+            //获取富文本内容并更新到 ruleForm
+            if (CKEDITOR.instances.editor) {
+              this.ruleForm.articleDetail = CKEDITOR.instances.editor.getData();
+            }
             this.$refs[formName].validate((valid) => {
               if (valid){
                 //新增
                 if (this.actionType === 'add'){
                   const params = {
-                    ...this.ruleForm,
-                    articleDetail:articleDetail
+                    ...this.ruleForm
                   }
                   addDocument(params).then(res => {
                     if (res.code === 1) {
@@ -144,13 +186,20 @@
                       if (!st) {
                         this.goBack()
                       } else {
-                        debugger;
-                        this.getSeleteList();
+                        // 保存并继续添加：重置表单并清除验证状态
                         this.ruleForm = {
                           articleName:'',
                           articleType:'',
                           articleDetail:'',
                         }
+                        // 清空富文本编辑器
+                        if (CKEDITOR.instances.editor) {
+                          CKEDITOR.instances.editor.setData('');
+                        }
+                        // 清除验证状态
+                        this.$nextTick(() => {
+                          this.$refs[formName].clearValidate();
+                        });
                       }
                     } else {
                       this.$message.error(res.msg || '操作失败')
@@ -159,11 +208,9 @@
                     this.$message.error('请求出错了：' + err)
                   })
                 }else{
-                  debugger;
                   //修改
                   const params = {
-                    ...this.ruleForm,
-                    articleDetail:articleDetail
+                    ...this.ruleForm
                   }
                   editDocument(params).then(res => {
                     if (res.code === 1) {
