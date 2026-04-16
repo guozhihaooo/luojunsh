@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="../../plugins/element-ui/index.css" />
+  <link rel="stylesheet" href="../../styles/common.css" />
+  <link rel="stylesheet" href="../../styles/page.css" />
+</head>
+<body>
+<div class="addBrand-container" id="member-add-app">
+  <div class="container">
+    <el-form
+            ref="ruleForm"
+            :model="ruleForm"
+            :rules="rules"
+            :inline="false"
+            label-width="180px"
+            class="demo-ruleForm"
+    >
+      <el-form-item label="类别名称:" prop="categoryName" required>
+        <el-input v-model="ruleForm.categoryName" placeholder="请输入名称" maxlength="20"/>
+      </el-form-item>
+      <el-form-item label="类别描述:" prop="categoryDescription">
+        <el-input
+                v-model="ruleForm.categoryDescription"
+                placeholder="请输入类别描述"
+                maxlength="20"
+        />
+      </el-form-item>
+
+      <el-form-item label="分类级别:" prop="categoryLevel" required>
+        <el-select  v-model="ruleForm.categoryLevel" clearable placeholder="请选择分类"
+                    @change="chick()">
+          <el-option
+                  v-for="item in options"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value">
+          </el-option>
+        </el-select>
+      </el-form-item>
+
+      <el-form-item label="上级分类:" prop="parentId" required v-if="isShow">
+        <el-select  v-model="ruleForm.parentId" clearable placeholder="请选择一级产品">
+          <el-option
+                  v-for="item in seleteDate"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value">
+          </el-option>
+        </el-select>
+      </el-form-item>
+
+      <el-form-item label="状态:" prop="categoryStatus">
+        <el-switch
+                v-model="ruleForm.categoryStatus"
+                active-color="#13ce66"
+                inactive-color="#ff4949"
+                active-value="1"
+                inactive-value="0"
+        >
+        </el-switch>
+      </el-form-item>
+      <el-form-item label="排序号:" prop="sortValue">
+        <el-input-number  style="width: auto" v-model="ruleForm.sortValue" :min="1" :max="1000"></el-input-number>
+      </el-form-item>
+      <div class="subBox address">
+        <el-form-item>
+          <el-button  @click="goBack()">
+            取消
+          </el-button>
+          <el-button
+                  type="primary"
+                  @click="submitForm('ruleForm', false)"
+          >
+            保存
+          </el-button>
+          <el-button
+                  v-if="actionType == 'add'"
+                  type="primary"
+                  class="continue"
+                  @click="submitForm('ruleForm', true)"
+          >
+            保存并继续添加
+          </el-button>
+        </el-form-item>
+      </div>
+    </el-form>
+  </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../../plugins/axios/axios.min.js"></script>
+<script src="../../js/request.js"></script>
+<script src="../../api/productCategory.js"></script>
+<script src="../../js/validate.js"></script>
+<script src="../../js/index.js"></script>
+<script>
+  new Vue({
+    el: '#member-add-app',
+    data() {
+      return {
+        id: '',
+        actionType : '',
+        seleteDate:[],
+        //控制选择上级分类是否显示
+        isShow:false,
+        //分类级别
+        options:[{label:"一级分类",value:1},{label:"二级分类",value:2}],
+        ruleForm : {
+          sortValue:1,
+          categoryName:'',
+          categoryDescription:'',
+          categoryLevel:1,
+          categoryStatus:'1',
+          parentId: ''
+        },
+        rules: {
+          categoryName: [
+            { required: true, message: '请输入类别名称', trigger: 'blur' }
+          ],
+          categoryLevel: [
+            { required: true, message: '请选择分类级别', trigger: 'change' }
+          ],
+          parentId: [
+            { required: true, message: '请选择上级分类', trigger: 'change' }
+          ]
+        }
+      }
+    },
+    created() {
+      this.id = requestUrlParam('id')
+      this.actionType = this.id ? 'edit' : 'add'
+      if (this.id) {
+        this.init()
+      }
+      //获取下拉列表
+      this.getSeleteList();
+    },
+    mounted() {
+    },
+    methods: {
+      //获取详情
+      async init () {
+        queryCategoryById(this.id).then(res => {
+          console.log(res)
+          if (String(res.code) === '1') {
+            console.log(res.data)
+            this.ruleForm = res.data
+            this.ruleForm.categoryStatus = String(this.ruleForm.categoryStatus)
+          } else {
+            this.$message.error(res.msg || '操作失败')
+          }
+        })
+      },
+      //获取一级下拉列表
+      getSeleteList(){
+        getSelectList(1).then(res => {
+          console.log(res)
+          debugger;
+          this.seleteDate = [];
+          res.data.forEach(item => {
+            this.seleteDate.push({
+              value: item.id,
+              label: item.categoryName
+            })
+          })
+        })
+      },
+      //保存/修改
+      submitForm (formName, st) {
+        this.$refs[formName].validate((valid) => {
+          if (valid){
+            //新增
+            if (this.actionType === 'add'){
+              const params = {
+                ...this.ruleForm
+              }
+              addProductCategory(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('产品类别添加成功！')
+                  if (!st) {
+                    this.goBack()
+                  } else {
+                    debugger;
+                    this.getSeleteList();
+                    this.ruleForm = {
+                      sortValue:1,
+                      categoryName:'',
+                      categoryDescription:'',
+                      categoryLevel:1,
+                      categoryStatus:'1',
+                      parentId: ''
+                    }
+                    // 清除验证状态
+                    this.$nextTick(() => {
+                      this.$refs[formName].clearValidate();
+                    });
+                  }
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }else{
+              debugger;
+              //修改
+              const params = {
+                ...this.ruleForm
+              }
+              editProductCategory(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('产品类别信息修改成功！')
+                  this.goBack()
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }
+          }else {
+            console.log('error submit!!')
+            return false
+          }
+        })
+      },
+      //选中级别
+      chick(){
+        if(this.ruleForm.categoryLevel == 2){
+          this.isShow = true;
+        }else{
+          this.isShow = false;
+          this.ruleForm.parentId = '';
+        }
+      },
+      goBack(){
+        window.parent.menuHandle({
+          id: '3',
+          url: '/backend/page/procategory/list.html',
+          name: '产品管理'
+        },false)
+      }
+    }
+  })
+</script>
+</body>
+</html>

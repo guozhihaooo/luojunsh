@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线留言</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <style>
+        .list_right {
+            width: 100%;
+        }
+        .box_bt {
+            width: 100%;
+            overflow: hidden;
+            font-size: 14px;
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        .bt_text_y {
+            font-size: 14px;
+            line-height: 31px;
+            float: right;
+            min-height: 30px;
+            margin-top: -36px;
+            max-width: 81%;
+            padding-left: 20px;
+        }
+        .box_right_title {
+            color: #555;
+            line-height: 38px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .bt_text_y span {
+            float: right;
+            color: rgb(102, 102, 102);
+            width: 100%;
+            text-overflow: ellipsis;
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .message-form {
+            margin-top: 20px;
+            max-width: 900px;
+        }
+        .message-form .form-item {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .message-form .form-label {
+            width: 120px;
+            text-align: right;
+            padding-right: 15px;
+            line-height: 40px;
+            font-size: 14px;
+            color: #666;
+        }
+        .message-form .form-label .required {
+            color: #f56c6c;
+            margin-right: 3px;
+        }
+        .message-form .form-content {
+            flex: 1;
+        }
+        .message-form .form-content input,
+        .message-form .form-content textarea,
+        .message-form .form-content select {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+            padding: 0 10px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .message-form .form-content input:focus,
+        .message-form .form-content textarea:focus,
+        .message-form .form-content select:focus {
+            border-color: #409eff;
+        }
+        .message-form .form-content textarea {
+            height: 100px;
+            padding: 10px;
+            resize: vertical;
+        }
+        .message-form .form-content select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%23999" d="M6 8L1 3h10z"/></svg>') no-repeat right 10px center;
+            cursor: pointer;
+        }
+        .captcha-row {
+            display: flex;
+            align-items: center;
+        }
+        .captcha-input {
+            width: 120px !important;
+            margin-right: 10px;
+        }
+        .captcha-img {
+            height: 36px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .captcha-tip {
+            font-size: 12px;
+            color: #999;
+        }
+        .form-buttons {
+            margin-top: 30px;
+            padding-left: 120px;
+        }
+        .form-buttons .btn {
+            padding: 10px 40px;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        .btn-submit {
+            background-color: #0075c1;
+            color: #fff;
+        }
+        .btn-submit:hover {
+            background-color: #005a96;
+        }
+        .btn-reset {
+            background-color: #ffaa33;
+            color: #fff;
+        }
+        .btn-reset:hover {
+            background-color: #e69920;
+        }
+    </style>
+</head>
+<body style="height: auto">
+<div id="message-app">
+    <div style="height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+            <div class="list_right">
+                <div class="box_bt">
+                    <div class="box_right_title">在线留言</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>在线留言
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="message-form">
+                    <!-- 产品 -->
+                    <div class="form-item">
+                        <div class="form-label"><span class="required">*</span>产品：</div>
+                        <div class="form-content">
+                            <el-input v-model="form.consultedProduct" placeholder="请输入产品名称"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 单位 -->
+                    <div class="form-item">
+                        <div class="form-label">您的单位：</div>
+                        <div class="form-content">
+                            <el-input v-model="form.yourCompany" placeholder="请输入您的单位名称"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 姓名 -->
+                    <div class="form-item">
+                        <div class="form-label"><span class="required">*</span>您的姓名：</div>
+                        <div class="form-content">
+                            <el-input v-model="form.yourName" placeholder="请输入您的姓名"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 联系电话 -->
+                    <div class="form-item">
+                        <div class="form-label"><span class="required">*</span>联系电话：</div>
+                        <div class="form-content">
+                            <el-input v-model="form.contactPhone" placeholder="请输入您的联系电话"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 邮箱 -->
+                    <div class="form-item">
+                        <div class="form-label">常用邮箱：</div>
+                        <div class="form-content">
+                            <el-input v-model="form.contactEmail" placeholder="请输入您的常用邮箱"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 省份 -->
+                    <div class="form-item">
+                        <div class="form-label">省份：</div>
+                        <div class="form-content">
+                            <el-select v-model="form.province" placeholder="请选择您所在的省份" style="width: 100%;">
+                                <el-option v-for="item in provinces" :key="item" :label="item" :value="item"></el-option>
+                            </el-select>
+                        </div>
+                    </div>
+                    
+                    <!-- 详细地址 -->
+                    <div class="form-item">
+                        <div class="form-label">详细地址：</div>
+                        <div class="form-content">
+                            <el-input v-model="form.detailedAddress" placeholder="请输入您的详细地址"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 补充说明 -->
+                    <div class="form-item">
+                        <div class="form-label">补充说明：</div>
+                        <div class="form-content">
+                            <el-input type="textarea" v-model="form.additionalNotes" placeholder="请输入您的任何要求、意见或建议" :rows="4"></el-input>
+                        </div>
+                    </div>
+                    
+                    <!-- 验证码 -->
+                    <div class="form-item">
+                        <div class="form-label"><span class="required">*</span>验证码：</div>
+                        <div class="form-content">
+                            <div class="captcha-row">
+                                <el-input v-model="captchaAnswer" placeholder="" class="captcha-input"></el-input>
+                                <img :src="captchaUrl" @click="refreshCaptcha" class="captcha-img" title="点击刷新验证码">
+                                <span class="captcha-tip">请输入计算结果（填写阿拉伯数字），如：三加四=7</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 按钮 -->
+                    <div class="form-buttons">
+                        <button class="btn btn-submit" @click="submitForm">提 交</button>
+                        <button class="btn btn-reset" @click="resetForm">重 填</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../plugins/axios/axios.min.js"></script>
+<script src="../js/request.js"></script>
+<script>
+    new Vue({
+        el: '#message-app',
+        data: {
+            form: {
+                consultedProduct: '',
+                yourCompany: '',
+                yourName: '',
+                contactPhone: '',
+                contactEmail: '',
+                province: '',
+                detailedAddress: '',
+                additionalNotes: ''
+            },
+            captchaAnswer: '',
+            captchaUrl: '',
+            provinces: [
+                '北京市', '天津市', '上海市', '重庆市', '河北省', '山西省',
+                '辽宁省', '吉林省', '黑龙江省', '江苏省', '浙江省', '安徽省',
+                '福建省', '江西省', '山东省', '河南省', '湖北省', '湖南省',
+                '广东省', '海南省', '四川省', '贵州省', '云南省', '陕西省',
+                '甘肃省', '青海省', '台湾省', '内蒙古自治区', '广西壮族自治区',
+                '西藏自治区', '宁夏回族自治区', '新疆维吾尔自治区', '香港特别行政区',
+                '澳门特别行政区'
+            ]
+        },
+        created(){
+            this.refreshCaptcha();
+        },
+        mounted(){
+            this.$nextTick(() => {
+                this.notifyParentResize();
+            });
+        },
+        methods: {
+            // 刷新验证码
+            refreshCaptcha() {
+                this.captchaUrl = '/client/message/captcha?t=' + new Date().getTime();
+            },
+            // 提交表单
+            submitForm() {
+                // 验证必填项
+                if (!this.form.consultedProduct) {
+                    this.$message.warning('请输入产品名称');
+                    return;
+                }
+                if (!this.form.yourName) {
+                    this.$message.warning('请输入您的姓名');
+                    return;
+                }
+                if (!this.form.contactPhone) {
+                    this.$message.warning('请输入您的联系电话');
+                    return;
+                }
+                if (!this.captchaAnswer) {
+                    this.$message.warning('请输入验证码');
+                    return;
+                }
+
+                // 提交数据
+                const loading = this.$loading({
+                    lock: true,
+                    text: '正在提交...',
+                    spinner: 'el-icon-loading',
+                    background: 'rgba(0, 0, 0, 0.7)'
+                });
+
+                $axios({
+                    url: `/client/message/submit?captchaAnswer=${this.captchaAnswer}`,
+                    method: 'post',
+                    data: { ...this.form }
+                }).then(res => {
+                    loading.close();
+                    if (String(res.code) === '1') {
+                        this.$message.success('留言提交成功！');
+                        this.resetForm();
+                        this.refreshCaptcha();
+                    } else {
+                        this.$message.error(res.msg || '提交失败');
+                        this.refreshCaptcha();
+                    }
+                }).catch(err => {
+                    loading.close();
+                    this.$message.error('请求出错了：' + err);
+                    this.refreshCaptcha();
+                });
+            },
+            // 重置表单
+            resetForm() {
+                this.form = {
+                    consultedProduct: '',
+                    yourCompany: '',
+                    yourName: '',
+                    contactPhone: '',
+                    contactEmail: '',
+                    province: '',
+                    detailedAddress: '',
+                    additionalNotes: ''
+                };
+                this.captchaAnswer = '';
+                this.refreshCaptcha();
+            },
+            // 通知父窗口调整iframe高度
+            notifyParentResize() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'resizeIframe',
+                            height: document.body.scrollHeight
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法通知父窗口');
+                }
+            }
+        }
+    })
+</script>
+</body>
+</html>

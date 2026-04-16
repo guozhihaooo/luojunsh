@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>荣誉资质</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <style>
+        .list_right {
+            margin-left: 20px;
+            float: right;
+            width: 100%;
+        }
+        .box_bt {
+            width: 100%;
+            overflow: hidden;
+            font-size: 14px;
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        .bt_text_y {
+            font-size: 14px;
+            line-height: 31px;
+            float: right;
+            min-height: 30px;
+            margin-top: -36px;
+            max-width: 81%;
+            padding-left: 20px;
+        }
+        .box_right_title {
+            color: #555;
+            line-height: 38px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .img_text {
+            text-align: center;
+            width: 250px;
+            float: left;
+            margin: 0px 35px 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .img_text:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .img_a {
+             width: 100%;
+             height: 250px;
+             border: 1px solid #dfdfdf;
+             position: relative;
+             display: table-cell;
+             text-align: center;
+             vertical-align: middle;
+             background-color: #fff;
+             margin-bottom: 10px;
+             object-fit: contain;
+         }
+        .bt_text_y span {
+              float: right;
+              color: rgb(102, 102, 102);
+              width: 100%;
+              text-overflow: ellipsis;
+              display: block;
+              overflow: hidden;
+              white-space: nowrap;
+          }
+        .honor-detail {
+            margin-top: 20px;
+        }
+        .honor-detail .honor-image {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .honor-detail .honor-image img {
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid #eee;
+        }
+        .honor-detail .honor-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .honor-detail .honor-info {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .honor-detail .honor-info span {
+            margin: 0 15px;
+        }
+        .honor-detail .honor-desc {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #333;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 5px;
+        }
+        .back-btn {
+            margin-bottom: 20px;
+            cursor: pointer;
+            color: #409eff;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body style="height: auto">
+<div id="honor-app">
+    <!-- 外层容器：手动控制宽度和居中 -->
+    <div style="height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+            <!-- 荣誉列表 -->
+            <div class="list_right" v-if="showList">
+                <div class="box_bt">
+                    <div class="box_right_title">荣誉资质</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/index.html" :underline="false">首页</el-link>>荣誉资质
+                        </span>
+                    </div>
+                </div>
+                
+                <div style="display: flex;flex-wrap: wrap;">
+                    <div v-for="(item, index) in honorTableData" class="img_text" @click="viewDetail(item)">
+                        <img :src="item.honorImageUrl" alt="" class="img_a">
+                        <div style="font-size: 15px; color: #333; padding: 5px 0;">{{item.honorName}}</div>
+                    </div>
+                </div>
+                
+                <!-- 分页 -->
+                <div class="block" style="text-align: center; margin-top: 30px;">
+                    <el-pagination
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :current-page="currentPage"
+                        :page-sizes="[6, 12, 24, 48]"
+                        :page-size="pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="counts">
+                    </el-pagination>
+                    <div style="height: 10px"></div>
+                </div>
+            </div>
+            
+            <!-- 荣誉详情 -->
+            <div class="list_right" v-if="!showList">
+                <div class="box_bt">
+                    <div class="box_right_title">荣誉详情</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>
+                            <el-link @click="backToList" :underline="false">荣誉资质</el-link>>
+                            {{ currentHonor.honorName }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="honor-detail">
+                    <div class="back-btn" @click="backToList">
+                        <i class="el-icon-arrow-left"></i> 返回列表
+                    </div>
+                    <div class="honor-image">
+                        <img :src="currentHonor.honorImageUrl" alt="">
+                    </div>
+                    <div class="honor-name">{{ currentHonor.honorName }}</div>
+                    <div class="honor-info">
+                        <span><i class="el-icon-date"></i> 获得时间：{{ currentHonor.createTime }}</span>
+                        <span><i class="el-icon-view"></i> 查看次数：{{ currentHonor.clickCount || 0 }}</span>
+                    </div>
+                    <div class="honor-desc" v-if="currentHonor.honorDescription">
+                        <p>{{ currentHonor.honorDescription }}</p>
+                    </div>
+                    <div class="honor-desc" v-else>
+                        <p style="text-align: center; color: #999;">暂无详细描述</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../plugins/axios/axios.min.js"></script>
+<script src="../js/request.js"></script>
+<script src="../api/honor.js"></script>
+<script>
+    new Vue({
+        el: '#honor-app',
+        data: {
+            page: 1,
+            pageSize: 6,
+            counts: 0,
+            honorTableData: [],
+            currentPage: 1,
+            showList: true,
+            currentHonor: {}
+        },
+        created(){
+            this.getHonorList();
+        },
+        mounted(){
+            this.$nextTick(() => {
+                this.notifyParentResize();
+            });
+        },
+        watch: {
+            honorTableData: {
+                handler() {
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.notifyParentResize();
+                        }, 200);
+                    });
+                },
+                deep: true
+            },
+            showList(newVal) {
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            }
+        },
+        methods: {
+            // 获取荣誉列表
+            getHonorList(){
+                getHonorPage({
+                    page: this.page,
+                    pageSize: this.pageSize,
+                    name: ''
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.honorTableData = res.data.records || [];
+                        // 处理图片路径
+                        for(let item of this.honorTableData){
+                            item.honorImageUrl = `/common/download?name=${item.honorImage}`;
+                        }
+                        this.counts = res.data.total;
+                        // 数据加载完成后通知父窗口
+                        this.$nextTick(() => {
+                            setTimeout(() => {
+                                this.notifyParentResize();
+                            }, 200);
+                        });
+                    }
+                }).catch(err => {
+                    this.$message.error('请求出错了：' + err);
+                });
+            },
+            // 查看荣誉详情
+            viewDetail(item) {
+                // 调用接口增加点击量
+                addHonorClick(item.id).then(res => {
+                    // 静默处理，不展示结果
+                }).catch(err => {
+                    console.log('点击量增加失败:', err);
+                });
+                
+                this.currentHonor = item;
+                this.showList = false;
+                // 切换到详情页后调整高度
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 400);
+                });
+            },
+            // 返回列表
+            backToList() {
+                this.showList = true;
+                this.currentHonor = {};
+                // 返回列表后调整高度
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            // 切换列表条数
+            handleSizeChange(val) {
+                this.pageSize = val;
+                this.page = 1;
+                this.getHonorList();
+                // 分页大小改变后通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            // 切换列表页
+            handleCurrentChange(val) {
+                this.page = val;
+                this.getHonorList();
+                // 分页切换后通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            // 通知父窗口调整iframe高度
+            notifyParentResize() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        // 使用postMessage通知父窗口
+                        window.parent.postMessage({
+                            type: 'resizeIframe',
+                            height: document.body.scrollHeight
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法通知父窗口');
+                }
+            }
+        }
+    })
+</script>
+</body>
+</html>

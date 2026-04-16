@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>售后服务</title>
+    <link rel="stylesheet" href="../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <style>
+        .list_right {
+            margin-left: 20px;
+            float: right;
+            width: 100%;
+        }
+        .box_bt {
+            width: 100%;
+            overflow: hidden;
+            font-size: 14px;
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        .bt_text_y {
+            font-size: 14px;
+            line-height: 31px;
+            float: right;
+            min-height: 30px;
+            margin-top: -36px;
+            max-width: 81%;
+            padding-left: 20px;
+        }
+        .box_right_title {
+            color: #555;
+            line-height: 38px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .img_text{
+            text-align: center;
+            width: 250px;
+            float: left;
+            margin: 0px 35px 20px 0;
+            cursor: pointer;
+        }
+        .img_a{
+            width: 100%;
+            height: 250px;
+            border: 1px solid #dfdfdf;
+            position: relative;
+            display: table-cell;
+            text-align: center;
+            vertical-align: middle;
+            background-color: #fff;
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+        .bt_text_y span {
+            float: right;
+            color: rgb(102, 102, 102);
+            width: 100%;
+            text-overflow: ellipsis;
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .news-list {
+            margin-top: 20px;
+        }
+        .news-item {
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .news-item:hover {
+            background-color: #e8e8e8;
+            transform: translateX(5px);
+        }
+        .news-item .news-title {
+            font-size: 15px;
+            color: #333;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 20px;
+        }
+        .news-item .news-date {
+            font-size: 14px;
+            color: #999;
+            white-space: nowrap;
+        }
+        .news-detail {
+            margin-top: 20px;
+        }
+        .news-detail .detail-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .news-detail .detail-customer {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #409eff;
+        }
+        .news-detail .detail-info {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .news-detail .detail-info span {
+            margin: 0 15px;
+        }
+        .news-detail .detail-content {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #333;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 5px;
+            min-height: 300px;
+        }
+        .back-btn {
+            margin-bottom: 20px;
+            cursor: pointer;
+            color: #409eff;
+            font-size: 14px;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body style="height: auto">
+<div id="home-app">
+    <div style="height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+            <div class="list_right" v-if="showStatus">
+                <div class="box_bt">
+                    <div class="box_right_title">售后服务案例</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>售后服务
+                        </span>
+                    </div>
+                </div>
+                <div style="display: flex;flex-wrap: wrap;">
+                    <div v-for="(item, index) in caseTableData" class="img_text" @click="chickTail(item)">
+                        <img :src="item.caseMainImage" alt="" class="img_a">
+                        <div>{{item.caseName}}</div>
+                    </div>
+                </div>
+                <div class="block">
+                    <el-pagination
+                            @size-change="handleSizeChange"
+                            @current-change="handleCurrentChange"
+                            :current-page="currentPage"
+                            :page-sizes="[8, 16, 24, 32]"
+                            :page-size="pageSize"
+                            layout="total, sizes, prev, pager, next, jumper"
+                            :total="counts">
+                    </el-pagination>
+                    <div style="height: 10px"></div>
+                </div>
+            </div>
+            
+            <!-- 案例详情 -->
+            <div class="list_right" v-if="!showStatus">
+                <div class="box_bt">
+                    <div class="box_right_title">案例详情</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>
+                            <el-link href="/gateway/page/afterSales.html" :underline="false">售后服务</el-link>>
+                            {{ caseName }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="news-detail">
+                    <div class="back-btn" @click="backToList">
+                        <i class="el-icon-arrow-left"></i> 返回列表
+                    </div>
+                    
+                    <!-- 客户名称在图片上方 -->
+                    <div class="detail-customer">
+                        <i class="el-icon-user"></i> 客户名称：{{ fromCaseTail.customerName }}
+                    </div>
+                    
+                    <!-- 案例主图 -->
+                    <img :src="fromCaseTail.caseMainImage" alt="" class="detail-image">
+                    
+                    <!-- 点击量在图片下方 -->
+                    <div class="detail-info">
+                        <span><i class="el-icon-view"></i> 点击量：{{ fromCaseTail.clickCount || 0 }}</span>
+                        <span v-if="fromCaseTail.completionDate"><i class="el-icon-date"></i> 完成日期：{{ fromCaseTail.completionDate }}</span>
+                        <span v-if="fromCaseTail.projectLocation"><i class="el-icon-location"></i> 项目地点：{{ fromCaseTail.projectLocation }}</span>
+                    </div>
+                    
+                    <!-- 案例描述 -->
+                    <div v-if="fromCaseTail.caseDescription" style="margin-bottom: 20px; padding: 15px; background-color: #f0f9ff; border-radius: 5px;">
+                        <div style="font-weight: bold; margin-bottom: 10px; color: #409eff;">案例描述：</div>
+                        <div style="line-height: 1.8; color: #666;">{{ fromCaseTail.caseDescription }}</div>
+                    </div>
+                    
+                    <!-- 案例详细介绍 -->
+                    <div class="detail-content" v-html="processedContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="../plugins/vue/vue.js"></script>
+<script src="../plugins/element-ui/index.js"></script>
+<script src="../plugins/axios/axios.min.js"></script>
+<script src="../js/request.js"></script>
+<script src="../api/afterSalesCase.js"></script>
+<script>
+    new Vue({
+        el: '#home-app',
+        data: {
+            page: 1,
+            pageSize: 8,
+            counts: null,
+            caseTableData: [],
+            currentPage: 1,
+            showStatus: true,
+            caseName: '',
+            fromCaseTail: {},
+            processedContent: '',
+        },
+        created(){
+            this.getCasePageList();
+        },
+        mounted(){
+            this.$nextTick(() => {
+                this.notifyParentResize();
+            });
+        },
+        watch: {
+            showStatus(newVal) {
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            caseTableData: {
+                handler() {
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.notifyParentResize();
+                        }, 200);
+                    });
+                },
+                deep: true
+            }
+        },
+        methods: {
+            notifyParentResize() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'resizeIframe',
+                            height: document.body.scrollHeight
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法通知父窗口');
+                }
+            },
+            getCasePageList(){
+                getAfterSalesCasePageList({
+                    page: this.page,
+                    pageSize: this.pageSize
+                }).then(res => {
+                    this.caseTableData = res.data.records || [];
+                    for(let i of this.caseTableData){
+                        i.caseMainImage = `/common/download?name=${i.caseMainImage}`
+                    }
+                    this.counts = res.data.total;
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.notifyParentResize();
+                        }, 200);
+                    });
+                })
+            },
+            getCaseTail(id){
+                queryAfterSalesCaseById(id).then(res => {
+                    if (String(res.code) === '1') {
+                        this.fromCaseTail = res.data
+                        this.fromCaseTail.caseMainImage = `/common/download?name=${res.data.caseMainImage}`
+                        this.processedContent = this.formatRichText(this.fromCaseTail.caseDetail);
+                        this.$nextTick(() => {
+                            setTimeout(() => {
+                                this.notifyParentResize();
+                            }, 300);
+                        });
+                    } else {
+                        this.$message.error(res.msg || '操作失败')
+                    }
+                })
+            },
+            chickTail(item){
+                this.showStatus = item ? false : true;
+                if(item){
+                    this.caseName = item.caseName;
+                    this.getCaseTail(item.id);
+                    // 增加点击量
+                    updateClickCount(item.id);
+                }
+            },
+            backToList() {
+                this.showStatus = true;
+                this.fromCaseTail = {};
+                this.caseName = '';
+                this.processedContent = '';
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            formatRichText(html) {
+                if (!html) return '';
+                let content = html
+                    .replace(/(<br\s*\/?>)+/gi, '<br>')
+                    .replace(/<br\s*\/?>\s*<table/gi, '<table')
+                    .replace(/<br\s*\/?>\s*<p/gi, '<p')
+                    .replace(/\n+/g, '\n');
+                const allowedTags = ['table', 'tr', 'td', 'th', 'img', 'br', 'p'];
+                content = content.replace(/<\/?([a-z][a-z0-9]*)\b[^>]*>/gi, (match, tag) => {
+                    if (allowedTags.includes(tag.toLowerCase())) {
+                        return match;
+                    } else {
+                        return '';
+                    }
+                });
+                content = content
+                    .replace(/<table/gi, '<table class="rich-table"')
+                    .replace(/<table[^>]*>/gi, match =>
+                        match.includes('border') ? match : match.replace('<table', '<table border="1"')
+                    )
+                    .replace(/<img/gi, '<img class="rich-img"');
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = content;
+                content = tempDiv.innerHTML;
+                return content;
+            },
+            handleSizeChange(val) {
+                this.pageSize = val;
+                this.page = 1;
+                this.getCasePageList();
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            handleCurrentChange(val) {
+                this.page = val;
+                this.getCasePageList();
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            }
+        }
+    })
+</script>
+</body>
+</html>

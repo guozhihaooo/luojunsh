@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../../styles/common.css" />
+    <link rel="stylesheet" href="../../styles/page.css" />
+    <style>
+        .addBrand-container .avatar {
+            width: 80px;
+            height: 80px;
+            display: block;
+        }
+        .search-container {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .search-item {
+            display: flex;
+            align-items: center;
+        }
+        .search-label {
+            color: #606266;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+        .pagination-container {
+            margin-top: 20px;
+            text-align: right;
+        }
+        /* 分页前往多少页样式修复 */
+        .el-pagination .el-pagination__jump {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+        .el-pagination .el-pagination__jump .el-input {
+            width: 60px;
+        }
+        .el-pagination .el-pagination__jump .el-input__inner {
+            height: 32px;
+            line-height: 32px;
+            padding: 0 5px;
+            text-align: center;
+        }
+        /* 日期选择器样式修复 */
+        .el-date-editor--daterange {
+            width: 360px !important;
+        }
+    </style>
+</head>
+<body>
+<div class="addBrand-container" id="combo-app">
+    <el-tabs type="border-card">
+        <el-tab-pane>
+            <span slot="label"><i class="el-icon-date"></i>公司信息</span>
+            <div class="container">
+                <el-form
+                        ref="ruleForm"
+                        :model="ruleForm"
+                        :rules="rules"
+                        :inline="false"
+                        label-width="180px"
+                        class="demo-ruleForm"
+                >
+                    <el-form-item label="公司log图片:" class="uploadImg" prop="logImg" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess1"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl1" :src="imageUrl1" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="页面主图:" class="uploadImg" prop="hostImg" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess2"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl2" :src="imageUrl2" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="关注二维码:" class="uploadImg" prop="contactImg" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess3"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl3" :src="imageUrl3" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="联系电话:" prop="contactPhone" required>
+                        <el-input v-model="ruleForm.contactPhone" placeholder="请输入联系电话" maxlength="20"/>
+                    </el-form-item>
+
+                    <el-form-item label="公司邮箱:" prop="email" required>
+                        <el-input v-model="ruleForm.email" placeholder="请输入邮箱" maxlength="50"/>
+                    </el-form-item>
+
+                    <el-form-item label="公司地址:" prop="address" required>
+                        <el-input v-model="ruleForm.address" placeholder="请输入公司地址" maxlength="150"/>
+                    </el-form-item>
+
+                    <el-form-item label="版权信息:" prop="copyrightInfo" required>
+                        <el-input v-model="ruleForm.copyrightInfo" placeholder="请输入版权信息" maxlength="100"/>
+                    </el-form-item>
+
+                    <el-form-item label="备案号:" prop="recordNumber" required>
+                        <el-input v-model="ruleForm.recordNumber" placeholder="请输入备案号" maxlength="100"/>
+                    </el-form-item>
+
+                    <div class="subBox address">
+                        <el-form-item>
+                            <el-button
+                                    type="primary"
+                                    @click="submitForm('ruleForm', false)"
+                            >
+                                保存
+                            </el-button>
+                        </el-form-item>
+                    </div>
+                </el-form>
+            </div>
+        </el-tab-pane>
+        <el-tab-pane>
+            <span slot="label"><i class="el-icon-office-building"></i>关于我们</span>
+            <div>公司介绍：</div>
+                <textarea name="editor" id="editor"></textarea>
+            <div style="align-items: center;text-align: center;margin-top: 20px;">
+                <el-button
+                        type="primary"
+                        @click="submitForm('ruleForm', false)"
+                >
+                    保存
+                </el-button>
+            </div>
+        </el-tab-pane>
+        <el-tab-pane>
+            <span slot="label"><i class="el-icon-tickets"></i>留言列表</span>
+            <div class="container">
+                <!-- 搜索栏 -->
+                <div class="search-container">
+                    <div class="search-item">
+                        <span class="search-label">时间范围：</span>
+                        <el-date-picker
+                            v-model="dateRange"
+                            type="daterange"
+                            range-separator="至"
+                            start-placeholder="开始日期"
+                            end-placeholder="结束日期"
+                            value-format="yyyy-MM-dd"
+                            style="width: 300px">
+                        </el-date-picker>
+                    </div>
+                    <div class="search-item">
+                        <el-button type="primary" @click="handleQuery" icon="el-icon-search">搜索</el-button>
+                        <el-button @click="resetSearch" icon="el-icon-refresh">重置</el-button>
+                    </div>
+                </div>
+                
+                <!-- 表格 -->
+                <el-table
+                    :data="messageList"
+                    border
+                    stripe
+                    style="width: 100%; margin-top: 20px"
+                    v-loading="loading">
+                    <el-table-column prop="consultedProduct" label="咨询产品" min-width="120"></el-table-column>
+                    <el-table-column prop="yourName" label="咨询人" width="100" align="center"></el-table-column>
+                    <el-table-column prop="contactPhone" label="联系电话" width="130"></el-table-column>
+                    <el-table-column prop="contactEmail" label="邮箱" min-width="150"></el-table-column>
+                    <el-table-column prop="province" label="所在省份" width="100" align="center"></el-table-column>
+                    <el-table-column prop="createTime" label="提交时间" width="160" align="center"></el-table-column>
+                    <el-table-column label="操作" width="100" align="center" fixed="right">
+                        <template slot-scope="scope">
+                            <el-button type="text" @click="viewDetail(scope.row)" style="color: #409eff">查看</el-button>
+                            <el-button type="text" @click="deleteMessage(scope.row.id)" style="color: #f56c6c">删除</el-button>
+                        </template>
+                    </el-table-column>
+                </el-table>
+                
+                <!-- 分页 -->
+                <div class="pagination-container">
+                    <el-pagination
+                        @size-change="handleMessageSizeChange"
+                        @current-change="handleMessageCurrentChange"
+                        :current-page="page"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="total">
+                    </el-pagination>
+                </div>
+            </div>
+        </el-tab-pane>
+    </el-tabs>
+    
+    <!-- 留言详情对话框 -->
+    <el-dialog
+        title="留言详情"
+        :visible.sync="detailVisible"
+        width="700px"
+        :close-on-click-modal="false">
+        <el-form label-width="120px" v-if="currentMessage">
+            <el-form-item label="咨询产品：">
+                <span>{{ currentMessage.consultedProduct || '-' }}</span>
+            </el-form-item>
+            <el-form-item label="咨询单位：">
+                <span>{{ currentMessage.yourCompany || '-' }}</span>
+            </el-form-item>
+            <el-form-item label="咨询人姓名：">
+                <span>{{ currentMessage.yourName }}</span>
+            </el-form-item>
+            <el-form-item label="联系电话：">
+                <span>{{ currentMessage.contactPhone || '-' }}</span>
+            </el-form-item>
+            <el-form-item label="联系邮箱：">
+                <span>{{ currentMessage.contactEmail || '-' }}</span>
+            </el-form-item>
+            <el-form-item label="所在省份：">
+                <span>{{ currentMessage.province || '-' }}</span>
+            </el-form-item>
+            <el-form-item label="详细地址：">
+                <span>{{ currentMessage.detailedAddress || '-' }}</span>
+            </el-form-item>
+            <el-form-item label="补充说明：">
+                <div style="white-space: pre-wrap; line-height: 1.8;">
+                    {{ currentMessage.additionalNotes || '无' }}
+                </div>
+            </el-form-item>
+            <el-form-item label="提交时间：">
+                <span>{{ currentMessage.createTime }}</span>
+            </el-form-item>
+        </el-form>
+        <div slot="footer" class="dialog-footer">
+            <el-button @click="detailVisible = false">关 闭</el-button>
+        </div>
+    </el-dialog>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../../plugins/axios/axios.min.js"></script>
+<script src="../../js/request.js"></script>
+<script src="../../api/system.js"></script>
+<script src="../../api/message.js"></script>
+<!-- 引入CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+    new Vue({
+        el: '#combo-app',
+        data() {
+            return {
+                imageUrl1:'',
+                imageUrl2:'',
+                imageUrl3:'',
+                input: '',
+                counts: 0,
+                page: 1,
+                pageSize: 10,
+                total: 0,
+                loading: false,
+                tableData : [],
+                dishState : '',
+                checkList: [],
+                dateRange: [],
+                messageList: [],
+                detailVisible: false,
+                currentMessage: null,
+                ruleForm: {
+                    logImg: '',
+                    hostImg: '',
+                    contactPhone:'',
+                    email:'',
+                    address:'',
+                    contactImg:'',
+                    copyrightInfo:'',
+                    recordNumber:'',
+                    aboutUs:'',
+                },
+                rules: {
+                    logImg: [
+                        { required: true, message: '请上传公司logo图片', trigger: 'change' }
+                    ],
+                    hostImg: [
+                        { required: true, message: '请上传页面主图', trigger: 'change' }
+                    ],
+                    contactImg: [
+                        { required: true, message: '请上传关注二维码', trigger: 'change' }
+                    ],
+                    contactPhone: [
+                        { required: true, message: '请输入联系电话', trigger: 'blur' }
+                    ],
+                    email: [
+                        { required: true, message: '请输入公司邮箱', trigger: 'blur' },
+                        { type: 'email', message: '请输入正确的邮箱地址', trigger: 'blur' }
+                    ],
+                    address: [
+                        { required: true, message: '请输入公司地址', trigger: 'blur' }
+                    ],
+                    copyrightInfo: [
+                        { required: true, message: '请输入版权信息', trigger: 'blur' }
+                    ],
+                    recordNumber: [
+                        { required: true, message: '请输入备案号', trigger: 'blur' }
+                    ]
+                }
+            }
+        },
+        computed: {},
+        created() {
+            this.init()
+        },
+        mounted() {
+            CKEDITOR.replace('editor');
+            CKEDITOR.config.versionCheck = false;
+            this.getMessageList();
+        },
+        methods: {
+            async init () {
+                const params = {
+                }
+                await getSystemPage(params).then(res => {
+                    if (String(res.code) === '1') {
+                        this.ruleForm = res.data;
+                        this.imageUrl1 = `/common/download?name=${res.data.logImg}`
+                        this.imageUrl2 = `/common/download?name=${res.data.hostImg}`
+                        this.imageUrl3 = `/common/download?name=${res.data.contactImg}`
+                        CKEDITOR.instances.editor.setData(res.data.aboutUs);
+                    }
+                }).catch(err => {
+                    this.$message.error('请求出错了：' + err)
+                })
+            },
+            //保存/修改
+            submitForm (formName, st) {
+                this.ruleForm.aboutUs = CKEDITOR.instances.editor.getData();
+                debugger;
+                this.$refs[formName].validate((valid) => {
+                    const params = {
+                        ...this.ruleForm,
+                    }
+                    SystemSave(params).then(res => {
+                        if (res.code === 1) {
+                            this.$message.success('公司信息保存成功！')
+                            this.init();
+                        } else {
+                            this.$message.error(res.msg || '操作失败')
+                        }
+                    }).catch(err => {
+                        this.$message.error('请求出错了：' + err)
+                    })
+                })
+            },
+            getImage (image) {
+                return `/common/download?name=${image}`
+            },
+            handleQuery() {
+                this.page = 1;
+                this.init();
+            },
+            //请求上传图片接口
+            handleAvatarSuccess1 (response, file, fileList) {
+                // this.imageUrl = response.data
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl1 = `/common/download?name=${response.data}`
+                    this.ruleForm.logImg = response.data
+                }
+            },
+            handleAvatarSuccess2 (response, file, fileList) {
+                // this.imageUrl = response.data
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl2 = `/common/download?name=${response.data}`
+                    this.ruleForm.hostImg = response.data
+                }
+            },
+            handleAvatarSuccess3 (response, file, fileList) {
+                // this.imageUrl = response.data
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl3 = `/common/download?name=${response.data}`
+                    this.ruleForm.contactImg = response.data
+                }
+            },
+            //验证图片格式
+            onChange (file) {
+                if(file){
+                    const suffix = file.name.split('.')[1]
+                    const size = file.size / 1024 / 1024 < 2
+                    if(['png','jpeg','jpg'].indexOf(suffix) < 0){
+                        this.$message.error('上传图片只支持 png、jpeg、jpg 格式！')
+                        this.$refs.upload.clearFiles()
+                        return false
+                    }
+                    if(!size){
+                        this.$message.error('上传文件大小不能超过 2MB!')
+                        return false
+                    }
+                    return file
+                }
+            },
+
+            // 全部操作
+            handleSelectionChange (val){
+                let checkArr = []
+                val.forEach((n) => {
+                    checkArr.push(n.id)
+                })
+                this.checkList = checkArr
+            },
+            handleSizeChange (val) {
+                this.pageSize = val
+                this.init()
+            },
+            handleCurrentChange (val) {
+                this.page = val
+                this.init()
+            },
+            // 获取留言列表
+            getMessageList() {
+                this.loading = true;
+                const params = {
+                    page: this.page,
+                    pageSize: this.pageSize,
+                    startTime: this.dateRange && this.dateRange[0] ? this.dateRange[0] : '',
+                    endTime: this.dateRange && this.dateRange[1] ? this.dateRange[1] : ''
+                };
+                getMessageList(params).then(res => {
+                    if (String(res.code) === '1') {
+                        this.messageList = res.data.records || [];
+                        this.total = res.data.total || 0;
+                    }
+                }).catch(err => {
+                    this.$message.error('请求出错了：' + err);
+                }).finally(() => {
+                    this.loading = false;
+                });
+            },
+            // 搜索
+            handleQuery() {
+                this.page = 1;
+                this.getMessageList();
+            },
+            // 重置搜索
+            resetSearch() {
+                this.dateRange = [];
+                this.page = 1;
+                this.getMessageList();
+            },
+            // 查看详情
+            viewDetail(row) {
+                this.currentMessage = row;
+                this.detailVisible = true;
+            },
+            // 删除留言
+            deleteMessage(id) {
+                this.$confirm('是否删除该留言？', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                    type: 'warning'
+                }).then(() => {
+                    deleteMessage(id).then(res => {
+                        if (String(res.code) === '1') {
+                            this.$message.success('删除成功！');
+                            this.getMessageList();
+                        } else {
+                            this.$message.error(res.msg || '操作失败');
+                        }
+                    }).catch(err => {
+                        this.$message.error('请求出错了：' + err);
+                    });
+                }).catch(() => {
+                    this.$message.info('已取消删除');
+                });
+            },
+            // 分页-每页条数
+            handleMessageSizeChange(val) {
+                this.pageSize = val;
+                this.getMessageList();
+            },
+            // 分页-当前页
+            handleMessageCurrentChange(val) {
+                this.page = val;
+                this.getMessageList();
+            }
+        }
+    })
+</script>
+</body>
+</html>

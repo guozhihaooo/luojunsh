@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="../../plugins/element-ui/index.css" />
+  <link rel="stylesheet" href="../../styles/common.css" />
+  <link rel="stylesheet" href="../../styles/page.css" />
+</head>
+<body>
+<div class="addBrand-container" id="member-add-app">
+  <div class="container">
+    <el-form
+            ref="ruleForm"
+            :model="ruleForm"
+            :rules="rules"
+            :inline="false"
+            label-width="180px"
+            class="demo-ruleForm"
+    >
+      <el-form-item label="轮播图:" class="uploadImg" prop="carouselImage" required>
+        <el-upload
+                class="avatar-uploader"
+                action="/common/upload"
+                :show-file-list="false"
+                :on-success="handleAvatarSuccess"
+                :on-change="onChange"
+                ref="upload"
+        >
+          <img v-if="imageUrl" :src="imageUrl" class="avatar"></img>
+          <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+        </el-upload>
+      </el-form-item>
+      <el-form-item label="轮播介绍:" prop="imageIntroduction" required>
+        <el-input v-model="ruleForm.imageIntroduction" placeholder="请输入介绍" maxlength="100"/>
+      </el-form-item>
+      <el-form-item label="有效日期:" prop="data" required>
+        <el-date-picker
+                @click="handleDateChange"
+                v-model="ruleForm.data"
+                type="datetimerange"
+                format="yyyy-MM-dd HH:mm:ss"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                range-separator="至 "
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+        >
+        </el-date-picker>
+      </el-form-item>
+      <div class="subBox address">
+        <el-form-item>
+          <el-button  @click="goBack()">
+            取消
+          </el-button>
+          <el-button
+                  type="primary"
+                  @click="submitForm('ruleForm', false)"
+          >
+            保存
+          </el-button>
+          <el-button
+                  v-if="actionType == 'add'"
+                  type="primary"
+                  class="continue"
+                  @click="submitForm('ruleForm', true)"
+          >
+            保存并继续添加
+          </el-button>
+        </el-form-item>
+      </div>
+    </el-form>
+  </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../../plugins/axios/axios.min.js"></script>
+<script src="../../js/request.js"></script>
+<script src="../../api/carousel.js"></script>
+<script src="../../js/validate.js"></script>
+<script src="../../js/index.js"></script>
+<script>
+  new Vue({
+    el: '#member-add-app',
+    data() {
+      return {
+        id: '',
+        actionType : '',
+        imageUrl: '',
+        seleteDate:[],
+        //控制选择上级分类是否显示
+        isShow:false,
+        ruleForm : {
+          imageIntroduction: '',
+          data: [],
+          validityStart: '',
+          validityEnd: '',
+          carouselImage:'',
+        },
+        // 将 rules 移到 data 中以确保验证规则稳定生效
+        rules: {
+          carouselImage: [
+            { required: true, message: '请上传轮播图', trigger: 'change' }
+          ],
+          imageIntroduction: [
+            { required: true, message: '请输入轮播介绍', trigger: 'change' }
+          ],
+          data: [
+            { 
+              required: true, 
+              validator: function(rule, value, callback) {
+                if (!value || value.length !== 2) {
+                  callback(new Error('请选择有效日期'));
+                } else {
+                  callback();
+                }
+              },
+              trigger: 'change'
+            }
+          ]
+        }
+      }
+    },
+    computed: {
+    },
+    created() {
+      debugger;
+      this.id = requestUrlParam('id')
+      this.actionType = this.id ? 'edit' : 'add'
+      if (this.id) {
+        this.init()
+      }
+    },
+    mounted() {
+    },
+
+    methods: {
+      //获取详情
+      async init () {
+        queryCarouselById(this.id).then(res => {
+          console.log(res)
+          if (String(res.code) === '1') {
+            console.log(res.data)
+            this.ruleForm = res.data
+            this.imageUrl = `/common/download?name=${res.data.carouselImage}`
+            this.ruleForm.data = [];
+            this.ruleForm.data.push(res.data.validityStart);
+            this.ruleForm.data.push(res.data.validityEnd);
+          } else {
+            this.$message.error(res.msg || '操作失败')
+          }
+        })
+      },
+      //保存/修改
+      submitForm (formName, st) {
+        if (this.ruleForm.data){
+          this.ruleForm.validityStart =this.ruleForm.data[0];
+          this.ruleForm.validityEnd  = this.ruleForm.data[1];
+        }
+        this.$refs[formName].validate((valid) => {
+          if (valid){
+            //新增
+            if (this.actionType === 'add'){
+              const params = {
+                ...this.ruleForm
+              }
+              addCarousel(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('轮播图添加成功！')
+                  if (!st) {
+                    this.goBack()
+                  } else {
+                    this.imageUrl = '';
+                    this.ruleForm = {
+                      imageIntroduction: '',
+                      data: [],
+                      validityStart: '',
+                      validityEnd: '',
+                      carouselImage:'',
+                    }
+                  }
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }else{
+              debugger;
+              //修改
+              const params = {
+                ...this.ruleForm
+              }
+              editCarousel(params).then(res => {
+                if (res.code === 1) {
+                  this.$message.success('轮播图信息修改成功！')
+                  this.goBack()
+                } else {
+                  this.$message.error(res.msg || '操作失败')
+                }
+              }).catch(err => {
+                this.$message.error('请求出错了：' + err)
+              })
+            }
+          }else {
+            console.log('error submit!!')
+            return false
+          }
+        })
+      },
+      //获取日期控件具体内容
+      handleDateChange(item,a,c){
+        debugger;
+        this.ruleForm.data;
+        this.ruleForm.startTime = this.seleteDate[0]
+        this.ruleForm.endTime = this.seleteDate[1]
+      },
+      //请求上传图片接口
+      handleAvatarSuccess (response, file, fileList) {
+        // this.imageUrl = response.data
+        if(response.code === 0 && response.msg === '未登录'){
+          window.top.location.href = '/backend/page/login/login.html'
+        }else{
+          this.imageUrl = `/common/download?name=${response.data}`
+          this.ruleForm.carouselImage = response.data
+        }
+      },
+      //验证图片格式
+      onChange (file) {
+        if(file){
+          const suffix = file.name.split('.')[1]
+          const size = file.size / 1024 / 1024 < 2
+          if(['png','jpeg','jpg'].indexOf(suffix) < 0){
+            this.$message.error('上传图片只支持 png、jpeg、jpg 格式！')
+            this.$refs.upload.clearFiles()
+            return false
+          }
+          if(!size){
+            this.$message.error('上传文件大小不能超过 2MB!')
+            return false
+          }
+          return file
+        }
+      },
+      goBack(){
+        window.parent.menuHandle({
+          id: '3',
+          url: '/backend/page/carousel/list.html',
+          name: '产品管理'
+        },false)
+      }
+    }
+  })
+</script>
+</body>
+</html>

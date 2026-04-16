@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <style>
+        .list_right {
+            margin-left: 20px;
+            float: right;
+            width: 100%;
+        }
+        .box_bt {
+            width: 100%;
+            overflow: hidden;
+            font-size: 14px;
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        .bt_text_y {
+            font-size: 14px;
+            line-height: 31px;
+            float: right;
+            min-height: 30px;
+            margin-top: -36px;
+            max-width: 81%;
+            padding-left: 20px;
+        }
+        .box_right_title {
+            color: #555;
+            line-height: 38px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .bt_text_y span {
+            float: right;
+            color: rgb(102, 102, 102);
+            width: 100%;
+            text-overflow: ellipsis;
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .about-content {
+            margin-top: 20px;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #333;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 5px;
+            min-height: 300px;
+        }
+        .about-content img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+        }
+        .about-content p {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body style="height: auto">
+<div id="about-app">
+    <!-- 外层容器：手动控制宽度和居中 -->
+    <div style="height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+            <div class="list_right">
+                <div class="box_bt">
+                    <div class="box_right_title">关于我们</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>关于我们
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="about-content" v-html="aboutContent">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../plugins/axios/axios.min.js"></script>
+<script src="../js/request.js"></script>
+<script src="../api/system.js"></script>
+<script>
+    new Vue({
+        el: '#about-app',
+        data: {
+            aboutContent: ''
+        },
+        created(){
+            this.getAboutUs();
+        },
+        mounted(){
+            this.$nextTick(() => {
+                this.notifyParentResize();
+            });
+        },
+        watch: {
+            aboutContent() {
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            }
+        },
+        methods: {
+            // 获取关于我们内容
+            getAboutUs(){
+                getSystemPage({}).then(res => {
+                    if (String(res.code) === '1') {
+                        this.aboutContent = res.data.aboutUs || '<p style="text-align: center; color: #999;">暂无内容</p>';
+                        // 数据加载完成后通知父窗口
+                        this.$nextTick(() => {
+                            setTimeout(() => {
+                                this.notifyParentResize();
+                            }, 200);
+                        });
+                    }
+                }).catch(err => {
+                    this.$message.error('请求出错了：' + err);
+                });
+            },
+            // 通知父窗口调整iframe高度
+            notifyParentResize() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        // 使用postMessage通知父窗口
+                        window.parent.postMessage({
+                            type: 'resizeIframe',
+                            height: document.body.scrollHeight
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法通知父窗口');
+                }
+            }
+        }
+    })
+</script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上海洛钧科技</title>
+  <link rel="shortcut icon" href="favicon.png">
+  <!-- 引入样式 -->
+  <link rel="stylesheet" href="plugins/element-ui/index.css" />
+  <link rel="stylesheet" href="styles/common.css" />
+  <link rel="stylesheet" href="styles/page.css" />
+  <!-- 智能客服样式 -->
+  <link rel="stylesheet" href="styles/customer-service.css" />
+  <style>
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 图片：充满容器 */
+    .carousel-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 文字：绝对定位在容器正中间 */
+    .carousel-text {
+      /* 定位到容器中心 */
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      /* 文字样式（可根据需求调整） */
+      color: revert; /* 白色文字，与图片对比 */
+      font-size: 18px;
+      margin: 0; /* 清除默认margin */
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+    .el-carousel__item h3 {
+      font-size: 18px;
+      opacity: 0.75;
+      line-height: 200px;
+      margin: 0;
+    }
+
+    .el-carousel__item:nth-child(2n) {
+      background-color: #99a9bf;
+    }
+
+    .el-carousel__item:nth-child(2n+1) {
+      background-color: #d3dce6;
+    }
+    .el-header, .el-footer {
+      /*background-color: #B3C0D1;*/
+      color: #333;
+      text-align: center;
+      line-height: 60px;
+    }
+
+    .el-aside {
+      background-color: #D3DCE6;
+      color: #333;
+      text-align: center;
+      line-height: 200px;
+    }
+
+    .el-main {
+      background-color: #E9EEF3;
+      color: #333;
+      text-align: center;
+      line-height: 160px;
+    }
+
+    body > .el-container {
+      margin-bottom: 40px;
+    }
+
+    .el-container:nth-child(5) .el-aside,
+    .el-container:nth-child(6) .el-aside {
+      line-height: 260px;
+    }
+
+    .el-container:nth-child(7) .el-aside {
+      line-height: 320px;
+    }
+    .label_home{
+      background-color: #6879e2;
+      color: aliceblue;
+      text-align: left;
+      padding-left: 5%;
+    }
+    .menu-container {
+       /*display: flex;*/
+       justify-content: center;
+     }
+
+    .el-menu-demo {
+      width: 1200px; /* 让菜单宽度自适应内容 */
+    }
+    .el-menu-item{
+      font-size: 20px;
+    }
+    .el-menu.el-menu--horizontal {
+      border-bottom: solid 0px #e6e6e6;
+    }
+    .el-menu--horizontal>.el-menu-item {
+      float: left;
+      height: 60px;
+      line-height: 60px;
+      margin: 0px 40px;
+      border-bottom: 2px solid transparent;
+      color: #666666;
+    }
+    .home_de1{
+      /*display: flex;*/
+      justify-content: right;
+      align-items: center;
+      font-size: 16px;
+      margin-left: 8%;
+      width: auto;
+    }
+    .label-footer{
+      display: flex;
+      height: 120px;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+    }
+    .label-item2{
+      text-align: left;
+      margin-left: 8%;
+      font-size: 18px;
+      margin-top: 60px;
+    }
+    .el-menu--horizontal>.el-menu-item  {
+      width: 150px;
+      float: left;
+      height: 60px;
+      margin: 0 0 0;
+      line-height: 60px;
+      border-bottom: 2px solid transparent;
+      color: #666666;
+    }
+
+    /* 图片导航栏样式 */
+    .nav-image-menu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 60px;
+      padding: 0 5%;
+      border-radius: 30px;
+      margin: 10px 5%;
+      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 35px;
+      height: 44px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      font-weight: 500;
+      border-radius: 22px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .nav-item::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .nav-item:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .nav-item:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+    .nav-item.active {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+    .nav-item:active {
+      transform: scale(0.95);
+    }
+    .nav-icon {
+      max-width: 100%;
+      max-height: 40px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+
+  </style>
+</head>
+<body>
+<div id="combo-app">
+  <el-container>
+    <el-header height="820px" style="padding:0px">
+      <div class="label_home" @click="chick()">欢迎进入上海洛钧公司官网!</div>
+      <div style="height: 150px;text-align: left;display: flex">
+        <div style="width: 751px; margin-left: 5%">
+          <img :src="imageUrl2" alt="" style="width: 100%; height: 120px;margin-top:20px"/>
+        </div>
+        <div class="home_de1">
+          <div>
+            <span>联系电话:</span>
+            <span style="font-size: 30px;color: #0075c1;font-weight: bold;">{{ruleForm.contactPhone}}</span>
+          </div>
+
+          <div>
+            <el-input
+                    v-model="input"
+                    placeholder="请输入产品关键字"
+                    style="width: 250px;margin-left: 30px"
+                    clearable
+                    @keyup.enter.native="handleQuery"
+                    @click.native="handleSearchClick">
+              <i slot="suffix" class="el-input__icon el-icon-search" style="cursor: pointer;" @click="handleQuery"></i>
+            </el-input>
+          </div>
+        </div>
+      </div>
+      <div class="menu-container">
+        <div class="nav-image-menu">
+          <div class="nav-item" :class="{active: activeNav === 'home.html'}" @click="handleSelect('home.html')">网站首页</div>
+          <div class="nav-item" :class="{active: activeNav === 'product.html'}" @click="handleSelect('product.html')">产品中心</div>
+          <div class="nav-item" :class="{active: activeNav === 'afterSales.html'}" @click="handleSelect('afterSales.html')">售后服务</div>
+          <div class="nav-item" :class="{active: activeNav === 'news2'}" @click="handleSelect('news.html?articleType=2')">技术文章</div>
+          <div class="nav-item" :class="{active: activeNav === 'honor.html'}" @click="handleSelect('honor.html')">荣誉资质</div>
+          <div class="nav-item" :class="{active: activeNav === 'message.html'}" @click="handleSelect('message.html')">在线留言</div>
+          <div class="nav-item" :class="{active: activeNav === 'about.html'}" @click="handleSelect('about.html')">关于我们</div>
+        </div>
+      </div>
+      <el-divider></el-divider>
+
+      <template>
+        <el-carousel height="500px" direction="vertical" :interval="3000">
+          <el-carousel-item v-for="item in imgFrom">
+            <img
+                    :src="item.carouselImage"
+                    alt="轮播图"
+                    style="width: 100%; height: 100%; object-fit: cover;"
+            >
+            <h3 class="carousel-text">{{ item.imageIntroduction }}</h3>
+          </el-carousel-item>
+        </el-carousel>
+      </template>
+
+    </el-header>
+    <el-main style="backgroundColor: #ffffff;height: auto">
+      <iframe
+              id="cIframe"
+              :src="iframeUrl"
+              width="100%"
+              frameborder="0"
+              @load="onIframeLoad"
+              style="display: block;"
+      ></iframe>
+    </el-main>
+    <el-footer style="height: 290px;background-color: #6879e2;color: rgb(233 238 243)">
+      <div>
+        <template>
+          <div  class="label-footer" style="margin-top: 30px">
+            <img :src="imageUrl1" alt="" style="width: 100px; height: 100px"/>
+            <div style="width: 50px"></div>
+            <el-divider direction="vertical"></el-divider>
+              <div style="width: 280px;display: grid">
+                <span style="height: 10px" class="el-icon-phone">电话</span>
+                <span style="height: 30px">{{ruleForm.contactPhone}}</span>
+              </div>
+            <el-divider direction="vertical"></el-divider>
+              <div style="width: 300px;display: grid">
+                <span style="height: 10px" class="el-icon-message">邮箱</span>
+                <span style="height: 30px">{{ruleForm.email}}</span>
+              </div>
+            <el-divider direction="vertical"></el-divider>
+              <div style="width: 350px;display: grid">
+                <span style="height: 10px" class="el-icon-location">地址</span>
+                <span style="height: 30px">{{ruleForm.address}}</span>
+              </div>
+            <el-divider direction="vertical"></el-divider>
+              <div style="width: 180px;display: grid">
+                <span style="margin-top: 100px"><img :src="imageUrl3" alt="" style="width: 120px; height: 120px" /></span>
+                <span style="color: white">扫一扫,关注我们</span>
+              </div>
+          </div>
+        </template>
+        <div class="label-item2">
+          <span style="margin-right: 30px">{{ruleForm.copyrightInfo}}</span>
+          <span>备案号：<a :href="'https://beian.miit.gov.cn/#/Integrated/index'" target="_blank" style="color: rgb(233 238 243); text-decoration: none; cursor: pointer;">{{ruleForm.recordNumber}}</a></span>
+        </div>
+      </div>
+    </el-footer>
+  </el-container>
+
+  <!-- 智能客服悬浮按钮 -->
+  <div class="customer-service-btn" @click="toggleChat" v-show="!chatVisible">
+    <span class="icon">💬</span>
+    <span class="badge" v-if="unreadCount > 0">{{unreadCount}}</span>
+  </div>
+
+  <!-- 聊天窗口 -->
+  <div class="chat-window" v-show="chatVisible">
+    <!-- 聊天头部 -->
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <div class="avatar">🤖</div>
+        <div class="chat-header-info">
+          <h4>洛钧智能客服</h4>
+          <p>在线服务中</p>
+        </div>
+      </div>
+      <span class="chat-close" @click="toggleChat">✕</span>
+    </div>
+
+    <!-- 消息列表 -->
+    <div class="chat-messages" ref="chatMessages">
+      <div v-for="(msg, index) in chatMessages" :key="index" :class="['chat-message', msg.type]">
+        <div class="msg-avatar">{{ msg.type === 'bot' ? '🤖' : '👤' }}</div>
+        <div class="msg-content">
+          <div v-html="msg.content"></div>
+          <div class="msg-time" style="font-size: 11px; margin-top: 4px; opacity: 0.6;">{{ msg.time }}</div>
+        </div>
+      </div>
+      <!-- 正在输入指示器 -->
+      <div class="chat-message bot" v-if="isTyping">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-content">
+          <div class="typing-indicator">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快捷回复 -->
+    <div class="chat-quick-replies">
+      <button class="quick-reply-btn" v-for="(reply, index) in quickReplies" :key="index" @click="sendQuickReply(reply)">
+        {{ reply }}
+      </button>
+    </div>
+
+    <!-- 输入框 -->
+    <div class="chat-input">
+      <input v-model="userInput" @keyup.enter="sendMessage" placeholder="请输入您的问题..." />
+      <button @click="sendMessage">📤</button>
+    </div>
+  </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="plugins/axios/axios.min.js"></script>
+<script src="js/request.js"></script>
+<script src="js/customer-service.js"></script>
+<script src="./api/system.js"></script>
+<script src="./api/carousel.js"></script>
+<script src="./api/product.js"></script>
+<script>
+  new Vue({
+    el: '#combo-app',
+    mixins: [customerServiceMixin],
+    data() {
+      return {
+        imgFrom:{},
+        ruleForm: {},
+        input: '',
+        counts: 0,
+        imageUrl1:'',
+        imageUrl2:'',
+        imageUrl3:'',
+        activeIndex:'home.html',
+        activeNav: 'home.html',
+        page: 1,
+        iframeUrl:'page/home.html',
+        pageSize: 12,
+        tableData : [],
+        dishState : '',
+        checkList: [],
+        loading: false,
+        productList: [], // 产品列表
+        showSearchResult: false // 是否显示搜索结果
+      }
+    },
+    computed: {
+    },
+    created() {
+
+      this.init()
+      this.getImgList();
+    },
+    mounted() {
+      // 监听子页面发送的高度调整消息
+      window.addEventListener('message', this.handleMessage);
+      // 初始设置iframe高度
+      setTimeout(() => {
+        this.adjustIframeHeight();
+      }, 500);
+    },
+    beforeDestroy() {
+      // 清理资源
+      window.removeEventListener('message', this.handleMessage);
+      if (this.heightCheckInterval) {
+        clearInterval(this.heightCheckInterval);
+      }
+    },
+    methods: {
+      init () {
+        const params = {
+        }
+        getSystemPage(params).then(res => {
+          if (String(res.code) === '1') {
+            this.ruleForm = res.data;
+            this.imageUrl1 = `/common/download?name=${res.data.logImg}`
+            this.imageUrl2 = `/common/download?name=${res.data.hostImg}`
+            this.imageUrl3 = `/common/download?name=${res.data.contactImg}`
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err)
+        })
+      },
+      getImgList(){
+        getlist().then(res => {
+          this.imgFrom = res.data;
+          for(let item of this.imgFrom){
+            item.carouselImage = `/common/download?name=${item.carouselImage}`
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err)
+        })
+      },
+      // iframe加载完成时调整高度
+      onIframeLoad() {
+        this.adjustIframeHeight();
+      },
+      // 调整iframe高度
+      adjustIframeHeight() {
+        const iframe = document.getElementById('cIframe');
+        if (iframe) {
+          try {
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            const height = Math.max(
+              iframeDoc.body.scrollHeight,
+              iframeDoc.body.offsetHeight,
+              iframeDoc.documentElement.scrollHeight,
+              iframeDoc.documentElement.offsetHeight
+            );
+            iframe.style.height = height + 'px';
+          } catch (e) {
+            console.log('无法调整iframe高度:', e);
+          }
+        }
+      },
+      // 定时检查iframe高度变化
+      startHeightCheck() {
+        if (this.heightCheckInterval) {
+          clearInterval(this.heightCheckInterval);
+        }
+        this.heightCheckInterval = setInterval(() => {
+          this.adjustIframeHeight();
+        }, 1000); // 每秒检查一次
+      },
+      // 处理子页面发送的消息
+      handleMessage(event) {
+        if (event.data && event.data.type === 'resizeIframe') {
+          const iframe = document.getElementById('cIframe');
+          if (iframe && event.data.height) {
+            iframe.style.height = event.data.height + 'px';
+          }
+        }
+        // 处理子页面导航请求
+        if (event.data && event.data.type === 'navigate') {
+          this.iframeUrl = event.data.url;
+          setTimeout(() => {
+            this.startHeightCheck();
+          }, 500);
+        }
+      },
+      // async init () {
+      //   const params = {
+      //     page: this.page,
+      //     pageSize: this.pageSize,
+      //     name: this.input ? this.input : undefined
+      //   }
+      //   await getDocumentPage(params).then(res => {
+      //     if (String(res.code) === '1') {
+      //       this.tableData = res.data.records || []
+      //       this.counts = res.data.total
+      //     }
+      //   }).catch(err => {
+      //     this.$message.error('请求出错了：' + err)
+      //   })
+      // },
+      getImage (image) {
+        return `/common/download?name=${image}`
+      },
+      handleQuery() {
+        if (this.input && this.input.trim()) {
+          // 调用产品搜索接口
+          this.searchProducts();
+        } else {
+          this.$message.warning('请输入搜索关键字');
+        }
+      },
+      // 处理搜索框点击事件
+      handleSearchClick(event) {
+        // 如果点击的是清除按钮，不执行搜索
+        if (event.target.classList.contains('el-icon-circle-close')) {
+          return;
+        }
+      },
+      // 搜索产品
+      searchProducts() {
+        this.showSearchResult = true;
+        getClientProductList({
+          page: this.page,
+          pageSize: this.pageSize,
+          name: this.input.trim()
+        }).then(res => {
+          if (String(res.code) === '1') {
+            this.productList = res.data.records || [];
+            this.counts = res.data.total;
+            // 处理图片路径
+            for(let item of this.productList) {
+              if (item.productMainImage) {
+                item.productMainImage = `/common/download?name=${item.productMainImage}`;
+              }
+            }
+            // 切换到产品中心页面展示搜索结果
+            this.iframeUrl = 'page/product.html?keyword=' + encodeURIComponent(this.input.trim());
+            setTimeout(() => {
+              this.startHeightCheck();
+            }, 500);
+          } else {
+            this.$message.error(res.msg || '搜索失败');
+          }
+        }).catch(err => {
+          this.$message.error('请求出错了：' + err);
+        });
+      },
+
+      // 删除
+      deleteHandle (type, id) {
+        this.$confirm('是否删除该文档?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          const params = {
+            id: id,
+            isDeleted: 1
+          }
+          editDocument(params).then(res => {
+            if (res.code === 1) {
+              this.$message.success('文档删除成功！')
+              this.init();
+            } else {
+              this.$message.error(res.msg || '操作失败')
+            }
+          }).catch(err => {
+            this.$message.error('请求出错了：' + err)
+          })
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });
+        });
+      },
+      //导航栏选择页面
+      handleSelect(val){
+        this.activeNav = val.includes('?') ? (val.includes('articleType=1') ? 'news1' : 'news2') : val;
+        this.iframeUrl = 'page/' + val;
+        // 切换页面后启动高度检查
+        setTimeout(() => {
+          this.startHeightCheck();
+        }, 500);
+      },
+
+      // 全部操作
+      handleSelectionChange (val){
+        let checkArr = []
+        val.forEach((n) => {
+          checkArr.push(n.id)
+        })
+        this.checkList = checkArr
+      },
+      handleSizeChange (val) {
+        this.pageSize = val
+        if (this.showSearchResult) {
+          this.searchProducts();
+        } else {
+          this.init()
+        }
+      },
+      handleCurrentChange (val) {
+        this.page = val
+        if (this.showSearchResult) {
+          this.searchProducts();
+        } else {
+          this.init()
+        }
+      }
+    }
+  })
+</script>
+</body>
+</html>

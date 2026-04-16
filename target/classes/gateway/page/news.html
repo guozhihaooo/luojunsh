@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻中心</title>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="../plugins/element-ui/index.css" />
+    <link rel="stylesheet" href="../styles/common.css" />
+    <link rel="stylesheet" href="../styles/page.css" />
+    <style>
+        .list_right {
+            margin-left: 20px;
+            float: right;
+            width: 100%;
+        }
+        .box_bt {
+            width: 100%;
+            overflow: hidden;
+            font-size: 14px;
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+        .bt_text_y {
+            font-size: 14px;
+            line-height: 31px;
+            float: right;
+            min-height: 30px;
+            margin-top: -36px;
+            max-width: 81%;
+            padding-left: 20px;
+        }
+        .box_right_title {
+            color: #555;
+            line-height: 38px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .bt_text_y span {
+            float: right;
+            color: rgb(102, 102, 102);
+            width: 100%;
+            text-overflow: ellipsis;
+            display: block;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        /* 新闻列表样式 */
+        .news-list {
+            margin-top: 20px;
+        }
+        .news-item {
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .news-item:hover {
+            background-color: #e8e8e8;
+            transform: translateX(5px);
+        }
+        .news-item .news-title {
+            font-size: 15px;
+            color: #333;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 20px;
+        }
+        .news-item .news-date {
+            font-size: 14px;
+            color: #999;
+            white-space: nowrap;
+        }
+        .news-item.active {
+            background-color: #409eff;
+        }
+        .news-item.active .news-title,
+        .news-item.active .news-date {
+            color: #fff;
+        }
+        .news-detail {
+            margin-top: 20px;
+        }
+        .news-detail .detail-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .news-detail .detail-info {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .news-detail .detail-info span {
+            margin: 0 15px;
+        }
+        .news-detail .detail-content {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #333;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 5px;
+            min-height: 300px;
+        }
+        .news-detail .detail-content p {
+            margin-bottom: 15px;
+        }
+        .back-btn {
+            margin-bottom: 20px;
+            cursor: pointer;
+            color: #409eff;
+            font-size: 14px;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body style="height: auto">
+<div id="news-app">
+    <!-- 外层容器：手动控制宽度和居中 -->
+    <div style="height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+            <div class="list_right" v-if="showList">
+                <div class="box_bt">
+                    <div class="box_right_title">{{ pageTitle }}</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/index.html" :underline="false">首页</el-link>>>{{ pageTitle }}
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- 新闻列表 -->
+                <div class="news-list">
+                    <div 
+                        class="news-item" 
+                        v-for="(item, index) in newsTableData" 
+                        :key="index"
+                        @click="viewDetail(item)"
+                    >
+                        <div class="news-title">{{ item.articleName }}</div>
+                        <div class="news-date">{{ item.createTime }}</div>
+                    </div>
+                </div>
+                
+                <!-- 分页 -->
+                <div class="block" style="text-align: center; margin-top: 30px;">
+                    <el-pagination
+                        @size-change="handleSizeChange"
+                        @current-change="handleCurrentChange"
+                        :current-page="currentPage"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :page-size="pageSize"
+                        layout="total, sizes, prev, pager, next, jumper"
+                        :total="counts">
+                    </el-pagination>
+                    <div style="height: 10px"></div>
+                </div>
+            </div>
+            
+            <!-- 新闻详情 -->
+            <div class="list_right" v-if="!showList">
+                <div class="box_bt">
+                    <div class="box_right_title">文章详情</div>
+                    <div class="bt_text_y">
+                        <span>
+                            <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>>
+                            <el-link @click="backToList" :underline="false">{{ pageTitle }}</el-link>>>
+                            {{ currentNewsTitle }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="news-detail">
+                    <div class="back-btn" @click="backToList">
+                        <i class="el-icon-arrow-left"></i> 返回列表
+                    </div>
+                    <div class="detail-title">{{ currentNews.articleName }}</div>
+                    <div class="detail-info">
+                        <span><i class="el-icon-date"></i> 发布时间：{{ currentNews.createTime }}</span>
+                        <span><i class="el-icon-view"></i> 阅读量：{{ currentNews.clickCount || 0 }}</span>
+                    </div>
+                    <div class="detail-content" v-html="currentNews.articleDetail">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 开发环境版本，包含了有帮助的命令行警告 -->
+<script src="../plugins/vue/vue.js"></script>
+<!-- 引入组件库 -->
+<script src="../plugins/element-ui/index.js"></script>
+<!-- 引入axios -->
+<script src="../plugins/axios/axios.min.js"></script>
+<script src="../js/request.js"></script>
+<script src="../api/document.js"></script>
+<script>
+    new Vue({
+        el: '#news-app',
+        data: {
+            page: 1,
+            pageSize: 10,
+            counts: 0,
+            newsTableData: [],
+            currentPage: 1,
+            showList: true,
+            currentNewsTitle: '',
+            currentNews: {},
+            articleType: '1', // 1-新闻中心，2-技术文章
+            pageTitle: '新闻中心'
+        },
+        created(){
+            // 获取URL参数
+            this.articleType = this.getUrlParam('articleType') || '1';
+            this.pageTitle = this.articleType === '1' ? '新闻中心' : '技术文章';
+            this.getNewsList();
+        },
+        mounted(){
+            this.$nextTick(() => {
+                this.notifyParentResize();
+            });
+        },
+        watch: {
+            newsTableData: {
+                handler() {
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            this.notifyParentResize();
+                        }, 200);
+                    });
+                },
+                deep: true
+            },
+            showStatus(newVal) {
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            }
+        },
+        methods: {
+            // 获取URL参数
+            getUrlParam(name) {
+                const reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)');
+                const r = window.location.search.substr(1).match(reg);
+                if (r != null) return unescape(r[2]);
+                return null;
+            },
+            // 获取新闻列表
+            getNewsList(){
+                getDocumentPage({
+                    page: this.page,
+                    pageSize: this.pageSize,
+                    name: '',
+                    articleType: this.articleType
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.newsTableData = res.data.records || [];
+                        this.counts = res.data.total;
+                        // 数据加载完成后通知父窗口
+                        this.$nextTick(() => {
+                            setTimeout(() => {
+                                this.notifyParentResize();
+                            }, 200);
+                        });
+                    }
+                }).catch(err => {
+                    this.$message.error('请求出错了：' + err);
+                });
+            },
+            // 查看新闻详情
+            viewDetail(item) {
+                // 调用接口增加点击量
+                addDocumentClick(item.id).then(res => {
+                    // 静默处理，不展示结果
+                }).catch(err => {
+                    console.log('点击量增加失败:', err);
+                });
+                
+                this.currentNews = item;
+                this.currentNewsTitle = item.articleName;
+                this.showList = false;
+                // 切换到详情页后调整高度
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 400);
+                });
+            },
+            // 返回列表
+            backToList() {
+                this.showList = true;
+                this.currentNews = {};
+                this.currentNewsTitle = '';
+                // 返回列表后调整高度
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            // 切换列表条数
+            handleSizeChange(val) {
+                this.pageSize = val;
+                this.page = 1;
+                this.getNewsList();
+                // 分页大小改变后通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            // 切换列表页
+            handleCurrentChange(val) {
+                this.page = val;
+                this.getNewsList();
+                // 分页切换后通知父窗口
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 300);
+                });
+            },
+            // 通知父窗口调整iframe高度
+            notifyParentResize() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        // 使用postMessage通知父窗口
+                        window.parent.postMessage({
+                            type: 'resizeIframe',
+                            height: document.body.scrollHeight
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法通知父窗口');
+                }
+            }
+        }
+    })
+</script>
+</body>
+</html>
