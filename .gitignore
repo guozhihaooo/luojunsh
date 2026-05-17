@@ -1,0 +1,8 @@
+target/
+upload/
+.claude/
+*.jar
+*.log
+app.log
+.idea/
+*.iml
