@@ -339,8 +339,11 @@
             this.init()
         },
         mounted() {
-            CKEDITOR.replace('editor');
+            var editor = CKEDITOR.replace('editor');
             CKEDITOR.config.versionCheck = false;
+            editor.on('instanceReady', function() {
+                setupEditorImageUpload(editor);
+            });
             this.getMessageList();
         },
         methods: {
@@ -361,8 +364,18 @@
             },
             //保存/修改
             submitForm (formName, st) {
-                this.ruleForm.aboutUs = CKEDITOR.instances.editor.getData();
-                debugger;
+                if (CKEDITOR.instances.editor) {
+                    var content = CKEDITOR.instances.editor.getData();
+                    var self = this;
+                    uploadEditorImages(content, function(processedHtml) {
+                        self.ruleForm.aboutUs = processedHtml;
+                        self.submitAfterUpload(formName, st);
+                    });
+                } else {
+                    this.$message.error('编辑器未加载，请刷新页面');
+                }
+            },
+            submitAfterUpload(formName, st) {
                 this.$refs[formName].validate((valid) => {
                     const params = {
                         ...this.ruleForm,

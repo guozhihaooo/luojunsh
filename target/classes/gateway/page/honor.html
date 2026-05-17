@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>荣誉资质</title>
+    <title>工厂展示-上海洛钧科技有限公司</title>
     <!-- 引入样式 -->
     <link rel="stylesheet" href="../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../styles/common.css" />
     <link rel="stylesheet" href="../styles/page.css" />
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f7fa; }
         .list_right {
-            margin-left: 20px;
-            float: right;
             width: 100%;
         }
         .box_bt {
@@ -123,14 +123,14 @@
 <div id="honor-app">
     <!-- 外层容器：手动控制宽度和居中 -->
     <div style="height: auto">
-        <div style="margin: 0 10% 40px;width:1200px;height: auto">
-            <!-- 荣誉列表 -->
+        <div style="margin: 0 10% 40px;width:1200px;overflow: hidden">
+            <!-- 工厂列表 -->
             <div class="list_right" v-if="showList">
                 <div class="box_bt">
-                    <div class="box_right_title">荣誉资质</div>
+                    <div class="box_right_title">工厂展示</div>
                     <div class="bt_text_y">
                         <span>
-                            <el-link href="/gateway/index.html" :underline="false">首页</el-link>>荣誉资质
+                            <el-link href="/gateway/index.html" :underline="false">首页</el-link>>工厂展示
                         </span>
                     </div>
                 </div>
@@ -157,14 +157,14 @@
                 </div>
             </div>
             
-            <!-- 荣誉详情 -->
+            <!-- 工厂详情 -->
             <div class="list_right" v-if="!showList">
                 <div class="box_bt">
-                    <div class="box_right_title">荣誉详情</div>
+                    <div class="box_right_title">工厂详情</div>
                     <div class="bt_text_y">
                         <span>
                             <el-link href="/gateway/page/home.html" :underline="false">首页</el-link>>
-                            <el-link @click="backToList" :underline="false">荣誉资质</el-link>>
+                            <el-link @click="backToList" :underline="false">工厂展示</el-link>>
                             {{ currentHonor.honorName }}
                         </span>
                     </div>
@@ -179,7 +179,7 @@
                     </div>
                     <div class="honor-name">{{ currentHonor.honorName }}</div>
                     <div class="honor-info">
-                        <span><i class="el-icon-date"></i> 获得时间：{{ currentHonor.createTime }}</span>
+                        <span><i class="el-icon-date"></i> 创建时间：{{ currentHonor.createTime }}</span>
                         <span><i class="el-icon-view"></i> 查看次数：{{ currentHonor.clickCount || 0 }}</span>
                     </div>
                     <div class="honor-desc" v-if="currentHonor.honorDescription">
@@ -188,6 +188,52 @@
                     <div class="honor-desc" v-else>
                         <p style="text-align: center; color: #999;">暂无详细描述</p>
                     </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 服务优势模块 -->
+        <div class="service-section">
+            <div class="section-title">
+                <h2>服务优势</h2>
+                <p>SERVICE ADVANTAGES</p>
+                <div class="line"></div>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-price-tag" style="font-size: 60px; color: #409EFF;"></i>
+                    </div>
+                    <h3>免费报价</h3>
+                    <p>提供免费产品报价服务</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-truck" style="font-size: 60px; color: #67C23A;"></i>
+                    </div>
+                    <h3>免费送货上门</h3>
+                    <p>全国范围内免费配送</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-s-tools" style="font-size: 60px; color: #E6A23C;"></i>
+                    </div>
+                    <h3>免费安装调试</h3>
+                    <p>专业技术人员上门安装</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-data-analysis" style="font-size: 60px; color: #F56C6C;"></i>
+                    </div>
+                    <h3>免费提供称重方案</h3>
+                    <p>定制化称重解决方案</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-service" style="font-size: 60px; color: #909399;"></i>
+                    </div>
+                    <h3>24小时售后服务</h3>
+                    <p>全天候技术支持保障</p>
                 </div>
             </div>
         </div>
@@ -241,7 +287,7 @@
             }
         },
         methods: {
-            // 获取荣誉列表
+            // 获取工厂列表
             getHonorList(){
                 getHonorPage({
                     page: this.page,
@@ -266,7 +312,7 @@
                     this.$message.error('请求出错了：' + err);
                 });
             },
-            // 查看荣誉详情
+            // 查看工厂详情
             viewDetail(item) {
                 // 调用接口增加点击量
                 addHonorClick(item.id).then(res => {
@@ -274,9 +320,11 @@
                 }).catch(err => {
                     console.log('点击量增加失败:', err);
                 });
-                
+
                 this.currentHonor = item;
                 this.showList = false;
+                // 通知父窗口更新标题
+                this.updateParentTitle(item.honorName);
                 // 切换到详情页后调整高度
                 this.$nextTick(() => {
                     setTimeout(() => {
@@ -288,6 +336,8 @@
             backToList() {
                 this.showList = true;
                 this.currentHonor = {};
+                // 通知父窗口恢复标题
+                this.updateParentTitle('工厂展示');
                 // 返回列表后调整高度
                 this.$nextTick(() => {
                     setTimeout(() => {
@@ -330,6 +380,19 @@
                     }
                 } catch (e) {
                     console.log('无法通知父窗口');
+                }
+            },
+            // 通知父窗口更新标题
+            updateParentTitle(title) {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'updateTitle',
+                            title: title
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法更新父窗口标题');
                 }
             }
         }

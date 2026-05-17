@@ -28,6 +28,11 @@ public class Product implements Serializable {
 
     private Integer proStatus = 1;
 
+    /**
+     * 是否为主推产品 (0:否 1:是)
+     */
+    private Integer isRecommended = 0;
+
     private String productDetail;
 
     private Integer isDeleted = 0;

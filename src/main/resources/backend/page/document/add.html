@@ -9,6 +9,31 @@
     <link rel="stylesheet" href="../../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../../styles/common.css" />
     <link rel="stylesheet" href="../../styles/page.css" />
+    <style>
+      .avatar-uploader .el-upload {
+        border: 1px dashed #d9d9d9;
+        border-radius: 6px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .avatar-uploader .el-upload:hover {
+        border-color: #409EFF;
+      }
+      .avatar-uploader-icon {
+        font-size: 28px;
+        color: #8c939d;
+        width: 178px;
+        height: 178px;
+        line-height: 178px;
+        text-align: center;
+      }
+      .avatar-video {
+        width: 178px;
+        height: 178px;
+        display: block;
+      }
+    </style>
 
   </head>
   <body>
@@ -29,7 +54,7 @@
           </div>
           <div>
             <el-form-item label="文章类型:" prop="articleType" required>
-              <el-select v-model="ruleForm.articleType" placeholder="请选择">
+              <el-select v-model="ruleForm.articleType" placeholder="请选择" @change="handleArticleTypeChange">
                 <el-option
                         v-for="item in options"
                         :key="item.value"
@@ -39,7 +64,24 @@
               </el-select>
             </el-form-item>
           </div>
-            <el-form-item label="文档详情:" prop="articleDetail" required>
+          <!-- 视频上传 - 仅技术视频显示 -->
+          <div v-if="ruleForm.articleType === '3'">
+            <el-form-item label="文档视频:" prop="videoUrl" required>
+              <el-upload
+                class="avatar-uploader"
+                :action="'/common/upload'"
+                :show-file-list="false"
+                :on-success="handleVideoSuccess"
+                :before-upload="beforeVideoUpload"
+                accept="video/*">
+                <video v-if="ruleForm.videoUrl" :src="ruleForm.videoUrl" class="avatar-video" controls></video>
+                <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+              </el-upload>
+              <div style="color: #999; font-size: 12px; margin-top: 5px;">支持mp4、avi等视频格式</div>
+            </el-form-item>
+          </div>
+            <!-- 文档详情 - 非技术视频显示 -->
+            <el-form-item v-if="ruleForm.articleType !== '3'" label="文档详情:" prop="articleDetail" required>
               <textarea name="editor" id="editor"></textarea>
             </el-form-item>
 
@@ -85,6 +127,7 @@
               articleName:'',
               articleType:'',
               articleDetail:'',
+              videoUrl:'',
             },
             options: [{
               value: '1',
@@ -92,6 +135,9 @@
             }, {
               value: '2',
               label: '技术文档'
+            }, {
+              value: '3',
+              label: '技术视频'
             }],
             // 将 rules 移到 data 中以确保验证规则稳定生效
             rules: {
@@ -104,6 +150,11 @@
               articleDetail: [
                 { 
                   validator: function(rule, value, callback) {
+                    // 技术视频不需要验证文档详情
+                    if (this.ruleForm && this.ruleForm.articleType === '3') {
+                      callback();
+                      return;
+                    }
                     if (!CKEDITOR.instances || !CKEDITOR.instances.editor) {
                       callback();
                       return;
@@ -112,6 +163,23 @@
                     var text = content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim();
                     if (!text) {
                       callback(new Error('请输入文档详情'));
+                    } else {
+                      callback();
+                    }
+                  },
+                  trigger: 'change'
+                }
+              ],
+              videoUrl: [
+                {
+                  validator: function(rule, value, callback) {
+                    // 只有技术视频才需要验证视频
+                    if (this.ruleForm && this.ruleForm.articleType === '3') {
+                      if (!value) {
+                        callback(new Error('请上传视频'));
+                      } else {
+                        callback();
+                      }
                     } else {
                       callback();
                     }
@@ -138,6 +206,8 @@
           // 监听编辑器实例就绪事件
           editor.on('instanceReady', () => {
             console.log('CKEditor 已就绪');
+            // 配置图片自动上传
+            setupEditorImageUpload(editor);
             // 如果是编辑模式，在编辑器就绪后加载数据
             if (this.id) {
               this.init();
@@ -169,10 +239,30 @@
           },
           //提交保存
           submitForm(formName, st) {
-            //获取富文本内容并更新到 ruleForm
-            if (CKEDITOR.instances.editor) {
-              this.ruleForm.articleDetail = CKEDITOR.instances.editor.getData();
+            // 技术视频不需要处理富文本
+            if (this.ruleForm.articleType === '3') {
+              this.submitAfterFormCheck(formName, st);
+              return;
             }
+            // 处理富文本中的base64图片后再提交
+            if (CKEDITOR.instances.editor) {
+              var content = CKEDITOR.instances.editor.getData();
+              var text = content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim();
+              if (!text) {
+                this.$message.error('请输入文档详情');
+                return false;
+              }
+              var self = this;
+              uploadEditorImages(content, function(processedHtml) {
+                self.ruleForm.articleDetail = processedHtml;
+                self.submitAfterFormCheck(formName, st);
+              });
+            } else {
+              this.$message.error('编辑器未加载，请刷新页面');
+              return false;
+            }
+          },
+          submitAfterFormCheck(formName, st) {
             this.$refs[formName].validate((valid) => {
               if (valid){
                 //新增
@@ -191,6 +281,7 @@
                           articleName:'',
                           articleType:'',
                           articleDetail:'',
+                          videoUrl:'',
                         }
                         // 清空富文本编辑器
                         if (CKEDITOR.instances.editor) {
@@ -239,6 +330,50 @@
               },
               false
             )
+          },
+          // 文章类型改变
+          handleArticleTypeChange(value) {
+            // 切换类型时清空不需要的字段
+            if (value === '3') {
+              // 技术视频，清空文档详情
+              this.ruleForm.articleDetail = '';
+              if (CKEDITOR.instances && CKEDITOR.instances.editor) {
+                CKEDITOR.instances.editor.setData('');
+              }
+            } else {
+              // 其他类型，清空视频
+              this.ruleForm.videoUrl = '';
+            }
+            // 清除验证状态
+            this.$nextTick(() => {
+              if (this.$refs.ruleForm) {
+                this.$refs.ruleForm.clearValidate();
+              }
+            });
+          },
+          // 视频上传成功
+          handleVideoSuccess(res) {
+            if (res.code === 1) {
+              this.ruleForm.videoUrl = res.data;
+              this.$message.success('视频上传成功');
+            } else {
+              this.$message.error(res.msg || '视频上传失败');
+            }
+          },
+          // 视频上传前验证
+          beforeVideoUpload(file) {
+            const isVideo = file.type.indexOf('video/') !== -1;
+            const isLt500M = file.size / 1024 / 1024 < 500;
+
+            if (!isVideo) {
+              this.$message.error('只能上传视频文件!');
+              return false;
+            }
+            if (!isLt500M) {
+              this.$message.error('视频大小不能超过 500MB!');
+              return false;
+            }
+            return true;
           },
 
         },

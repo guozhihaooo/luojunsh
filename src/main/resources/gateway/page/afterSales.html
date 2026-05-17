@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>售后服务</title>
+    <title>售后服务-上海洛钧科技有限公司</title>
     <link rel="stylesheet" href="../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../styles/common.css" />
     <link rel="stylesheet" href="../styles/page.css" />
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f7fa; }
         .list_right {
-            margin-left: 20px;
-            float: right;
             width: 100%;
         }
         .box_bt {
@@ -147,7 +147,7 @@
 <body style="height: auto">
 <div id="home-app">
     <div style="height: auto">
-        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;overflow: hidden">
             <div class="list_right" v-if="showStatus">
                 <div class="box_bt">
                     <div class="box_right_title">售后服务案例</div>
@@ -221,6 +221,52 @@
                 </div>
             </div>
         </div>
+        
+        <!-- 服务优势模块 -->
+        <div class="service-section">
+            <div class="section-title">
+                <h2>服务优势</h2>
+                <p>SERVICE ADVANTAGES</p>
+                <div class="line"></div>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-price-tag" style="font-size: 60px; color: #409EFF;"></i>
+                    </div>
+                    <h3>免费报价</h3>
+                    <p>提供免费产品报价服务</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-truck" style="font-size: 60px; color: #67C23A;"></i>
+                    </div>
+                    <h3>免费送货上门</h3>
+                    <p>全国范围内免费配送</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-s-tools" style="font-size: 60px; color: #E6A23C;"></i>
+                    </div>
+                    <h3>免费安装调试</h3>
+                    <p>专业技术人员上门安装</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-data-analysis" style="font-size: 60px; color: #F56C6C;"></i>
+                    </div>
+                    <h3>免费提供称重方案</h3>
+                    <p>定制化称重解决方案</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-service" style="font-size: 60px; color: #909399;"></i>
+                    </div>
+                    <h3>24小时售后服务</h3>
+                    <p>全天候技术支持保障</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 <script src="../plugins/vue/vue.js"></script>
@@ -282,6 +328,19 @@
                     console.log('无法通知父窗口');
                 }
             },
+            // 通知父窗口更新标题
+            updateParentTitle(title) {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'updateTitle',
+                            title: title
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法更新父窗口标题');
+                }
+            },
             getCasePageList(){
                 getAfterSalesCasePageList({
                     page: this.page,
@@ -322,6 +381,11 @@
                     this.getCaseTail(item.id);
                     // 增加点击量
                     updateClickCount(item.id);
+                    // 通知父窗口更新标题
+                    this.updateParentTitle(item.caseName);
+                } else {
+                    // 返回列表时恢复标题
+                    this.updateParentTitle('售后服务');
                 }
             },
             backToList() {
@@ -329,6 +393,8 @@
                 this.fromCaseTail = {};
                 this.caseName = '';
                 this.processedContent = '';
+                // 通知父窗口恢复标题
+                this.updateParentTitle('售后服务');
                 this.$nextTick(() => {
                     setTimeout(() => {
                         this.notifyParentResize();

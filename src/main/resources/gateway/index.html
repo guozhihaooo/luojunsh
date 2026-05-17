@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>上海洛钧科技</title>
+  <title>上海洛钧科技有限公司</title>
   <link rel="shortcut icon" href="favicon.png">
   <!-- 引入样式 -->
   <link rel="stylesheet" href="plugins/element-ui/index.css" />
@@ -25,22 +25,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    /* 文字：绝对定位在容器正中间 */
-    .carousel-text {
-      /* 定位到容器中心 */
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-
-      /* 文字样式（可根据需求调整） */
-      color: revert; /* 白色文字，与图片对比 */
-      font-size: 18px;
-      margin: 0; /* 清除默认margin */
-      padding: 8px 16px;
-      border-radius: 4px;
     }
     .el-carousel__item h3 {
       font-size: 18px;
@@ -94,11 +78,13 @@
       color: aliceblue;
       text-align: left;
       padding-left: 5%;
+      line-height: 24px;
+      font-size: 13px;
     }
     .menu-container {
-       /*display: flex;*/
-       justify-content: center;
-     }
+      display: flex;
+      width: 100%;
+    }
 
     .el-menu-demo {
       width: 1200px; /* 让菜单宽度自适应内容 */
@@ -123,6 +109,7 @@
       align-items: center;
       font-size: 16px;
       margin-left: 8%;
+      margin-right: 5%;
       width: auto;
     }
     .label-footer{
@@ -148,63 +135,58 @@
       color: #666666;
     }
 
-    /* 图片导航栏样式 */
+    /* 导航栏 - 长条样式 */
     .nav-image-menu {
       display: flex;
-      justify-content: center;
-      align-items: center;
+      justify-content: space-evenly;
+      align-items: stretch;
+      width: 100%;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      height: 60px;
-      padding: 0 5%;
-      border-radius: 30px;
-      margin: 10px 5%;
-      box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+      height: 56px;
+      padding: 0;
+      margin: 0;
+      box-shadow: 0 2px 12px rgba(102, 126, 234, 0.3);
     }
     .nav-item {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 35px;
-      height: 44px;
+      padding: 0 10px;
+      flex: 1 1 0;
       cursor: pointer;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      color: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+      color: rgba(255, 255, 255, 0.85);
       font-size: 16px;
       font-weight: 500;
-      border-radius: 22px;
-      overflow: hidden;
       user-select: none;
+      white-space: nowrap;
     }
-    .nav-item::before {
+    .nav-item::after {
       content: '';
       position: absolute;
-      top: 50%;
+      bottom: 0;
       left: 50%;
+      transform: translateX(-50%);
       width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
-    }
-    .nav-item:hover::before {
-      width: 300px;
-      height: 300px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: #fff;
+      transition: width 0.3s ease;
     }
     .nav-item:hover {
       color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .nav-item:hover::after {
+      width: 60%;
     }
     .nav-item.active {
-      background: rgba(255, 255, 255, 0.25);
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
     }
-    .nav-item:active {
-      transform: scale(0.95);
+    .nav-item.active::after {
+      width: 70%;
     }
     .nav-icon {
       max-width: 100%;
@@ -213,17 +195,112 @@
       pointer-events: none;
     }
 
+    /* 主推产品区域 */
+    .recommended-section {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+      padding: 60px 5%;
+      margin: 0;
+    }
+    .recommended-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .recommended-title h2 {
+      font-size: 32px;
+      color: #333;
+      margin: 0 0 10px 0;
+      font-weight: 700;
+    }
+    .recommended-title p {
+      font-size: 16px;
+      color: #999;
+      margin: 0;
+    }
+    .recommended-title .line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+    .recommended-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 25px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .recommended-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .recommended-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+    }
+    .recommended-card .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .recommended-card .card-info {
+      padding: 18px 15px;
+    }
+    .recommended-card .card-info h3 {
+      font-size: 16px;
+      color: #333;
+      margin: 0 0 8px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .recommended-card .card-info p {
+      font-size: 13px;
+      color: #999;
+      margin: 0;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .recommended-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(238, 90, 36, 0.4);
+    }
+
 
   </style>
 </head>
 <body>
 <div id="combo-app">
   <el-container>
-    <el-header height="820px" style="padding:0px">
+    <el-header height="auto" style="padding:0px">
       <div class="label_home" @click="chick()">欢迎进入上海洛钧公司官网!</div>
-      <div style="height: 150px;text-align: left;display: flex">
-        <div style="width: 751px; margin-left: 5%">
-          <img :src="imageUrl2" alt="" style="width: 100%; height: 120px;margin-top:20px"/>
+      <div style="height: 150px;text-align: left;display: flex; align-items: center;">
+        <div style="display: flex; align-items: center; margin-left: 5%; flex: 1;">
+          <div style="margin-right: 24px;">
+            <img :src="imageUrl2" alt="" style="height: 110px; width: auto; display: block;"/>
+          </div>
+          <div style="width: 0; height: 80px; border-left: 2px solid #bbb; margin-right: 24px;"></div>
+          <div>
+            <div style="font-size: 28px; font-weight: bold; color: #333; line-height: 1.2;">上海洛钧科技有限公司</div>
+            <div style="font-size: 16px; color: #666; margin-top: 20px; line-height: 1.2;">主营：电子地磅，叉车秤，天平，汽车衡，吊秤，智能秤等称重设备</div>
+          </div>
         </div>
         <div class="home_de1">
           <div>
@@ -250,7 +327,7 @@
           <div class="nav-item" :class="{active: activeNav === 'product.html'}" @click="handleSelect('product.html')">产品中心</div>
           <div class="nav-item" :class="{active: activeNav === 'afterSales.html'}" @click="handleSelect('afterSales.html')">售后服务</div>
           <div class="nav-item" :class="{active: activeNav === 'news2'}" @click="handleSelect('news.html?articleType=2')">技术文章</div>
-          <div class="nav-item" :class="{active: activeNav === 'honor.html'}" @click="handleSelect('honor.html')">荣誉资质</div>
+          <div class="nav-item" :class="{active: activeNav === 'honor.html'}" @click="handleSelect('honor.html')">工厂展示</div>
           <div class="nav-item" :class="{active: activeNav === 'message.html'}" @click="handleSelect('message.html')">在线留言</div>
           <div class="nav-item" :class="{active: activeNav === 'about.html'}" @click="handleSelect('about.html')">关于我们</div>
         </div>
@@ -258,20 +335,21 @@
       <el-divider></el-divider>
 
       <template>
-        <el-carousel height="500px" direction="vertical" :interval="3000">
+        <el-carousel :height="carouselHeight" direction="vertical" :interval="3000">
           <el-carousel-item v-for="item in imgFrom">
             <img
                     :src="item.carouselImage"
                     alt="轮播图"
                     style="width: 100%; height: 100%; object-fit: cover;"
             >
-            <h3 class="carousel-text">{{ item.imageIntroduction }}</h3>
           </el-carousel-item>
         </el-carousel>
       </template>
 
     </el-header>
-    <el-main style="backgroundColor: #ffffff;height: auto">
+
+
+<el-main style="background-color: #ffffff;height: auto">
       <iframe
               id="cIframe"
               :src="iframeUrl"
@@ -391,6 +469,8 @@
         imgFrom:{},
         ruleForm: {},
         input: '',
+        carouselHeight: '500px',
+        aspectRatio: null,
         counts: 0,
         imageUrl1:'',
         imageUrl2:'',
@@ -418,6 +498,9 @@
     mounted() {
       // 监听子页面发送的高度调整消息
       window.addEventListener('message', this.handleMessage);
+      // 计算轮播图高度
+      this.calcCarouselHeight();
+      window.addEventListener('resize', this.calcCarouselHeight);
       // 初始设置iframe高度
       setTimeout(() => {
         this.adjustIframeHeight();
@@ -426,11 +509,22 @@
     beforeDestroy() {
       // 清理资源
       window.removeEventListener('message', this.handleMessage);
+      window.removeEventListener('resize', this.calcCarouselHeight);
       if (this.heightCheckInterval) {
         clearInterval(this.heightCheckInterval);
       }
     },
     methods: {
+      // 根据图片自然宽高比计算轮播图高度（宽度等比缩放）
+      calcCarouselHeight() {
+        if (!this.aspectRatio) return;
+        const el = this.$el;
+        if (!el) return;
+        const carouselEl = el.querySelector('.el-carousel');
+        if (!carouselEl) return;
+        const containerWidth = carouselEl.clientWidth;
+        this.carouselHeight = (containerWidth / this.aspectRatio) + 'px';
+      },
       init () {
         const params = {
         }
@@ -450,6 +544,15 @@
           this.imgFrom = res.data;
           for(let item of this.imgFrom){
             item.carouselImage = `/common/download?name=${item.carouselImage}`
+          }
+          // 预加载第一张图获取自然宽高比
+          if (this.imgFrom.length > 0) {
+            const img = new Image();
+            img.onload = () => {
+              this.aspectRatio = img.naturalWidth / img.naturalHeight;
+              this.calcCarouselHeight();
+            };
+            img.src = this.imgFrom[0].carouselImage;
           }
         }).catch(err => {
           this.$message.error('请求出错了：' + err)
@@ -493,6 +596,10 @@
           if (iframe && event.data.height) {
             iframe.style.height = event.data.height + 'px';
           }
+        }
+        // 处理子页面标题更新
+        if (event.data && event.data.type === 'updateTitle') {
+          document.title = event.data.title + '-上海洛钧科技有限公司';
         }
         // 处理子页面导航请求
         if (event.data && event.data.type === 'navigate') {
@@ -597,6 +704,18 @@
       handleSelect(val){
         this.activeNav = val.includes('?') ? (val.includes('articleType=1') ? 'news1' : 'news2') : val;
         this.iframeUrl = 'page/' + val;
+        // 根据导航页面设置浏览器标题
+        const titleMap = {
+          'product.html': '产品中心',
+          'news.html': '新闻中心',
+          'afterSales.html': '售后服务',
+          'honor.html': '工厂展示',
+          'message.html': '在线留言',
+          'about.html': '关于我们'
+        };
+        const matchedKey = Object.keys(titleMap).find(k => val.includes(k));
+        const pageName = matchedKey ? titleMap[matchedKey] : '';
+        document.title = pageName ? pageName + '-上海洛钧科技有限公司' : '上海洛钧科技有限公司';
         // 切换页面后启动高度检查
         setTimeout(() => {
           this.startHeightCheck();

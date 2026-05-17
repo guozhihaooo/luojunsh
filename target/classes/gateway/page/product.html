@@ -4,15 +4,21 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>产品中心</title>
+    <title>产品中心-上海洛钧科技有限公司</title>
     <!-- 引入样式 -->
     <link rel="stylesheet" href="../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../styles/common.css" />
     <link rel="stylesheet" href="../styles/page.css" />
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f7fa; }
         .title_a {
             width: 290px;
             height: 110px;
+            background-color: #363634;
+        }
+        .left-menu {
+            width: 290px;
             background-color: #363634;
         }
 
@@ -33,7 +39,6 @@
         }
         .list_right {
             margin-left: 20px;
-            float: right;
             width: 73.5%;
         }
         .box_bt {
@@ -144,13 +149,120 @@
             display: block;
             margin: 8px 0 !important;
         }
+
+        /* ===== 产品详情新布局 ===== */
+        .product-detail-top {
+            display: flex;
+            gap: 30px;
+            background: #f5f6ff;
+            padding: 30px;
+        }
+        .product-detail-image {
+            flex: 0 0 380px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fafafa;
+        }
+        .product-detail-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .product-detail-params {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-detail-params .product-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin: 0 0 20px 0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .param-table tr {
+            border-bottom: 1px dashed #e8e8f0;
+        }
+        .param-table tr:last-child {
+            border-bottom: none;
+        }
+        .param-table td {
+            padding: 12px 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .param-table .param-label {
+            width: 120px;
+            color: #999;
+            font-weight: 500;
+        }
+        .param-table .param-value {
+            color: #333;
+            font-weight: 500;
+        }
+        .product-detail-actions {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e8e8f0;
+        }
+        .action-phone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .action-phone i {
+            font-size: 24px;
+        }
+        .action-btn {
+            padding: 12px 30px !important;
+            font-size: 16px !important;
+            border-radius: 6px !important;
+        }
+        .product-detail-wrapper {
+            background: #f5f6ff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+        .product-detail-bottom {
+            padding: 0 30px 30px;
+        }
+        .detail-section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            padding: 20px 0 15px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
     </style>
 </head>
 <body style="height: auto">
 <div id="home-app">
     <!-- 外层容器：手动控制宽度和居中 -->
     <div style="height: auto">
-        <div style="margin: 0 10% 40px;width:1200px;display: flex;height: auto" >
+        <div style="margin: 0 10% 40px;width:1200px;display: flex;height: auto">
             <div>
                 <!-- 标题区域 -->
                 <div class="title_a">
@@ -160,7 +272,7 @@
 
                 <!-- 菜单区域 -->
                 <el-menu
-                        class="title_a"
+                        class="left-menu"
                         background-color="#363634"
                         text-color="#fff"
                         active-text-color="#ffd04b"
@@ -235,22 +347,95 @@
                         </span>
                     </div>
                 </div>
-                <!--详情-->
-                <div>
-                    <img :src="FromProductTail.productMainImage" alt="" class="img_a">
-                    <div>
-
+                <!-- 上部分：主图 + 参数 -->
+                <div class="product-detail-wrapper">
+                    <div class="product-detail-top">
+                        <div class="product-detail-image">
+                            <img :src="FromProductTail.productMainImage" :alt="FromProductTail.productName">
+                        </div>
+                        <div class="product-detail-params">
+                            <h2 class="product-name">{{ FromProductTail.productName }}</h2>
+                            <table class="param-table">
+                                <tr>
+                                    <td class="param-label">产品类别：</td>
+                                    <td class="param-value">{{ getCategoryName(FromProductTail.productCategoryId) }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-label">产品型号：</td>
+                                    <td class="param-value">{{ FromProductTail.productModel || '暂无' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-label">产品性质：</td>
+                                    <td class="param-value">{{ FromProductTail.manufacturerNature || '暂无' }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-label">产品描述：</td>
+                                    <td class="param-value">{{ FromProductTail.productDescription || '暂无' }}</td>
+                                </tr>
+                            </table>
+                            <div class="product-detail-actions">
+                                <div class="action-phone">
+                                    <i class="el-icon-phone"></i>
+                                    <span>{{ systemInfo.contactPhone || '获取中...' }}</span>
+                                </div>
+                                <el-button type="primary" class="action-btn" @click="goToMessage" icon="el-icon-edit">在线留言</el-button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <!--内容-->
-                <div class="box_bt">
-                    <div class="box_right_title">产品详细介绍</div>
-<!--                    <div>{{formatRichText(FromProductTail.productDetail)}}</div>-->
-                    <div class="formatted-text" v-html="processedContent"></div>
-<!--                    {{FromProductTail.productDetail}}-->
+                    <!-- 下部分：产品详细介绍 -->
+                    <div class="product-detail-bottom">
+                        <div class="detail-section-title">产品详细介绍</div>
+                        <div class="formatted-text" v-html="processedContent"></div>
+                    </div>
                 </div>
             </div>
 
+        </div>
+
+        <!-- 服务优势模块 -->
+        <div class="service-section">
+            <div class="section-title">
+                <h2>服务优势</h2>
+                <p>SERVICE ADVANTAGES</p>
+                <div class="line"></div>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-price-tag" style="font-size: 60px; color: #409EFF;"></i>
+                    </div>
+                    <h3>免费报价</h3>
+                    <p>提供免费产品报价服务</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-truck" style="font-size: 60px; color: #67C23A;"></i>
+                    </div>
+                    <h3>免费送货上门</h3>
+                    <p>全国范围内免费配送</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-s-tools" style="font-size: 60px; color: #E6A23C;"></i>
+                    </div>
+                    <h3>免费安装调试</h3>
+                    <p>专业技术人员上门安装</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-data-analysis" style="font-size: 60px; color: #F56C6C;"></i>
+                    </div>
+                    <h3>免费提供称重方案</h3>
+                    <p>定制化称重解决方案</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-service" style="font-size: 60px; color: #909399;"></i>
+                    </div>
+                    <h3>24小时售后服务</h3>
+                    <p>全天候技术支持保障</p>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -265,6 +450,7 @@
 <script src="../js/request.js"></script>
 <script src="../api/productCategory.js"></script>
 <script src="../api/product.js"></script>
+<script src="../api/system.js"></script>
 <script>
     new Vue({
         el: '#home-app',
@@ -282,6 +468,8 @@
             productName:'',//选择产品后面包屑名称
             FromProductTail:{},
             processedContent:'',
+            systemInfo: {}, // 系统信息(含联系电话)
+            categoryMap: {}, // 产品分类ID->名称映射
 
         },
         created(){
@@ -289,6 +477,7 @@
             this.getUrlParams();
             this.init();
             this.getProPageList();
+            this.getSystemInfo();
         },
         mounted(){
             // 监听数据变化，通知父窗口调整高度
@@ -327,6 +516,18 @@
                 getCategoryList().then(res => {
                     if (String(res.code) === '1') {
                       this.datas = res.data || [];
+                      // 构建分类ID->名称映射
+                      const map = {};
+                      const buildMap = (list) => {
+                          for(let item of list){
+                              if(item.id) map[item.id] = item.categoryName;
+                              if(item.children && item.children.length){
+                                  buildMap(item.children);
+                              }
+                          }
+                      };
+                      buildMap(this.datas);
+                      this.categoryMap = map;
                       for(let item of this.datas){
                           item.status = true;
                       }
@@ -353,6 +554,54 @@
                     }
                 } catch (e) {
                     console.log('无法通知父窗口');
+                }
+            },
+            // 通知父窗口更新标题
+            updateParentTitle(title) {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'updateTitle',
+                            title: title
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法更新父窗口标题');
+                }
+            },
+            // 获取系统信息（含联系电话）
+            getSystemInfo() {
+                getSystemPage({}).then(res => {
+                    if (String(res.code) === '1') {
+                        this.systemInfo = res.data;
+                    }
+                }).catch(err => {
+                    console.log('获取系统信息失败:', err);
+                });
+            },
+            // 根据分类ID获取分类名称
+            getCategoryName(id) {
+                return this.categoryMap[id] || '未分类';
+            },
+            // 点击拨打电话
+            callPhone() {
+                if (this.systemInfo.contactPhone) {
+                    window.location.href = 'tel:' + this.systemInfo.contactPhone;
+                }
+            },
+            // 跳转到在线留言页面
+            goToMessage() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({
+                            type: 'navigate',
+                            url: 'page/message.html'
+                        }, '*');
+                    } else {
+                        window.location.href = 'message.html';
+                    }
+                } catch (e) {
+                    console.log('跳转失败:', e);
                 }
             },
             //控制产品分类图标(暂未使用)
@@ -409,6 +658,11 @@
                 if(item){
                     this.productName = item.productName;
                     this.getProductTail(item.id);
+                    // 通知父窗口更新标题为产品名
+                    this.updateParentTitle(item.productName);
+                } else {
+                    // 返回列表时恢复标题
+                    this.updateParentTitle('产品中心');
                 }
             },
             // 过滤 HTML 标签的方法
@@ -455,6 +709,8 @@
             chickProduct(item){
                 this.keyword = ''; // 清空搜索关键字
                 this.getProPageList(item.id);
+                this.showStatus = true; // 回到列表视图
+                this.updateParentTitle('产品中心');
                 // 点击分类后延迟通知父窗口调整高度
                 this.$nextTick(() => {
                     setTimeout(() => {

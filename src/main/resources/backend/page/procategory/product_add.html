@@ -80,6 +80,12 @@
         >
         </el-switch>
       </el-form-item>
+      <el-form-item label="是否为主推产品:" prop="isRecommended" required>
+        <el-radio-group v-model="ruleForm.isRecommended">
+          <el-radio :label="0">否</el-radio>
+          <el-radio :label="1">是</el-radio>
+        </el-radio-group>
+      </el-form-item>
       <el-form-item label="产品详情:" prop="productDetail">
         <span slot="label"><span style="color: #f56c6c">*</span>产品详情:</span>
         <textarea name="editor" id="editor"></textarea>
@@ -144,6 +150,7 @@
           productModel:'',
           manufacturerNature:'',
           proStatus:'1',
+          isRecommended: 0,
 
         },
         rules: {
@@ -177,6 +184,8 @@
       // 监听编辑器实例就绪事件
       editor.on('instanceReady', () => {
         console.log('CKEditor 已就绪');
+        // 配置图片自动上传
+        setupEditorImageUpload(editor);
         // 如果是编辑模式，在编辑器就绪后加载数据
         if (this.id) {
           this.init();
@@ -229,12 +238,18 @@
             this.$message.error('请输入产品详情');
             return false;
           }
-          this.ruleForm.productDetail = content;
+          // 先上传base64图片，替换为服务器URL后提交
+          var self = this;
+          uploadEditorImages(content, function(processedHtml) {
+            self.ruleForm.productDetail = processedHtml;
+            self.submitAfterUpload(formName, st);
+          });
         } else {
           this.$message.error('编辑器未加载，请刷新页面');
           return false;
         }
-        
+      },
+      submitAfterUpload(formName, st) {
         this.$refs[formName].validate((valid) => {
           if (valid){
             //新增
@@ -257,6 +272,7 @@
                       productModel:'',
                       manufacturerNature:'',
                       proStatus:'1',
+                      isRecommended: 0,
                       productDetail:''
                     }
                     // 清空富文本编辑器

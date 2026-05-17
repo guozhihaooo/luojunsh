@@ -13387,3 +13387,132 @@ input[type="number"] {
 .el-dialog__footer {
   padding: 0px 30px 30px;
 }
+
+/* 服务优势区块 - 所有页面通用 */
+.service-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60px 10%;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  clear: both;
+  margin-top: 0;
+  z-index: 10;
+}
+.service-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  z-index: 0;
+}
+.service-section > * {
+  position: relative;
+  z-index: 1;
+}
+.service-section .section-title {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+.service-section .section-title h2 {
+  color: #fff;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.service-section .section-title p {
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+.service-section .section-title .line {
+  width: 60px;
+  height: 3px;
+  background-color: rgba(255,255,255,0.5);
+  margin: 15px auto 0;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+}
+.service-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.service-card {
+  flex: 1;
+  background: rgba(255,255,255,0.15);
+  border-radius: 15px;
+  padding: 35px 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+  z-index: 1;
+}
+.service-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.service-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+}
+.service-card h3 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 10px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+}
+.service-card p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+/* 修复：确保服务区块上方模块不受影响 */
+.service-section {
+  display: block;
+  width: 100%;
+}
+
+.service-section::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 确保服务区块不会影响其他元素 */
+body {
+  overflow-x: hidden;
+}

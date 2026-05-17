@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>上海洛钧科技 - 首页</title>
+    <title>首页-上海洛钧科技有限公司</title>
     <!-- 引入样式 -->
     <link rel="stylesheet" href="../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../styles/common.css" />
@@ -142,7 +142,8 @@
         .product-card img {
             width: 100%;
             height: 200px;
-            object-fit: cover;
+            object-fit: contain;
+            background: #f8f8f8;
         }
         .product-card .card-body {
             padding: 20px;
@@ -156,6 +157,11 @@
             font-size: 14px;
             color: #666;
             line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .more-link {
             text-align: center;
@@ -176,68 +182,124 @@
             box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
         
-        /* 售后服务 */
-        .service-section {
+        /* 技术分享区块 */
+        .tech-section {
             background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-            padding: 0 10% 60px;
-            overflow: hidden;
+            padding: 60px 10%;
         }
-        .marquee-container {
-            width: 100%;
-            overflow: hidden;
-            position: relative;
-        }
-        .marquee-content {
+        .tech-content-wrapper {
             display: flex;
             gap: 30px;
-            animation: scrollLeft 30s linear infinite;
-            width: max-content;
+            max-width: 1400px;
+            margin: 0 auto;
         }
-        .marquee-content:hover {
-            animation-play-state: paused;
-        }
-        @keyframes scrollLeft {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-        .service-card {
-            width: 280px;
+        /* 左边：技术文章 - 较窄 */
+        .tech-articles-panel {
+            flex: 0 0 35%;
             background: #fff;
             border-radius: 12px;
-            overflow: hidden;
+            padding: 25px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: all 0.3s;
-            cursor: pointer;
-            flex-shrink: 0;
         }
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        /* 右边：技术视频 - 较宽 */
+        .tech-videos-panel {
+            flex: 0 0 65%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
-        .service-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
         }
-        .service-card .card-body {
-            padding: 20px;
-        }
-        .service-card .card-body h3 {
-            font-size: 18px;
-            margin-bottom: 10px;
+        .panel-header h3 {
+            font-size: 20px;
             color: #333;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .service-card .card-body p {
+        .panel-header h3 i {
+            font-size: 24px;
+            color: #667eea;
+        }
+        .more-btn {
+            color: #667eea;
+            text-decoration: none;
             font-size: 14px;
-            color: #666;
-            line-height: 1.6;
+            transition: all 0.3s;
+        }
+        .more-btn:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+        /* 文章列表 */
+        .article-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .article-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        .article-item:hover {
+            background-color: #ecf5ff;
+            border-left-color: #667eea;
+            transform: translateX(5px);
+        }
+        .article-title {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .article-date {
+            font-size: 13px;
+            color: #999;
+        }
+        /* 视频列表 */
+        .video-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .video-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .video-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .video-item video {
+            width: 100%;
+            max-height: 350px;
+            border-radius: 8px;
+            background-color: #000;
         }
         
-        /* 荣誉资质 */
+        /* 工厂展示 */
         .honor-section {
             background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
             padding: 0 10% 60px;
@@ -308,6 +370,141 @@
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
         
+        /* 在线留言 */
+        .message-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            padding: 60px 10%;
+        }
+        .message-form-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .message-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .message-form .form-item {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .message-form .form-label {
+            width: 120px;
+            text-align: right;
+            padding-right: 15px;
+            line-height: 40px;
+            font-size: 14px;
+            color: #666;
+        }
+        .message-form .form-label .required {
+            color: #f56c6c;
+            margin-right: 3px;
+        }
+        .message-form .form-content {
+            flex: 1;
+        }
+        .message-form .form-content input,
+        .message-form .form-content textarea,
+        .message-form .form-content select {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+            padding: 0 10px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .message-form .form-content input:focus,
+        .message-form .form-content textarea:focus,
+        .message-form .form-content select:focus {
+            border-color: #409eff;
+        }
+        .message-form .form-content textarea {
+            height: 100px;
+            padding: 10px;
+            resize: vertical;
+        }
+        .message-form .form-content select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%23999" d="M6 8L1 3h10z"/></svg>') no-repeat right 10px center;
+            cursor: pointer;
+        }
+        .captcha-row {
+            display: flex;
+            align-items: center;
+        }
+        .captcha-input {
+            width: 120px !important;
+            margin-right: 10px;
+        }
+        .captcha-img {
+            height: 36px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .captcha-tip {
+            font-size: 12px;
+            color: #999;
+        }
+        .form-buttons {
+            margin-top: 30px;
+            padding-left: 120px;
+            display: flex;
+            gap: 15px;
+        }
+        .form-buttons .btn {
+            padding: 10px 40px;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-submit {
+            background-color: #0075c1;
+            color: #fff;
+        }
+        .btn-submit:hover {
+            background-color: #005a96;
+        }
+        .btn-reset {
+            background-color: #ffaa33;
+            color: #fff;
+        }
+        .btn-reset:hover {
+            background-color: #e69920;
+        }
+        
+        /* 自定义提示框 */
+        .custom-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px 40px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            z-index: 99999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .custom-toast.success {
+            background: linear-gradient(135deg, #67c23a, #85ce61);
+        }
+        .custom-toast.error {
+            background: linear-gradient(135deg, #f56c6c, #f78989);
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -60%); }
+            10% { opacity: 1; transform: translate(-50%, -50%); }
+            90% { opacity: 1; transform: translate(-50%, -50%); }
+            100% { opacity: 0; transform: translate(-50%, -40%); }
+        }
+        
         /* 联系我们 */
         .contact-section {
             background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
@@ -350,19 +547,19 @@
         </div>
     </div>
     
-    <!-- 产品中心 -->
+    <!-- 主推产品 -->
     <div class="product-section">
         <div class="section-title">
-            <h2>产品中心</h2>
-            <p>PRODUCT CENTER</p>
+            <h2>主推产品</h2>
+            <p>RECOMMENDED PRODUCTS</p>
             <div class="line"></div>
         </div>
         <div class="product-grid">
-            <div class="product-card" v-for="(item, index) in products" :key="index" @click="goToProducts">
+            <div class="product-card" v-for="(item, index) in recommendedProducts" :key="index" @click="goToProducts">
                 <img :src="item.productMainImage" :alt="item.productName">
                 <div class="card-body">
                     <h3>{{ item.productName }}</h3>
-                    <p>{{ item.productDescription }}</p>
+                    <p :title="item.productDescription">{{ item.productDescription }}</p>
                 </div>
             </div>
         </div>
@@ -370,61 +567,72 @@
             <a href="#" @click.prevent="goToProducts">查看更多产品 →</a>
         </div>
     </div>
-    
-    <!-- 售后服务 -->
-    <div class="service-section">
+
+    <!-- 产品列表 -->
+    <div class="product-section" style="background: linear-gradient(to bottom, #f8f9fa, #e9ecef);">
         <div class="section-title">
-            <h2>售后服务</h2>
-            <p>AFTER-SALES SERVICE</p>
+            <h2>产品列表</h2>
+            <p>PRODUCT LIST</p>
             <div class="line"></div>
         </div>
-        <div class="marquee-container">
-            <div class="marquee-content">
-                <div class="service-card" v-for="(item, index) in serviceCases" :key="index" @click="goToAfterSales">
-                    <img :src="item.caseMainImage" :alt="item.caseName">
-                    <div class="card-body">
-                        <h3>{{ item.caseName }}</h3>
-                        <p>{{ item.customerName }}</p>
-                    </div>
-                </div>
-                <!-- 复制一份实现无缝滚动 -->
-                <div class="service-card" v-for="(item, index) in serviceCases" :key="'copy-' + index" @click="goToAfterSales">
-                    <img :src="item.caseMainImage" :alt="item.caseName">
-                    <div class="card-body">
-                        <h3>{{ item.caseName }}</h3>
-                        <p>{{ item.customerName }}</p>
-                    </div>
+        <div class="product-grid">
+            <div class="product-card" v-for="(item, index) in productList" :key="index" @click="goToProducts">
+                <img :src="item.productMainImage" :alt="item.productName">
+                <div class="card-body">
+                    <h3>{{ item.productName }}</h3>
+                    <p :title="item.productDescription">{{ item.productDescription }}</p>
                 </div>
             </div>
         </div>
         <div class="more-link">
-            <a href="#" @click.prevent="goToAfterSales">查看更多案例 →</a>
+            <a href="#" @click.prevent="goToProducts">查看更多产品 →</a>
         </div>
     </div>
-    
     <!-- 技术文章 -->
-    <div class="product-section">
+    <div class="tech-section">
         <div class="section-title">
-            <h2>技术文章</h2>
-            <p>TECHNICAL ARTICLES</p>
+            <h2>技术分享</h2>
+            <p>TECHNICAL SHARING</p>
             <div class="line"></div>
         </div>
-        <div class="news-grid">
-            <div class="news-card" v-for="(item, index) in techArticles" :key="index" @click="goToNews('2')">
-                <h3>{{ item.articleName }}</h3>
-                <div class="date">{{ item.createTime }}</div>
+        <div class="tech-content-wrapper">
+            <!-- 左边：技术文章 -->
+            <div class="tech-articles-panel">
+                <div class="panel-header">
+                    <h3><i class="el-icon-document"></i> 技术文章</h3>
+                    <a href="#" @click.prevent="goToNews('2')" class="more-btn">更多 ></a>
+                </div>
+                <div class="article-list">
+                    <div class="article-item" v-for="(item, index) in techArticles" :key="index" @click="goToNews('2')">
+                        <div class="article-title">{{ item.articleName }}</div>
+                        <div class="article-date">{{ item.createTime }}</div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="more-link">
-            <a href="#" @click.prevent="goToNews('2')">查看更多文章 →</a>
+            
+            <!-- 右边：技术视频 -->
+            <div class="tech-videos-panel">
+                <div class="panel-header">
+                    <h3><i class="el-icon-video-camera"></i> 技术视频</h3>
+                    <a href="#" @click.prevent="goToNews('2')" class="more-btn">更多 ></a>
+                </div>
+                <div class="video-list">
+                    <div class="video-item" v-for="(item, index) in techVideos" :key="index">
+                        <div class="video-title">{{ item.articleName }}</div>
+                        <video controls :src="'/common/download?name=' + item.videoUrl" preload="metadata">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     
-    <!-- 荣誉资质 -->
+    <!-- 工厂展示 -->
     <div class="honor-section">
         <div class="section-title">
-            <h2>荣誉资质</h2>
-            <p>HONORS & QUALIFICATIONS</p>
+            <h2>工厂展示</h2>
+            <p>FACTORY SHOWCASE</p>
             <div class="line"></div>
         </div>
         <div class="honor-grid">
@@ -434,7 +642,7 @@
             </div>
         </div>
         <div class="more-link">
-            <a href="#" @click.prevent="goToHonors">查看更多荣誉 →</a>
+            <a href="#" @click.prevent="goToHonors">查看更多工厂 →</a>
         </div>
     </div>
     
@@ -451,6 +659,101 @@
         </div>
     </div>
     
+    <!-- 在线留言 -->
+    <div class="message-section">
+        <div class="section-title">
+            <h2>在线留言</h2>
+            <p>ONLINE MESSAGE</p>
+            <div class="line"></div>
+        </div>
+        <div class="message-form-wrapper">
+            <div class="message-form">
+                <!-- 产品 -->
+                <div class="form-item">
+                    <div class="form-label"><span class="required">*</span>产品：</div>
+                    <div class="form-content">
+                        <el-input v-model="messageForm.consultedProduct" placeholder="请输入产品名称"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 单位 -->
+                <div class="form-item">
+                    <div class="form-label">您的单位：</div>
+                    <div class="form-content">
+                        <el-input v-model="messageForm.yourCompany" placeholder="请输入您的单位名称"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 姓名 -->
+                <div class="form-item">
+                    <div class="form-label"><span class="required">*</span>您的姓名：</div>
+                    <div class="form-content">
+                        <el-input v-model="messageForm.yourName" placeholder="请输入您的姓名"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 联系电话 -->
+                <div class="form-item">
+                    <div class="form-label"><span class="required">*</span>联系电话：</div>
+                    <div class="form-content">
+                        <el-input v-model="messageForm.contactPhone" placeholder="请输入您的联系电话"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 邮箱 -->
+                <div class="form-item">
+                    <div class="form-label">常用邮箱：</div>
+                    <div class="form-content">
+                        <el-input v-model="messageForm.contactEmail" placeholder="请输入您的常用邮箱"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 省份 -->
+                <div class="form-item">
+                    <div class="form-label">省份：</div>
+                    <div class="form-content">
+                        <el-select v-model="messageForm.province" placeholder="请选择您所在的省份" style="width: 100%;">
+                            <el-option v-for="item in provinces" :key="item" :label="item" :value="item"></el-option>
+                        </el-select>
+                    </div>
+                </div>
+                
+                <!-- 详细地址 -->
+                <div class="form-item">
+                    <div class="form-label">详细地址：</div>
+                    <div class="form-content">
+                        <el-input v-model="messageForm.detailedAddress" placeholder="请输入您的详细地址"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 补充说明 -->
+                <div class="form-item">
+                    <div class="form-label">补充说明：</div>
+                    <div class="form-content">
+                        <el-input type="textarea" v-model="messageForm.additionalNotes" placeholder="请输入您的任何要求、意见或建议" :rows="4"></el-input>
+                    </div>
+                </div>
+                
+                <!-- 验证码 -->
+                <div class="form-item">
+                    <div class="form-label"><span class="required">*</span>验证码：</div>
+                    <div class="form-content">
+                        <div class="captcha-row">
+                            <el-input v-model="captchaAnswer" placeholder="" class="captcha-input"></el-input>
+                            <img :src="captchaUrl" @click="refreshCaptcha" class="captcha-img" title="点击刷新验证码">
+                            <span class="captcha-tip">请输入计算结果（填写阿拉伯数字），如：三加四=7</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 按钮 -->
+                <div class="form-buttons">
+                    <button class="btn btn-submit" @click="submitMessageForm">提 交</button>
+                    <button class="btn btn-reset" @click="resetMessageForm">重 填</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- 联系我们 -->
 <!--    <div class="contact-section">-->
 <!--        <div class="section-title">-->
@@ -476,6 +779,76 @@
 <!--            </div>-->
 <!--        </div>-->
 <!--    </div>-->
+    
+    <!-- 服务优势 -->
+    <div class="service-section">
+        <div class="section-title">
+            <h2>服务优势</h2>
+            <p>SERVICE ADVANTAGES</p>
+            <div class="line"></div>
+        </div>
+        <div class="service-grid">
+            <!-- 服务1: 免费报价 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 1024 1024" width="80" height="80">
+                        <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" fill="#409EFF"/>
+                        <path d="M686.7 638.6L544.1 535.5V288c0-4.4-3.6-8-8-8H488c-4.4 0-8 3.6-8 8v275.4c0 2.6 1.2 5 3.3 6.5l165.4 120.6c3.6 2.6 8.6 1.8 11.2-1.7l28.6-39c2.6-3.7 1.8-8.7-1.8-11.2z" fill="#409EFF"/>
+                    </svg>
+                </div>
+                <h3>免费报价</h3>
+                <p>提供免费产品报价服务</p>
+            </div>
+            
+            <!-- 服务2: 免费送货上门 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 1024 1024" width="80" height="80">
+                        <path d="M880 112H144c-17.7 0-32 14.3-32 32v736c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V144c0-17.7-14.3-32-32-32zm-40 728H184V184h656v656z" fill="#67C23A"/>
+                        <path d="M320 320h384v64H320zm0 160h384v64H320zm0 160h256v64H320z" fill="#67C23A"/>
+                    </svg>
+                </div>
+                <h3>免费送货上门</h3>
+                <p>全国范围内免费配送</p>
+            </div>
+            
+            <!-- 服务3: 免费安装调试 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 1024 1024" width="80" height="80">
+                        <path d="M880 112H144c-17.7 0-32 14.3-32 32v736c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V144c0-17.7-14.3-32-32-32zm-40 728H184V184h656v656z" fill="#E6A23C"/>
+                        <path d="M640 352c-8.8 0-16 7.2-16 16v288c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16h-64zm-192 0c-8.8 0-16 7.2-16 16v288c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16h-64zm-192 0c-8.8 0-16 7.2-16 16v288c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16V368c0-8.8-7.2-16-16-16h-64z" fill="#E6A23C"/>
+                    </svg>
+                </div>
+                <h3>免费安装调试</h3>
+                <p>专业技术人员上门安装</p>
+            </div>
+            
+            <!-- 服务4: 免费提供称重方案 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 1024 1024" width="80" height="80">
+                        <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" fill="#F56C6C"/>
+                        <path d="M688 544H544V400c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v144c0 4.4 3.6 8 8 8h144c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8z" fill="#F56C6C"/>
+                    </svg>
+                </div>
+                <h3>免费提供称重方案</h3>
+                <p>定制化称重解决方案</p>
+            </div>
+            
+            <!-- 服务5: 24小时售后服务 -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg viewBox="0 0 1024 1024" width="80" height="80">
+                        <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" fill="#909399"/>
+                        <path d="M512 288c-4.4 0-8 3.6-8 8v224c0 4.4 3.6 8 8 8h160c4.4 0 8-3.6 8-8v-48c0-4.4-3.6-8-8-8H528V296c0-4.4-3.6-8-8-8h-8z" fill="#909399"/>
+                    </svg>
+                </div>
+                <h3>24小时售后服务</h3>
+                <p>全天候技术支持保障</p>
+            </div>
+        </div>
+    </div>
 </div>
 <!-- 开发环境版本，包含了有帮助的命令行警告 -->
 <script src="../plugins/vue/vue.js"></script>
@@ -485,7 +858,6 @@
 <script src="../plugins/axios/axios.min.js"></script>
 <script src="../js/request.js"></script>
 <script src="../api/product.js"></script>
-<script src="../api/afterSalesCase.js"></script>
 <script src="../api/document.js"></script>
 <script src="../api/honor.js"></script>
 <script src="../api/system.js"></script>
@@ -493,47 +865,72 @@
     new Vue({
         el: '#home-app',
         data: {
-            products: [],
-            serviceCases: [],
+            recommendedProducts: [], // 主推产品
+            productList: [], // 产品列表
             techArticles: [],
+            techVideos: [],
             honors: [],
             aboutContent: '',
             companyImage: '',
-            systemInfo: {}
+            systemInfo: {},
+            messageForm: {
+                consultedProduct: '',
+                yourCompany: '',
+                yourName: '',
+                contactPhone: '',
+                contactEmail: '',
+                province: '',
+                detailedAddress: '',
+                additionalNotes: ''
+            },
+            captchaAnswer: '',
+            captchaUrl: '',
+            provinces: [
+                '北京市', '天津市', '上海市', '重庆市', '河北省', '山西省',
+                '辽宁省', '吉林省', '黑龙江省', '江苏省', '浙江省', '安徽省',
+                '福建省', '江西省', '山东省', '河南省', '湖北省', '湖南省',
+                '广东省', '海南省', '四川省', '贵州省', '云南省', '陕西省',
+                '甘肃省', '青海省', '台湾省', '内蒙古自治区', '广西壮族自治区',
+                '西藏自治区', '宁夏回族自治区', '新疆维吾尔自治区', '香港特别行政区',
+                '澳门特别行政区'
+            ]
         },
         created() {
-            this.getProducts();
-            this.getServiceCases();
+            this.getRecommendedProducts();
+            this.getProductList();
             this.getTechArticles();
+            this.getTechVideos();
             this.getHonors();
             this.getSystemInfo();
+            this.refreshCaptcha();
         },
         methods: {
             // 获取产品列表
-            getProducts() {
+            // 获取主推产品列表
+            getRecommendedProducts() {
+                getRecommendedProductList({
+                    page: 1,
+                    pageSize: 6
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.recommendedProducts = res.data.records || [];
+                        for (let item of this.recommendedProducts) {
+                            item.productMainImage = `/common/download?name=${item.productMainImage}`;
+                        }
+                    }
+                });
+            },
+            // 获取产品列表
+            getProductList() {
                 getClientProductList({
                     page: 1,
                     pageSize: 6,
                     proId: ''
                 }).then(res => {
                     if (String(res.code) === '1') {
-                        this.products = res.data.records || [];
-                        for (let item of this.products) {
+                        this.productList = res.data.records || [];
+                        for (let item of this.productList) {
                             item.productMainImage = `/common/download?name=${item.productMainImage}`;
-                        }
-                    }
-                });
-            },
-            // 获取售后服务案例
-            getServiceCases() {
-                getAfterSalesCasePageList({
-                    page: 1,
-                    pageSize: 6
-                }).then(res => {
-                    if (String(res.code) === '1') {
-                        this.serviceCases = res.data.records || [];
-                        for (let item of this.serviceCases) {
-                            item.caseMainImage = `/common/download?name=${item.caseMainImage}`;
                         }
                     }
                 });
@@ -542,7 +939,7 @@
             getTechArticles() {
                 getDocumentPage({
                     page: 1,
-                    pageSize: 3,
+                    pageSize: 5,
                     name: '',
                     articleType: '2'
                 }).then(res => {
@@ -551,7 +948,20 @@
                     }
                 });
             },
-            // 获取荣誉资质
+            // 获取技术视频
+            getTechVideos() {
+                getDocumentPage({
+                    page: 1,
+                    pageSize: 3,
+                    name: '',
+                    articleType: '3'
+                }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.techVideos = res.data.records || [];
+                    }
+                });
+            },
+            // 获取工厂展示
             getHonors() {
                 getHonorPage({
                     page: 1,
@@ -583,13 +993,6 @@
                     url: 'page/product.html'
                 }, '*');
             },
-            // 跳转到售后服务
-            goToAfterSales() {
-                window.parent.postMessage({
-                    type: 'navigate',
-                    url: 'page/afterSales.html'
-                }, '*');
-            },
             // 跳转到新闻/技术文章
             goToNews(type) {
                 window.parent.postMessage({
@@ -597,12 +1000,205 @@
                     url: 'page/news.html?articleType=' + type
                 }, '*');
             },
-            // 跳转到荣誉资质
+            // 跳转到工厂展示
             goToHonors() {
                 window.parent.postMessage({
                     type: 'navigate',
                     url: 'page/honor.html'
                 }, '*');
+            },
+            // 刷新验证码
+            refreshCaptcha() {
+                this.captchaUrl = '/client/message/captcha?t=' + new Date().getTime();
+            },
+            // 显示自定义提示
+            showToast(message, type) {
+                console.log('showToast被调用:', message, type);
+                
+                // 尝试在父窗口显示提示
+                try {
+                    if (window.parent && window.parent !== window) {
+                        const parentDoc = window.parent.document;
+                        
+                        // 移除父窗口中已有的提示
+                        const existingToast = parentDoc.querySelector('.custom-toast-parent');
+                        if (existingToast) {
+                            existingToast.remove();
+                        }
+                        
+                        // 在父窗口创建提示
+                        const toast = parentDoc.createElement('div');
+                        toast.className = 'custom-toast-parent';
+                        toast.textContent = message;
+                        toast.style.cssText = `
+                            position: fixed;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            padding: 20px 40px;
+                            border-radius: 8px;
+                            color: #fff;
+                            font-size: 16px;
+                            z-index: 9999999;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                            background: ${type === 'success' ? 'linear-gradient(135deg, #67c23a, #85ce61)' : 'linear-gradient(135deg, #f56c6c, #f78989)'};
+                        `;
+                        
+                        parentDoc.body.appendChild(toast);
+                        console.log('提示已添加到父窗口');
+                        
+                        // 3秒后自动移除
+                        setTimeout(() => {
+                            if (toast && toast.parentNode) {
+                                toast.remove();
+                            }
+                        }, 3000);
+                        
+                        return;
+                    }
+                } catch(e) {
+                    console.error('无法在父窗口显示提示:', e);
+                }
+                
+                // 如果无法在父窗口显示，则在当前窗口显示
+                const existingToast = document.querySelector('.custom-toast');
+                if (existingToast) {
+                    existingToast.remove();
+                }
+                
+                const toast = document.createElement('div');
+                toast.className = `custom-toast ${type}`;
+                toast.textContent = message;
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    padding: 20px 40px;
+                    border-radius: 8px;
+                    color: #fff;
+                    font-size: 16px;
+                    z-index: 999999;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    background: ${type === 'success' ? 'linear-gradient(135deg, #67c23a, #85ce61)' : 'linear-gradient(135deg, #f56c6c, #f78989)'};
+                `;
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    if (toast && toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 3000);
+            },
+            // 提交留言表单
+            submitMessageForm() {
+                console.log('开始提交留言表单');
+                console.log('表单数据:', this.messageForm);
+                console.log('验证码:', this.captchaAnswer);
+                
+                // 验证必填项
+                if (!this.messageForm.consultedProduct) {
+                    console.log('验证失败：产品名称为空');
+                    this.$message.warning('请输入产品名称');
+                    return;
+                }
+                if (!this.messageForm.yourName) {
+                    console.log('验证失败：姓名为空');
+                    this.$message.warning('请输入您的姓名');
+                    return;
+                }
+                if (!this.messageForm.contactPhone) {
+                    console.log('验证失败：电话为空');
+                    this.$message.warning('请输入您的联系电话');
+                    return;
+                }
+                if (!this.captchaAnswer) {
+                    console.log('验证失败：验证码为空');
+                    this.showToast('请输入验证码', 'error');
+                    return;
+                }
+
+                console.log('验证通过，开始提交...');
+                
+                // 提交数据
+                const loading = this.$loading({
+                    lock: true,
+                    text: '正在提交...',
+                    spinner: 'el-icon-loading',
+                    background: 'rgba(0, 0, 0, 0.7)'
+                });
+
+                $axios({
+                    url: `/client/message/submit?captchaAnswer=${this.captchaAnswer}`,
+                    method: 'post',
+                    data: { ...this.messageForm }
+                }).then(res => {
+                    console.log('收到响应:', res);
+                    loading.close();
+                    if (String(res.code) === '1') {
+                        console.log('提交成功');
+                        // 先尝试使用$message
+                        try {
+                            this.$message({
+                                message: '留言提交成功！',
+                                type: 'success',
+                                duration: 3000,
+                                showClose: true
+                            });
+                        } catch(e) {
+                            console.error('$message错误:', e);
+                        }
+                        // 同时使用自定义提示作为备选
+                        this.showToast('留言提交成功！', 'success');
+                        this.resetMessageForm();
+                        this.refreshCaptcha();
+                    } else {
+                        console.log('提交失败:', res.msg);
+                        try {
+                            this.$message({
+                                message: res.msg || '提交失败',
+                                type: 'error',
+                                duration: 3000,
+                                showClose: true
+                            });
+                        } catch(e) {
+                            console.error('$message错误:', e);
+                        }
+                        this.showToast(res.msg || '提交失败', 'error');
+                        this.refreshCaptcha();
+                    }
+                }).catch(err => {
+                    console.log('请求错误:', err);
+                    loading.close();
+                    try {
+                        this.$message({
+                            message: '请求出错了：' + err,
+                            type: 'error',
+                            duration: 3000,
+                            showClose: true
+                        });
+                    } catch(e) {
+                        console.error('$message错误:', e);
+                    }
+                    this.showToast('请求出错了：' + err, 'error');
+                    this.refreshCaptcha();
+                });
+            },
+            // 重置留言表单
+            resetMessageForm() {
+                this.messageForm = {
+                    consultedProduct: '',
+                    yourCompany: '',
+                    yourName: '',
+                    contactPhone: '',
+                    contactEmail: '',
+                    province: '',
+                    detailedAddress: '',
+                    additionalNotes: ''
+                };
+                this.captchaAnswer = '';
+                this.refreshCaptcha();
             }
         }
     });

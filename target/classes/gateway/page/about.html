@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>关于我们</title>
+    <title>关于我们-上海洛钧科技有限公司</title>
     <!-- 引入样式 -->
     <link rel="stylesheet" href="../plugins/element-ui/index.css" />
     <link rel="stylesheet" href="../styles/common.css" />
     <link rel="stylesheet" href="../styles/page.css" />
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f7fa; }
         .list_right {
-            margin-left: 20px;
-            float: right;
             width: 100%;
         }
         .box_bt {
@@ -71,7 +71,7 @@
 <div id="about-app">
     <!-- 外层容器：手动控制宽度和居中 -->
     <div style="height: auto">
-        <div style="margin: 0 10% 40px;width:1200px;height: auto">
+        <div style="margin: 0 10% 40px;width:1200px;overflow: hidden">
             <div class="list_right">
                 <div class="box_bt">
                     <div class="box_right_title">关于我们</div>
@@ -83,6 +83,52 @@
                 </div>
                 
                 <div class="about-content" v-html="aboutContent">
+                </div>
+            </div>
+        </div>
+        
+        <!-- 服务优势模块 -->
+        <div class="service-section">
+            <div class="section-title">
+                <h2>服务优势</h2>
+                <p>SERVICE ADVANTAGES</p>
+                <div class="line"></div>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-price-tag" style="font-size: 60px; color: #409EFF;"></i>
+                    </div>
+                    <h3>免费报价</h3>
+                    <p>提供免费产品报价服务</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-truck" style="font-size: 60px; color: #67C23A;"></i>
+                    </div>
+                    <h3>免费送货上门</h3>
+                    <p>全国范围内免费配送</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-s-tools" style="font-size: 60px; color: #E6A23C;"></i>
+                    </div>
+                    <h3>免费安装调试</h3>
+                    <p>专业技术人员上门安装</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-data-analysis" style="font-size: 60px; color: #F56C6C;"></i>
+                    </div>
+                    <h3>免费提供称重方案</h3>
+                    <p>定制化称重解决方案</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="el-icon-service" style="font-size: 60px; color: #909399;"></i>
+                    </div>
+                    <h3>24小时售后服务</h3>
+                    <p>全天候技术支持保障</p>
                 </div>
             </div>
         </div>

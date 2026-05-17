@@ -165,6 +165,8 @@
             // 监听编辑器实例就绪事件
             editor.on('instanceReady', () => {
                 console.log('CKEditor 已就绪');
+                // 配置图片自动上传
+                setupEditorImageUpload(editor);
                 // 如果是编辑/查看模式，在编辑器就绪后加载数据
                 if (this.id) {
                     this.init();
@@ -187,10 +189,25 @@
                 })
             },
             submitForm(formName, st) {
-                // 获取富文本内容并更新到 ruleForm
+                // 处理富文本中的base64图片后再提交
                 if (CKEDITOR.instances.editor) {
-                    this.ruleForm.caseDetail = CKEDITOR.instances.editor.getData();
+                    var content = CKEDITOR.instances.editor.getData();
+                    var text = content.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '').trim();
+                    if (!text) {
+                        this.$message.error('请输入案例详情');
+                        return false;
+                    }
+                    var self = this;
+                    uploadEditorImages(content, function(processedHtml) {
+                        self.ruleForm.caseDetail = processedHtml;
+                        self.submitAfterUpload(formName, st);
+                    });
+                } else {
+                    this.$message.error('编辑器未加载，请刷新页面');
+                    return false;
                 }
+            },
+            submitAfterUpload(formName, st) {
                 this.$refs[formName].validate((valid) => {
                     if (valid) {
                         if (this.actionType === 'add') {

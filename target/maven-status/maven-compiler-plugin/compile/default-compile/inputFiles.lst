@@ -7,6 +7,7 @@ D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientContr
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\DocumentService.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\ProCategoryServiceImpl.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\UsersServiceImpl.java
+D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\mapper\AfterSalesCaseMapper.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\common\JacksonObjectMapper.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientController\ClientProductController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientController\ClientMessageController.java
@@ -15,6 +16,7 @@ D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\CarouselS
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\config\WebMvcConfig.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\mapper\MessageMapper.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\DocumentServiceImpl.java
+D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\AfterSalesCaseService.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\ProCategoryService.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\common\MyMetaObjecthandler.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\Document.java
@@ -37,6 +39,7 @@ D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientContr
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\ProductCategory.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\Product.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\Users.java
+D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\AfterSalesCaseServiceImpl.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\ProductServiceImpl.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\SystemService.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\Message.java
@@ -47,14 +50,17 @@ D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientContr
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\mapper\HonorMapper.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientController\ClientProCategoryController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\CarouselController.java
+D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\AfterSalesCase.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\MessageService.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\UsersController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\SystemController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\filter\loginCheckFilter.java
+D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\AfterSalesCaseController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\service\impl\SystemServiceImpl.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\DocumentController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\MessageController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\entity\Honor.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\HonorController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\adminController\ProCategoryController.java
+D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientController\ClientAfterSalesCaseController.java
 D:\TDUTWO\luojun_portal\src\main\java\com\itzhihao\luojun\controller\clientController\ClientHonorController.java

@@ -23,16 +23,18 @@ public class ClientDocumentController {
      * @param page
      * @param pageSize
      * @param name
+     * @param articleType
      * @return
      */
     @GetMapping("/page")
-    public R<Page> page(int page, int pageSize, String name) {
-        log.info("page = {}, pageSize = {}, name = {}", page, pageSize, name);
+    public R<Page> page(int page, int pageSize, String name, String articleType) {
+        log.info("page = {}, pageSize = {}, name = {}, articleType = {}", page, pageSize, name, articleType);
         //构造分页器
         Page pageInfo = new Page(page, pageSize);
         //构造条件构造器
         LambdaQueryWrapper<Document> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.like(StringUtils.isNotEmpty(name), Document::getArticleName, name);
+        queryWrapper.eq(StringUtils.isNotEmpty(articleType), Document::getArticleType, articleType);
         queryWrapper.eq(Document::getIsDeleted, 0);
         queryWrapper.orderByDesc(Document::getCreateTime);
         Page page1 = documentService.page(pageInfo, queryWrapper);

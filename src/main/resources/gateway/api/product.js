@@ -8,6 +8,15 @@ const getClientProductList = (params) => {
     })
 };
 
+// 获取主推产品列表
+const getRecommendedProductList = (params) => {
+    return $axios({
+        url: '/client/product/recommended',
+        method: 'get',
+        params
+    })
+};
+
 // 编辑页面反查详情接口
 const queryProductById = (id) => {
     return $axios({

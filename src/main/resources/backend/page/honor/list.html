@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>工厂管理</title>
   <!-- 引入样式 -->
   <link rel="stylesheet" href="../../plugins/element-ui/index.css" />
   <link rel="stylesheet" href="../../styles/common.css" />
@@ -16,7 +16,7 @@
     <div class="tableBar">
       <el-input
               v-model="input"
-              placeholder="请输入荣誉名称"
+              placeholder="请输入工厂名称"
               style="width: 250px"
               clearable
               @keyup.enter.native="handleQuery"
@@ -33,7 +33,7 @@
                 type="primary"
                 @click="addSetMeal('add')"
         >
-          + 新建荣誉
+          + 新建工厂
         </el-button>
       </div>
     </div>
@@ -46,9 +46,9 @@
       <el-table-column
               prop="honorName"
               align="center"
-              label="荣誉名称"
+              label="工厂名称"
       ></el-table-column>
-      <el-table-column prop="image" label="荣誉图片"  align="center">
+      <el-table-column prop="image" label="工厂图片"  align="center">
         <template slot-scope="{ row }">
           <el-image style="width: auto; height: 40px; border:none;cursor: pointer;" :src="getImage(row.honorImage)" :preview-src-list="[ `/common/download?name=${row.honorImage}` ]" >
             <div slot="error" class="image-slot">
@@ -60,7 +60,7 @@
       <el-table-column
               prop="honorDescription"
               align="center"
-              label="荣誉描述"
+              label="工厂描述"
       ></el-table-column>
       <el-table-column
               prop="clickCount"
@@ -167,20 +167,20 @@
           window.parent.menuHandle({
             id: '5',
             url: '/backend/page/honor/add.html',
-            name: '添加荣誉信息'
+            name: '添加工厂信息'
           },true)
         } else {
           window.parent.menuHandle({
             id: '5',
             url: '/backend/page/honor/add.html?id='+st,
-            name: '修改荣誉信息'
+            name: '修改工厂信息'
           },true)
         }
       },
 
       // 删除
       deleteHandle (type, id) {
-        this.$confirm('是否删除该荣誉信息?', '提示', {
+        this.$confirm('是否删除该工厂信息?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning'
@@ -191,7 +191,7 @@
           }
           editHonor(params).then(res => {
             if (res.code === 1) {
-              this.$message.success('荣誉信息删除成功！')
+              this.$message.success('工厂信息删除成功！')
               this.init();
             } else {
               this.$message.error(res.msg || '操作失败')

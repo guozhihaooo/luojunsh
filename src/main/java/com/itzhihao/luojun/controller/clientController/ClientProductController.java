@@ -36,7 +36,7 @@ public class ClientProductController {
         Page pageInfo = new Page<>(page,pageSize);
         //构造条件构造器
         LambdaQueryWrapper<Product> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.select(Product::getId,Product::getProductMainImage,Product::getProductName,Product::getProductCategoryId,Product::getProductModel,Product::getManufacturerNature,Product::getProductDetail,Product::getProStatus);
+        queryWrapper.select(Product::getId,Product::getProductMainImage,Product::getProductName,Product::getProductCategoryId,Product::getProductModel,Product::getManufacturerNature,Product::getProductDetail,Product::getProStatus,Product::getIsRecommended);
         queryWrapper.eq(Product::getIsDeleted,0);
         // 只查询已上架的产品
         queryWrapper.eq(Product::getProStatus,1);
@@ -106,6 +106,27 @@ public class ClientProductController {
             return R.error("产品不存在或已下架");
         }
         return R.success(product);
+    }
+
+    /**
+     * 查询主推产品列表
+     * @param page
+     * @param pageSize
+     * @return
+     */
+    @GetMapping("/recommended")
+    public R<Page> getRecommended(int page, int pageSize) {
+        log.info("获取主推产品, page = {}, pageSize = {}", page, pageSize);
+        Page pageInfo = new Page<>(page, pageSize);
+        LambdaQueryWrapper<Product> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.select(Product::getId, Product::getProductMainImage, Product::getProductName,
+                Product::getProductDescription, Product::getProductCategoryId, Product::getIsRecommended);
+        queryWrapper.eq(Product::getIsDeleted, 0);
+        queryWrapper.eq(Product::getProStatus, 1);
+        queryWrapper.eq(Product::getIsRecommended, 1);
+        queryWrapper.orderByDesc(Product::getCreateTime);
+        Page result = productService.page(pageInfo, queryWrapper);
+        return R.success(result);
     }
 
 

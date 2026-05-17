@@ -49,7 +49,7 @@
         ></el-table-column>
         <el-table-column label="文档类型">
           <template slot-scope="scope">
-            {{ String(scope.row.articleType) === '1' ? '新闻文档' : '技术文档' }}
+            {{ scope.row.articleType === '1' ? '新闻文档' : (scope.row.articleType === '2' ? '技术文档' : (scope.row.articleType === '3' ? '技术视频' : '未知')) }}
           </template>
         </el-table-column>
         <el-table-column

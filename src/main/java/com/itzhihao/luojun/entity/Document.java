@@ -19,6 +19,8 @@ public class Document implements Serializable {
 
     private String articleDetail;
 
+    private String videoUrl;
+
     private Integer clickCount;
 
     private Integer isDeleted;
