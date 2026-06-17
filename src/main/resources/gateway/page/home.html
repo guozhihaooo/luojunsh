@@ -22,74 +22,7 @@
             color: #333;
         }
         
-        /* 首屏Banner */
-        .hero-banner {
-            position: relative;
-            width: 100%;
-            height: 600px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .hero-banner::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
-            background-size: cover;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            color: #fff;
-        }
-        .hero-content h1 {
-            font-size: 56px;
-            font-weight: 900;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-            animation: fadeInUp 1s ease;
-        }
-        .hero-content p {
-            font-size: 24px;
-            margin-bottom: 40px;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease 0.3s both;
-        }
-        .hero-btn {
-            display: inline-block;
-            padding: 15px 50px;
-            background: #fff;
-            color: #667eea;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: all 0.3s;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-        .hero-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
+
         /* 区块标题 */
         .section-title {
             text-align: center;
@@ -143,7 +76,7 @@
             width: 100%;
             height: 200px;
             object-fit: contain;
-            background: #f8f8f8;
+            background: #fff;
         }
         .product-card .card-body {
             padding: 20px;
@@ -181,11 +114,239 @@
             transform: scale(1.05);
             box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
+
+        /* 主推产品新样式：左文右图 */
+        .rec-product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 0 auto;
+        }
+        .rec-product-card {
+            display: flex;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            cursor: pointer;
+            transition: all 0.3s;
+            height: 380px;
+            width: calc(33.33% - 34px);
+            min-width: 300px;
+            flex-shrink: 0;
+        }
+        .rec-product-card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.13);
+            transform: translateY(-3px);
+        }
+        .rec-product-info {
+            flex: 0 0 50%;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .rec-product-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin: 40px 0 10px 0;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rec-product-info .desc-wrap {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        .rec-product-info .desc-wrap p {
+            font-size: 15px;
+            color: #888;
+            line-height: 1.7;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 7;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        /* 查看详情按钮 — 与查看更多产品同款渐变 */
+        .rec-detail-btn {
+            display: inline-block;
+            margin-top: 52px;
+            padding: 5px 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+            align-self: center;
+            cursor: pointer;
+            border: none;
+        }
+        .rec-detail-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .rec-product-info .desc-wrap:hover .tooltip-box {
+            display: block;
+        }
+        .tooltip-box {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 100%;
+            background: #fff;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.7;
+            padding: 14px 18px;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            z-index: 100;
+            white-space: normal;
+            width: 300px;
+            max-height: 200px;
+            overflow-y: auto;
+            word-break: break-all;
+            pointer-events: none;
+        }
+        .rec-product-img {
+            flex: 0 0 50%;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        .rec-product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
         
+        /* 产品中心布局（分类侧栏 + 产品列表） */
+        .pro-center-wrap {
+            display: flex;
+            gap: 30px;
+            margin: 0 auto;
+            padding: 0 10% 60px;
+            background: transparent;
+        }
+        .pro-left-menu {
+            flex: 0 0 260px;
+        }
+        .pro-left-menu .title_a {
+            width: 260px;
+            height: 100px;
+            background-color: #363634;
+            text-align: center;
+            padding-top: 18px;
+        }
+        .pro-left-menu .title_a .a {
+            font-size: 24px;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .pro-left-menu .title_a .b {
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            padding-top: 6px;
+            color: #aaa;
+        }
+        .pro-left-menu .el-menu {
+            background-color: #363634;
+            border-right: none;
+        }
+        .pro-left-menu .el-menu .el-submenu__title {
+            color: #fff !important;
+            font-size: 15px;
+        }
+        .pro-left-menu .el-menu .el-menu-item {
+            color: #ddd !important;
+            font-size: 14px;
+            min-width: 260px;
+        }
+        .pro-left-menu .el-menu .el-menu-item:hover,
+        .pro-left-menu .el-menu .el-submenu__title:hover {
+            background-color: #4a4a48 !important;
+        }
+        .pro-right-list {
+            flex: 1;
+            min-width: 0;
+        }
+        .pro-right-list .pro-breadcrumb {
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #efefef;
+            font-size: 14px;
+            color: #999;
+        }
+        .pro-right-list .pro-breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .pro-right-list .pro-breadcrumb span {
+            color: #333;
+        }
+        .pro-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .pro-grid-item {
+            width: calc(25% - 19px);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .pro-grid-item:hover {
+            transform: translateY(-5px);
+        }
+        .pro-grid-item .pro-img {
+            width: 100%;
+            height: 200px;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+        .pro-grid-item .pro-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .pro-grid-item .pro-name {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pro-pagination {
+            margin-top: 30px;
+            text-align: right;
+        }
+
         /* 技术分享区块 */
         .tech-section {
             background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-            padding: 60px 10%;
+            padding: 30px 10% 60px;
         }
         .tech-content-wrapper {
             display: flex;
@@ -302,74 +463,131 @@
         /* 工厂展示 */
         .honor-section {
             background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-            padding: 0 10% 60px;
+            padding: 0 0 60px;
+            overflow: hidden;
         }
-        .honor-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .honor-card {
-            width: 280px;
-            text-align: center;
-            cursor: pointer;
-        }
-        .honor-card img {
+        .honor-scroll-wrapper {
             width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .honor-scroll-track {
+            display: flex;
+            animation: scrollRightToLeft 30s linear infinite;
+            width: max-content;
+        }
+        .honor-scroll-track:hover {
+            animation-play-state: paused;
+        }
+        .honor-scroll-track img {
             height: 200px;
+            width: auto;
             object-fit: contain;
             border: 1px solid #eee;
             border-radius: 8px;
-            margin-bottom: 15px;
-            transition: all 0.3s;
+            margin-right: 30px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            cursor: pointer;
         }
-        .honor-card:hover img {
+        .honor-scroll-track img:hover {
             transform: scale(1.05);
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
-        .honor-card h4 {
-            font-size: 16px;
-            color: #333;
+        @keyframes scrollRightToLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
         
         /* 关于我们 */
         .about-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 80px 10%;
-            color: #fff;
+            background: #fefefe;
+            padding: 30px 10% 20px;
+            color: #333;
+        }
+        .about-section .section-title {
+            padding: 0;
         }
         .about-content {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
-            align-items: center;
+            align-items: stretch;
             gap: 60px;
         }
         .about-text {
             flex: 1;
+            min-width: 0;
+            overflow-y: auto;
         }
         .about-text h2 {
             font-size: 36px;
             margin-bottom: 20px;
+            color: #333;
         }
         .about-text p {
             font-size: 16px;
             line-height: 1.8;
-            opacity: 0.9;
         }
-        .about-image {
-            flex: 1;
-            text-align: center;
-        }
-        .about-image img {
+        .about-text img {
             max-width: 100%;
             border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 20px;
         }
-        
+        .about-detail-btn {
+            display: inline-block;
+            margin-top: 52px;
+            padding: 5px 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .about-detail-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .about-image {
+            flex: 0 0 560px;
+            display: flex;
+            align-items: stretch;
+        }
+        .about-image img {
+            width: 100%;
+            height: 80%;
+            object-fit: cover;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .message-section .section-title,
+        .service-section .section-title {
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        /* 长图横幅 */
+        .long-banner {
+            width: 100%;
+            background: #f5f7fa;
+            line-height: 0;
+        }
+        .long-banner-inner {
+            margin: 0 auto;
+        }
+        .long-banner img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+
         /* 在线留言 */
         .message-section {
             background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
@@ -538,28 +756,26 @@
 </head>
 <body>
 <div id="home-app">
-    <!-- 首屏Banner -->
-    <div class="hero-banner">
-        <div class="hero-content">
-            <h1>上海洛钧科技有限公司</h1>
-            <p>专注科技创新，引领行业发展</p>
-            <a href="#" class="hero-btn" @click.prevent="goToProducts">探索我们的产品</a>
-        </div>
-    </div>
-    
+
     <!-- 主推产品 -->
-    <div class="product-section">
+    <div class="product-section" style="background: #f6f7f8;">
         <div class="section-title">
             <h2>主推产品</h2>
             <p>RECOMMENDED PRODUCTS</p>
             <div class="line"></div>
         </div>
-        <div class="product-grid">
-            <div class="product-card" v-for="(item, index) in recommendedProducts" :key="index" @click="goToProducts">
-                <img :src="item.productMainImage" :alt="item.productName">
-                <div class="card-body">
-                    <h3>{{ item.productName }}</h3>
-                    <p :title="item.productDescription">{{ item.productDescription }}</p>
+        <div class="rec-product-grid" :style="{ justifyContent: recommendedProducts.length <= 2 ? 'center' : 'flex-start' }">
+            <div class="rec-product-card" v-for="(item, index) in recommendedProducts" :key="index" @click="goToProductDetail(item)">
+                <div class="rec-product-info">
+                    <h3 :title="item.productName">{{ item.productName }}</h3>
+                    <div class="desc-wrap">
+                        <p>{{ item.productDescription }}</p>
+                        <div class="tooltip-box">{{ item.productDescription }}</div>
+                    </div>
+                    <span class="rec-detail-btn" @click.stop="goToProductDetail(item)">查看详情</span>
+                </div>
+                <div class="rec-product-img">
+                    <img :src="item.productMainImage" :alt="item.productName" loading="lazy">
                 </div>
             </div>
         </div>
@@ -569,25 +785,84 @@
     </div>
 
     <!-- 产品列表 -->
-    <div class="product-section" style="background: linear-gradient(to bottom, #f8f9fa, #e9ecef);">
-        <div class="section-title">
-            <h2>产品列表</h2>
-            <p>PRODUCT LIST</p>
-            <div class="line"></div>
+    <div class="section-title" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 10px 0% 10px; margin: 0;">
+        <h2 style="color: #fff;">产品列表</h2>
+        <p style="color: rgba(255,255,255,0.7);">PRODUCT LIST</p>
+        <div class="line" style="background: #fff; border-radius: 3px;"></div>
+    </div>
+
+    <div style="height: 50px;"></div>
+
+    <!-- 产品列表（含分类侧栏） -->
+    <div class="pro-center-wrap">
+        <!-- 左侧：分类菜单 -->
+        <div class="pro-left-menu">
+            <div class="title_a">
+                <div class="a">产品展示</div>
+                <div class="b">PRODUCT DISPLAY</div>
+            </div>
+            <el-menu
+                ref="proMenu"
+                background-color="#363634"
+                text-color="#fff"
+                active-text-color="#ffd04b"
+                menu-trigger="click"
+            >
+                <el-submenu
+                    v-for="(item, index) in proDatas"
+                    :key="index"
+                    :index="index.toString()"
+                >
+                    <template slot="title">
+                        <i class="el-icon-minus"></i>
+                        <span @click="proChickFirstLevel(item)">{{ item.categoryName }}</span>
+                    </template>
+                    <el-menu-item
+                        v-for="(child, childIndex) in item.children"
+                        :key="index + '-' + childIndex"
+                        :index="index + '-' + childIndex"
+                        @click="proChickProduct(child)"
+                    >
+                        <i class="el-icon-shopping-cart-2"></i>
+                        <span>{{ child.categoryName }}</span>
+                    </el-menu-item>
+                </el-submenu>
+            </el-menu>
         </div>
-        <div class="product-grid">
-            <div class="product-card" v-for="(item, index) in productList" :key="index" @click="goToProducts">
-                <img :src="item.productMainImage" :alt="item.productName">
-                <div class="card-body">
-                    <h3>{{ item.productName }}</h3>
-                    <p :title="item.productDescription">{{ item.productDescription }}</p>
+        <!-- 右侧：产品列表 -->
+        <div class="pro-right-list">
+            <div class="pro-breadcrumb">
+                <a href="/gateway/page/home.html">首页</a> &gt; <span>产品展示</span>
+            </div>
+            <div class="pro-grid">
+                <div class="pro-grid-item" v-for="(item, index) in proTableData" :key="index" @click="goToProducts">
+                    <div class="pro-img">
+                        <img :src="item.productMainImage" :alt="item.productName" loading="lazy">
+                    </div>
+                    <div class="pro-name">{{ item.productName }}</div>
                 </div>
             </div>
-        </div>
-        <div class="more-link">
-            <a href="#" @click.prevent="goToProducts">查看更多产品 →</a>
+            <div class="pro-pagination">
+                <el-pagination
+                    @size-change="proHandleSizeChange"
+                    @current-change="proHandleCurrentChange"
+                    :current-page="proPage"
+                    :page-sizes="[12, 24, 48, 96]"
+                    :page-size="proPageSize"
+                    layout="total, sizes, prev, pager, next, jumper"
+                    :total="proCounts">
+                </el-pagination>
+            </div>
         </div>
     </div>
+
+    <!-- 长图2 -->
+    <div class="long-banner" v-if="longImage2Url">
+        <div class="long-banner-inner">
+            <img :src="longImage2Url" alt="" loading="lazy">
+        </div>
+    </div>
+
     <!-- 技术文章 -->
     <div class="tech-section">
         <div class="section-title">
@@ -635,26 +910,40 @@
             <p>FACTORY SHOWCASE</p>
             <div class="line"></div>
         </div>
-        <div class="honor-grid">
-            <div class="honor-card" v-for="(item, index) in honors" :key="index" @click="goToHonors">
-                <img :src="item.honorImageUrl" :alt="item.honorName">
-                <h4>{{ item.honorName }}</h4>
+        <div class="honor-scroll-wrapper">
+            <div class="honor-scroll-track">
+                <img v-for="(item, index) in honors" :key="index" :src="item.honorImageUrl" :alt="item.honorName" loading="lazy" @click="goToHonors">
+                <img v-for="(item, index) in honors" :key="'dup'+index" :src="item.honorImageUrl" :alt="item.honorName" loading="lazy" @click="goToHonors">
             </div>
         </div>
         <div class="more-link">
             <a href="#" @click.prevent="goToHonors">查看更多工厂 →</a>
         </div>
     </div>
-    
+
+    <!-- 长图3 -->
+    <div class="long-banner" v-if="longImage3Url">
+        <div class="long-banner-inner">
+            <img :src="longImage3Url" alt="" loading="lazy">
+        </div>
+    </div>
+
     <!-- 关于我们 -->
     <div class="about-section">
+        <div class="section-title">
+            <h2>关于我们</h2>
+            <p>ABOUT US</p>
+            <div class="line"></div>
+        </div>
         <div class="about-content">
             <div class="about-text">
-                <h2>关于我们</h2>
                 <div v-html="aboutContent"></div>
+                <div style="text-align: center;">
+                    <span class="about-detail-btn" @click="goToAbout">查看详情</span>
+                </div>
             </div>
             <div class="about-image">
-                <img :src="companyImage" alt="公司图片">
+                <img v-if="longImage5Url" :src="longImage5Url" alt="公司图片" loading="lazy">
             </div>
         </div>
     </div>
@@ -858,6 +1147,7 @@
 <script src="../plugins/axios/axios.min.js"></script>
 <script src="../js/request.js"></script>
 <script src="../api/product.js"></script>
+<script src="../api/productCategory.js"></script>
 <script src="../api/document.js"></script>
 <script src="../api/honor.js"></script>
 <script src="../api/system.js"></script>
@@ -872,6 +1162,10 @@
             honors: [],
             aboutContent: '',
             companyImage: '',
+            longImage2Url: '',
+            longImage3Url: '',
+            longImage4Url: '',
+            longImage5Url: '',
             systemInfo: {},
             messageForm: {
                 consultedProduct: '',
@@ -885,6 +1179,14 @@
             },
             captchaAnswer: '',
             captchaUrl: '',
+            // 产品中心数据
+            proDatas: [],
+            proTableData: [],
+            proPage: 1,
+            proPageSize: 12,
+            proCounts: null,
+            proId: '',
+            parentProId: '',
             provinces: [
                 '北京市', '天津市', '上海市', '重庆市', '河北省', '山西省',
                 '辽宁省', '吉林省', '黑龙江省', '江苏省', '浙江省', '安徽省',
@@ -897,7 +1199,7 @@
         },
         created() {
             this.getRecommendedProducts();
-            this.getProductList();
+            this.proInit();
             this.getTechArticles();
             this.getTechVideos();
             this.getHonors();
@@ -915,7 +1217,7 @@
                     if (String(res.code) === '1') {
                         this.recommendedProducts = res.data.records || [];
                         for (let item of this.recommendedProducts) {
-                            item.productMainImage = `/common/download?name=${item.productMainImage}`;
+                            item.productMainImage = `/img/${item.productMainImage}`;
                         }
                     }
                 });
@@ -930,7 +1232,7 @@
                     if (String(res.code) === '1') {
                         this.productList = res.data.records || [];
                         for (let item of this.productList) {
-                            item.productMainImage = `/common/download?name=${item.productMainImage}`;
+                            item.productMainImage = `/img/thumb_${item.productMainImage}`;
                         }
                     }
                 });
@@ -971,7 +1273,7 @@
                     if (String(res.code) === '1') {
                         this.honors = res.data.records || [];
                         for (let item of this.honors) {
-                            item.honorImageUrl = `/common/download?name=${item.honorImage}`;
+                            item.honorImageUrl = `/img/thumb_${item.honorImage}`;
                         }
                     }
                 });
@@ -982,7 +1284,11 @@
                     if (String(res.code) === '1') {
                         this.systemInfo = res.data;
                         this.aboutContent = res.data.aboutUs || '';
-                        this.companyImage = res.data.hostImg ? `/common/download?name=${res.data.hostImg}` : '';
+                        this.companyImage = res.data.hostImg ? `/img/${res.data.hostImg}` : '';
+                        this.longImage2Url = res.data.longImage2 ? `/img/${res.data.longImage2}` : '';
+                        this.longImage3Url = res.data.longImage3 ? `/img/${res.data.longImage3}` : '';
+                        this.longImage4Url = res.data.longImage4 ? `/img/${res.data.longImage4}` : '';
+                        this.longImage5Url = res.data.longImage5 ? `/img/${res.data.longImage5}` : '';
                     }
                 });
             },
@@ -991,6 +1297,13 @@
                 window.parent.postMessage({
                     type: 'navigate',
                     url: 'page/product.html'
+                }, '*');
+            },
+            // 跳转到指定产品详情
+            goToProductDetail(item) {
+                window.parent.postMessage({
+                    type: 'navigate',
+                    url: 'page/product.html?id=' + item.id
                 }, '*');
             },
             // 跳转到新闻/技术文章
@@ -1005,6 +1318,12 @@
                 window.parent.postMessage({
                     type: 'navigate',
                     url: 'page/honor.html'
+                }, '*');
+            },
+            goToAbout() {
+                window.parent.postMessage({
+                    type: 'navigate',
+                    url: 'page/about.html'
                 }, '*');
             },
             // 刷新验证码
@@ -1199,6 +1518,73 @@
                 };
                 this.captchaAnswer = '';
                 this.refreshCaptcha();
+            },
+            // 产品中心：加载分类树
+            proInit() {
+                getCategoryList().then(res => {
+                    if (String(res.code) === '1') {
+                        this.proDatas = res.data || [];
+                        this.proGetPageList();
+                    }
+                }).catch(err => {
+                    console.log('获取产品分类失败:', err);
+                });
+            },
+            // 产品中心：获取产品列表
+            proGetPageList(proId, parentProId) {
+                if (proId !== undefined) this.proId = proId || '';
+                if (parentProId !== undefined) this.parentProId = parentProId || '';
+                const params = {
+                    page: this.proPage,
+                    pageSize: this.proPageSize,
+                    name: ''
+                };
+                if (this.proId) params.proId = this.proId;
+                if (this.parentProId) params.parentProId = this.parentProId;
+                getClientProductList(params).then(res => {
+                    if (String(res.code) === '1') {
+                        this.proTableData = res.data.records || [];
+                        for (let i of this.proTableData) {
+                            i.productMainImage = `/img/thumb_${i.productMainImage}`;
+                        }
+                        this.proCounts = res.data.total;
+                    }
+                }).catch(err => {
+                    console.log('获取产品列表失败:', err);
+                });
+            },
+            // 产品中心：点击一级分类
+            proChickFirstLevel(item) {
+                this.proPage = 1;
+                this.proGetPageList('', item.id);
+                this.proExpandAll();
+            },
+            // 产品中心：点击二级分类
+            proChickProduct(item) {
+                this.proPage = 1;
+                this.proGetPageList(item.id, '');
+                this.proExpandAll();
+            },
+            // 产品中心：展开所有子菜单
+            proExpandAll() {
+                this.$nextTick(() => {
+                    if (this.$refs.proMenu && this.proDatas) {
+                        this.proDatas.forEach((item, idx) => {
+                            this.$refs.proMenu.open(String(idx));
+                        });
+                    }
+                });
+            },
+            // 产品中心：切换每页条数
+            proHandleSizeChange(val) {
+                this.proPageSize = val;
+                this.proPage = 1;
+                this.proGetPageList();
+            },
+            // 产品中心：切换页码
+            proHandleCurrentChange(val) {
+                this.proPage = val;
+                this.proGetPageList();
             }
         }
     });

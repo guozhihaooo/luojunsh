@@ -36,7 +36,11 @@ public class loginCheckFilter implements Filter {
                 "/front/**",
                 "/common/**",
                 "/gateway/**",
-                "/client/**"
+                "/client/**",
+                "/img/**",
+                "/baidu_verify_codeva-LzKZ5wgU5t.html",
+                "/sitemap.xml",
+                "/"
         };
 
 

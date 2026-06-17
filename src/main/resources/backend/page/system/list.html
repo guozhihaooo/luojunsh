@@ -56,6 +56,16 @@
         .el-date-editor--daterange {
             width: 360px !important;
         }
+        .form-two-col {
+            display: flex;
+            gap: 40px;
+        }
+        .form-col-left {
+            flex: 1;
+        }
+        .form-col-right {
+            flex: 1;
+        }
     </style>
 </head>
 <body>
@@ -72,6 +82,8 @@
                         label-width="180px"
                         class="demo-ruleForm"
                 >
+                    <div class="form-two-col">
+                        <div class="form-col-left">
                     <el-form-item label="公司log图片:" class="uploadImg" prop="logImg" required>
                         <el-upload
                                 class="avatar-uploader"
@@ -114,6 +126,48 @@
                         </el-upload>
                     </el-form-item>
 
+                    <el-form-item label="长图4:" class="uploadImg" prop="longImage4" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess7"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl7" :src="imageUrl7" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="长图5:" class="uploadImg" prop="longImage5">
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess8"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl8" :src="imageUrl8" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="长图6:" class="uploadImg" prop="longImage6">
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess9"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl9" :src="imageUrl9" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
                     <el-form-item label="联系电话:" prop="contactPhone" required>
                         <el-input v-model="ruleForm.contactPhone" placeholder="请输入联系电话" maxlength="20"/>
                     </el-form-item>
@@ -133,6 +187,51 @@
                     <el-form-item label="备案号:" prop="recordNumber" required>
                         <el-input v-model="ruleForm.recordNumber" placeholder="请输入备案号" maxlength="100"/>
                     </el-form-item>
+                        </div>
+                        <div class="form-col-right">
+                    <el-form-item label="长图1:" class="uploadImg" prop="longImage1" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess4"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl4" :src="imageUrl4" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="长图2:" class="uploadImg" prop="longImage2" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess5"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl5" :src="imageUrl5" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+
+                    <el-form-item label="长图3:" class="uploadImg" prop="longImage3" required>
+                        <el-upload
+                                class="avatar-uploader"
+                                action="/common/upload"
+                                :show-file-list="false"
+                                :on-success="handleAvatarSuccess6"
+                                :on-change="onChange"
+                                ref="upload"
+                        >
+                            <img v-if="imageUrl6" :src="imageUrl6" class="avatar"></img>
+                            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                        </el-upload>
+                    </el-form-item>
+                        </div>
+                    </div>
 
                     <div class="subBox address">
                         <el-form-item>
@@ -271,6 +370,7 @@
 <script src="../../js/request.js"></script>
 <script src="../../api/system.js"></script>
 <script src="../../api/message.js"></script>
+<script src="../../js/index.js"></script>
 <!-- 引入CKEditor -->
 <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 <script>
@@ -281,6 +381,12 @@
                 imageUrl1:'',
                 imageUrl2:'',
                 imageUrl3:'',
+                imageUrl4:'',
+                imageUrl5:'',
+                imageUrl6:'',
+                imageUrl7:'',
+                imageUrl8:'',
+                imageUrl9:'',
                 input: '',
                 counts: 0,
                 page: 1,
@@ -304,6 +410,12 @@
                     copyrightInfo:'',
                     recordNumber:'',
                     aboutUs:'',
+                    longImage1:'',
+                    longImage2:'',
+                    longImage3:'',
+                    longImage4:'',
+                    longImage5:'',
+                    longImage6:'',
                 },
                 rules: {
                     logImg: [
@@ -330,6 +442,18 @@
                     ],
                     recordNumber: [
                         { required: true, message: '请输入备案号', trigger: 'blur' }
+                    ],
+                    longImage1: [
+                        { required: true, message: '请上传长图1', trigger: 'change' }
+                    ],
+                    longImage2: [
+                        { required: true, message: '请上传长图2', trigger: 'change' }
+                    ],
+                    longImage3: [
+                        { required: true, message: '请上传长图3', trigger: 'change' }
+                    ],
+                    longImage4: [
+                        { required: true, message: '请上传长图4', trigger: 'change' }
                     ]
                 }
             }
@@ -356,6 +480,12 @@
                         this.imageUrl1 = `/common/download?name=${res.data.logImg}`
                         this.imageUrl2 = `/common/download?name=${res.data.hostImg}`
                         this.imageUrl3 = `/common/download?name=${res.data.contactImg}`
+                        this.imageUrl4 = res.data.longImage1 ? `/common/download?name=${res.data.longImage1}` : ''
+                        this.imageUrl5 = res.data.longImage2 ? `/common/download?name=${res.data.longImage2}` : ''
+                        this.imageUrl6 = res.data.longImage3 ? `/common/download?name=${res.data.longImage3}` : ''
+                        this.imageUrl7 = res.data.longImage4 ? `/common/download?name=${res.data.longImage4}` : ''
+                        this.imageUrl8 = res.data.longImage5 ? `/common/download?name=${res.data.longImage5}` : ''
+                        this.imageUrl9 = res.data.longImage6 ? `/common/download?name=${res.data.longImage6}` : ''
                         CKEDITOR.instances.editor.setData(res.data.aboutUs);
                     }
                 }).catch(err => {
@@ -425,6 +555,54 @@
                 }else{
                     this.imageUrl3 = `/common/download?name=${response.data}`
                     this.ruleForm.contactImg = response.data
+                }
+            },
+            handleAvatarSuccess4 (response, file, fileList) {
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl4 = `/common/download?name=${response.data}`
+                    this.ruleForm.longImage1 = response.data
+                }
+            },
+            handleAvatarSuccess5 (response, file, fileList) {
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl5 = `/common/download?name=${response.data}`
+                    this.ruleForm.longImage2 = response.data
+                }
+            },
+            handleAvatarSuccess6 (response, file, fileList) {
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl6 = `/common/download?name=${response.data}`
+                    this.ruleForm.longImage3 = response.data
+                }
+            },
+            handleAvatarSuccess7 (response, file, fileList) {
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl7 = `/common/download?name=${response.data}`
+                    this.ruleForm.longImage4 = response.data
+                }
+            },
+            handleAvatarSuccess8 (response, file, fileList) {
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl8 = `/common/download?name=${response.data}`
+                    this.ruleForm.longImage5 = response.data
+                }
+            },
+            handleAvatarSuccess9 (response, file, fileList) {
+                if(response.code === 0 && response.msg === '未登录'){
+                    window.top.location.href = '/backend/page/login/login.html'
+                }else{
+                    this.imageUrl9 = `/common/download?name=${response.data}`
+                    this.ruleForm.longImage6 = response.data
                 }
             },
             //验证图片格式

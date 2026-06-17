@@ -31,6 +31,18 @@ public class SystemConfig implements Serializable {
 
     private String aboutUs;
 
+    private String longImage1;
+
+    private String longImage2;
+
+    private String longImage3;
+
+    private String longImage4;
+
+    private String longImage5;
+
+    private String longImage6;
+
     private Integer isDeleted;
 
     @TableField(fill = FieldFill.INSERT)

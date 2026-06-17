@@ -91,6 +91,64 @@
               overflow: hidden;
               white-space: nowrap;
           }
+        /* 左侧主推产品 */
+        .left-rec-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            padding: 10px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            width: 290px;
+            margin-top: 10px;
+        }
+        .left-rec-phone {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            color: #fff;
+            width: 290px;
+        }
+        .left-rec-item {
+            text-align: center;
+            width: 290px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+            margin-bottom: 0;
+            padding: 15px 20px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .left-rec-item:hover {
+            background: #f9f9f9;
+        }
+        .left-rec-item .left-rec-img {
+             width: 100%;
+             height: 250px;
+             border: 1px solid #dfdfdf;
+             display: table-cell;
+             text-align: center;
+             vertical-align: middle;
+             background-color: #fff;
+             margin-bottom: 10px;
+         }
+        .left-rec-item .left-rec-img img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .left-rec-item .left-rec-name {
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 10px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
         /*富文本*/
         .formatted-content {
             line-height: 1.8;
@@ -166,7 +224,7 @@
             border: 1px solid #eee;
             border-radius: 8px;
             overflow: hidden;
-            background: #fafafa;
+            background: #fff;
         }
         .product-detail-image img {
             max-width: 100%;
@@ -272,6 +330,7 @@
 
                 <!-- 菜单区域 -->
                 <el-menu
+                        ref="leftMenu"
                         class="left-menu"
                         background-color="#363634"
                         text-color="#fff"
@@ -285,12 +344,12 @@
                     >
                         <template slot="title">
                             <i class="el-icon-minus"></i>
-                            <span>{{ item.categoryName }}</span>
+                            <span @click="chickFirstLevel(item)">{{ item.categoryName }}</span>
                         </template>
                         <el-menu-item
                                 v-for="(child, childIndex) in item.children"
-                                :key="childIndex"
-                                :index="childIndex.toString()"
+                                :key="index + '-' + childIndex"
+                                :index="index + '-' + childIndex"
                                 @click="chickProduct(child)"
                         >
                             <i class="el-icon-shopping-cart-2"></i>
@@ -298,6 +357,15 @@
                         </el-menu-item>
                     </el-submenu>
                 </el-menu>
+                <!-- 左侧主推产品 -->
+                <div class="left-rec-title">洛钧主推产品</div>
+                <div class="left-rec-item" v-for="(item, index) in recProducts" :key="index" @click="chickTail(item)">
+                    <div class="left-rec-img">
+                        <img :src="item.productMainImage" :alt="item.productName" loading="lazy">
+                    </div>
+                    <div class="left-rec-name">{{ item.productName }}</div>
+                </div>
+                <div class="left-rec-phone">联系电话：{{ systemInfo.contactPhone || '获取中...' }}</div>
             </div>
             <div class="list_right" v-if="showStatus">
                 <div class="box_bt">
@@ -314,10 +382,11 @@
                         </span>
                     </div>
                 </div>
+
                 <div style="display: flex;flex-wrap: wrap;">
                     <div v-for="(item, index) in proTableData" class="img_text" @click="chickTail(item)">
 
-                        <img :src="item.productMainImage" alt="" class="img_a">
+                        <img :src="item.productMainImage" alt="" class="img_a" loading="lazy">
                         <div>{{item.productName}}</div>
                     </div>
                 </div>
@@ -326,7 +395,7 @@
                             @size-change="handleSizeChange"
                             @current-change="handleCurrentChange"
                             :current-page="currentPage"
-                            :page-sizes="[6, 18, 200, 400]"
+                            :page-sizes="[12, 24, 200, 400]"
                             :page-size="pageSize"
                             layout="total, sizes, prev, pager, next, jumper"
                             :total="counts">
@@ -458,18 +527,22 @@
             defaultOpeneds: ['1', '1-4'],
             datas:[],
             page: 1,
-            pageSize: 6,
+            pageSize: 12,
             proId:'',
+            parentProId:'', // 当前选中的一级分类ID
             keyword:'', // 搜索关键字
             counts:null,
             proTableData:{},
             currentPage:null,
             showStatus:true,
-            productName:'',//选择产品后面包屑名称
+            productName: '',//选择产品后面包屑名称
             FromProductTail:{},
             processedContent:'',
             systemInfo: {}, // 系统信息(含联系电话)
             categoryMap: {}, // 产品分类ID->名称映射
+            productId: '', // URL参数中的产品ID
+            productNameParam: '', // URL参数中的产品名称
+            recProducts: [], // 主推产品
 
         },
         created(){
@@ -478,12 +551,23 @@
             this.init();
             this.getProPageList();
             this.getSystemInfo();
+            this.getRecProducts();
         },
         mounted(){
             // 监听数据变化，通知父窗口调整高度
             this.$nextTick(() => {
                 this.notifyParentResize();
             });
+            // 如果URL有产品名称，按名称加载详情
+            if (this.productNameParam) {
+                this.$nextTick(() => {
+                    this.getProductTailByName(this.productNameParam);
+                });
+            } else if (this.productId) {
+                this.$nextTick(() => {
+                    this.getProductTailById(this.productId);
+                });
+            }
         },
         watch: {
             showStatus(newVal) {
@@ -506,10 +590,25 @@
             }
         },
         methods: {
+            // 获取主推产品
+            getRecProducts() {
+                getRecommendedProductList({ page: 1, pageSize: 4 }).then(res => {
+                    if (String(res.code) === '1') {
+                        this.recProducts = res.data.records || [];
+                        for (let item of this.recProducts) {
+                            item.productMainImage = `/img/thumb_${item.productMainImage}`;
+                        }
+                    }
+                }).catch(err => console.log('获取主推产品失败:', err));
+            },
             // 获取URL参数
             getUrlParams() {
                 const urlParams = new URLSearchParams(window.location.search);
                 this.keyword = urlParams.get('keyword') || '';
+                this.productId = urlParams.get('id') || '';
+                this.productNameParam = urlParams.get('name') || '';
+                this.parentProId = urlParams.get('parentProId') || '';
+                this.proId = urlParams.get('proId') || '';
             },
             init () {
                 //获取产品分类
@@ -531,6 +630,8 @@
                       for(let item of this.datas){
                           item.status = true;
                       }
+                      // 展开所有一级分类菜单
+                      this.expandAllSubmenus();
                       // 数据加载完成后通知父窗口
                       this.$nextTick(() => {
                           setTimeout(() => {
@@ -567,6 +668,22 @@
                     }
                 } catch (e) {
                     console.log('无法更新父窗口标题');
+                }
+            },
+            // 通知父窗口更新URL参数
+            updateParentUrl(productName) {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        const url = productName
+                            ? '?page=' + encodeURIComponent(productName)
+                            : '?page=product';
+                        window.parent.postMessage({
+                            type: 'updateUrl',
+                            url: url
+                        }, '*');
+                    }
+                } catch (e) {
+                    console.log('无法更新父窗口URL');
                 }
             },
             // 获取系统信息（含联系电话）
@@ -610,17 +727,20 @@
                     item.status = i === index ? !item.status : item.status; // 仅下标1设为false
                 });
             },
-            //获取产品列表
-            getProPageList(proId){
+            //获取产品列表（支持二级分类ID或一级分类父ID）
+            getProPageList(proId, parentProId){
+                if (proId !== undefined) this.proId = proId || '';
+                if (parentProId !== undefined) this.parentProId = parentProId || '';
                 getClientProductList({
                     page: this.page,
                     pageSize: this.pageSize,
-                    proId: proId || this.proId,
+                    proId: this.proId,
+                    parentProId: this.parentProId,
                     name: this.keyword
                 }).then(res => {
                     this.proTableData = res.data.records || [];
                     for(let i of this.proTableData){
-                        i.productMainImage = `/common/download?name=${i.productMainImage}`
+                        i.productMainImage = `/img/thumb_${i.productMainImage}`
                     }
                     this.counts = res.data.total;
                     // 数据加载完成后通知父窗口
@@ -639,7 +759,7 @@
                         console.log(res.data)
                         this.FromProductTail = res.data
                         this.FromProductTail.proStatus = String(this.FromProductTail.proStatus)
-                        this.FromProductTail.productMainImage = `/common/download?name=${res.data.productMainImage}`
+                        this.FromProductTail.productMainImage = `/img/${res.data.productMainImage}`
                         this.processedContent = this.formatRichText(this.FromProductTail.productDetail);
                         // 详情加载完成后通知父窗口
                         this.$nextTick(() => {
@@ -658,12 +778,50 @@
                 if(item){
                     this.productName = item.productName;
                     this.getProductTail(item.id);
-                    // 通知父窗口更新标题为产品名
+                    // 通知父窗口更新标题和URL
                     this.updateParentTitle(item.productName);
+                    this.updateParentUrl(item.shortName || item.productName);
                 } else {
-                    // 返回列表时恢复标题
+                    // 返回列表时恢复标题和URL
                     this.updateParentTitle('产品中心');
+                    this.updateParentUrl();
                 }
+            },
+            // 通过产品ID加载详情（URL路由直接跳转）
+            getProductTailById(id){
+                this.showStatus = false;
+                queryProductById(id).then(res => {
+                    if (String(res.code) === '1') {
+                        this.productName = res.data.productName;
+                        this.FromProductTail = res.data;
+                        this.FromProductTail.proStatus = String(this.FromProductTail.proStatus);
+                        this.FromProductTail.productMainImage = `/img/${res.data.productMainImage}`;
+                        this.processedContent = this.formatRichText(this.FromProductTail.productDetail);
+                        this.updateParentTitle(this.productName);
+                        // URL显示简称，没有简称则用全称
+                        this.updateParentUrl(res.data.shortName || this.productName);
+                    } else {
+                        this.$message.error(res.msg || '产品加载失败');
+                    }
+                });
+            },
+            // 通过产品名称加载详情（URL路由直接跳转）
+            getProductTailByName(name) {
+                this.showStatus = false;
+                queryProductByName(name).then(res => {
+                    if (String(res.code) === '1') {
+                        this.productName = res.data.productName;
+                        this.FromProductTail = res.data;
+                        this.FromProductTail.proStatus = String(this.FromProductTail.proStatus);
+                        this.FromProductTail.productMainImage = `/img/${res.data.productMainImage}`;
+                        this.processedContent = this.formatRichText(this.FromProductTail.productDetail);
+                        this.updateParentTitle(this.productName);
+                        // URL显示简称，没有简称则用全称
+                        this.updateParentUrl(res.data.shortName || this.productName);
+                    } else {
+                        this.$message.error(res.msg || '产品加载失败');
+                    }
+                });
             },
             // 过滤 HTML 标签的方法
             formatRichText(html) {
@@ -705,13 +863,36 @@
 
                 return content;
             },
-            //选择产品分类
+            // 展开所有一级分类的子菜单
+            expandAllSubmenus() {
+                this.$nextTick(() => {
+                    if (this.$refs.leftMenu && this.datas) {
+                        this.datas.forEach((item, idx) => {
+                            this.$refs.leftMenu.open(String(idx));
+                        });
+                    }
+                });
+            },
+            //点击二级分类：只显示该分类下的产品
             chickProduct(item){
-                this.keyword = ''; // 清空搜索关键字
-                this.getProPageList(item.id);
-                this.showStatus = true; // 回到列表视图
+                this.keyword = '';
+                this.getProPageList(item.id, '');
+                this.showStatus = true;
                 this.updateParentTitle('产品中心');
-                // 点击分类后延迟通知父窗口调整高度
+                this.expandAllSubmenus();
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.notifyParentResize();
+                    }, 400);
+                });
+            },
+            //点击一级分类：显示所有子分类的产品
+            chickFirstLevel(item){
+                this.keyword = '';
+                this.getProPageList('', item.id);
+                this.showStatus = true;
+                this.updateParentTitle('产品中心');
+                this.expandAllSubmenus();
                 this.$nextTick(() => {
                     setTimeout(() => {
                         this.notifyParentResize();

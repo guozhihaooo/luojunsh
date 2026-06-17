@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="baidu-site-verification" content="codeva-LzKZ5wgU5t" />
+  <meta name="360-site-verification" content="ec746aa7ae910d78af80b386fbde7ce3" />
+  <meta name="sogou_site_verification" content="zttTsnDHJw" />
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>上海洛钧科技有限公司</title>
-  <link rel="shortcut icon" href="favicon.png">
+  <meta name="description" content="上海洛钧科技有限公司主营电子地磅秤,叉车秤,轮椅秤(透析电子秤),吊秤,汽车衡,智能电子秤,钢瓶秤，便携式轴重秤称重等产品。免费提供定制称重解决方案,价格实惠,厂家直销。">
+  <title>电子地磅秤_轮椅秤_便携式轴重秤_智能电子秤-上海洛钧科技有限公司</title>
+  <link rel="shortcut icon" href="/gateway/favicon.png">
   <!-- 引入样式 -->
-  <link rel="stylesheet" href="plugins/element-ui/index.css" />
-  <link rel="stylesheet" href="styles/common.css" />
-  <link rel="stylesheet" href="styles/page.css" />
+  <link rel="stylesheet" href="/gateway/plugins/element-ui/index.css" />
+  <link rel="stylesheet" href="/gateway/styles/common.css" />
+  <link rel="stylesheet" href="/gateway/styles/page.css" />
   <!-- 智能客服样式 -->
-  <link rel="stylesheet" href="styles/customer-service.css" />
+  <link rel="stylesheet" href="/gateway/styles/customer-service.css" />
   <style>
 
     .carousel-container {
@@ -195,6 +199,36 @@
       pointer-events: none;
     }
 
+    .hot-keywords-wrapper {
+      width: 100%;
+    }
+    .hot-keywords-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hot-keywords-label {
+      font-size: 15px;
+      color: #333;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .hot-keyword-item {
+      font-size: 14px;
+      color: #000000;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .hot-keyword-item:hover {
+      color: #409eff;
+    }
+
     /* 主推产品区域 */
     .recommended-section {
       background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
@@ -245,7 +279,8 @@
     .recommended-card .card-img {
       width: 100%;
       height: 180px;
-      object-fit: cover;
+      object-fit: contain;
+      background: #fff;
       border-bottom: 1px solid #f0f0f0;
     }
     .recommended-card .card-info {
@@ -270,6 +305,101 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    /* 长图1 */
+    .long-banner {
+      width: 100%;
+      background: #f5f7fa;
+      line-height: 0;
+    }
+    .long-banner-inner {
+      margin: 0 auto;
+    }
+    .long-banner img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 品牌标语区 */
+    .brand-header {
+      width: 100%;
+      background: #fff;
+      padding: 40px 10%;
+      text-align: center;
+      line-height: 1;
+    }
+    .brand-line1 {
+      font-size: 35px;
+      color: #333333;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+    .brand-line2 {
+      font-size: 40px;
+      color: #25469b;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .brand-line3 {
+      font-size: 16px;
+      color: #999999;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* 工业模块区（参考2.png） */
+    .modules-row {
+      width: 100%;
+      background: #fff;
+      padding: 30px 5%;
+      line-height: 1;
+    }
+    .modules-row-inner {
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+    }
+    .module-card {
+      flex: 0 0 220px;
+      height: 160px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .module-card .module-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.20);
+      transition: background 0.3s ease;
+    }
+    .module-card:hover .module-overlay {
+      background: rgba(0,0,0,0.10);
+    }
+    .module-card .module-name {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      text-align: center;
+      padding: 0 10px;
+    }
+
     .recommended-badge {
       position: absolute;
       top: 12px;
@@ -284,6 +414,7 @@
     }
 
 
+
   </style>
 </head>
 <body>
@@ -294,7 +425,7 @@
       <div style="height: 150px;text-align: left;display: flex; align-items: center;">
         <div style="display: flex; align-items: center; margin-left: 5%; flex: 1;">
           <div style="margin-right: 24px;">
-            <img :src="imageUrl2" alt="" style="height: 110px; width: auto; display: block;"/>
+            <img :src="imageUrl2" alt="" style="height: 70px; width: auto; display: block;"/>
           </div>
           <div style="width: 0; height: 80px; border-left: 2px solid #bbb; margin-right: 24px;"></div>
           <div>
@@ -332,8 +463,6 @@
           <div class="nav-item" :class="{active: activeNav === 'about.html'}" @click="handleSelect('about.html')">关于我们</div>
         </div>
       </div>
-      <el-divider></el-divider>
-
       <template>
         <el-carousel :height="carouselHeight" direction="vertical" :interval="3000">
           <el-carousel-item v-for="item in imgFrom">
@@ -346,20 +475,75 @@
         </el-carousel>
       </template>
 
+      <!-- 热门关键词 -->
+      <div class="hot-keywords-wrapper" v-if="activeNav === 'home.html'">
+        <div class="hot-keywords-inner">
+          <span class="hot-keywords-label">热门关键词：</span>
+          <span
+            class="hot-keyword-item"
+            v-for="(item, index) in hotKeywords"
+            :key="index"
+            @click="clickHotKeyword(item)"
+          >{{ item.categoryName }}</span>
+        </div>
+      </div>
+
+      <!-- 品牌标语区 -->
+      <div class="brand-header" v-if="activeNav === 'home.html'">
+        <div class="brand-line1">洛钧-集科研、生产、加工、销售、安装于一体</div>
+        <div class="brand-line2">众多行业合作伙伴指定自动计量与配料系统设备供应商</div>
+        <div class="brand-line3">MANY INDUSTRY PARTNERS SPECIFY SUPPLIERS OF AUTOMATIC METERING AND BATCHING SYSTEM EQUIPMENT</div>
+      </div>
+
+      <!-- 工业模块（参考2.png） -->
+      <div class="modules-row" v-if="activeNav === 'home.html'">
+        <div class="modules-row-inner">
+          <div class="module-card" style="background-image: url(/gateway/images/img1.png); background-color: #6c7a89;">
+            <div class="module-overlay"></div>
+            <span class="module-name">运输及物流业</span>
+          </div>
+          <div class="module-card" style="background-image: url(/gateway/images/img2.jpg); background-color: #7f8c8d;">
+            <div class="module-overlay"></div>
+            <span class="module-name">食品及包装业</span>
+          </div>
+          <div class="module-card" style="background-image: url(/gateway/images/img3.jpg); background-color: #34495e;">
+            <div class="module-overlay"></div>
+            <span class="module-name">工业与化工业</span>
+          </div>
+          <div class="module-card" style="background-image: url(/gateway/images/img4.png); background-color: #5d6d7e;">
+            <div class="module-overlay"></div>
+            <span class="module-name">建筑与建材业</span>
+          </div>
+          <div class="module-card" style="background-image: url(/gateway/images/img5.png); background-color: #85929e;">
+            <div class="module-overlay"></div>
+            <span class="module-name">医药/制药业</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 长图1 -->
+      <div class="long-banner" v-if="longImage1Url && activeNav === 'home.html'">
+        <div class="long-banner-inner">
+          <img :src="longImage1Url" alt="">
+        </div>
+      </div>
+
+      <!-- 非首页时轮播图与内容间隔20px -->
+      <div style="height: 70px;" v-if="activeNav !== 'home.html'"></div>
     </el-header>
 
-
-<el-main style="background-color: #ffffff;height: auto">
+<el-main style="background-color: #ffffff;height: auto;overflow: hidden;padding: 0">
       <iframe
               id="cIframe"
               :src="iframeUrl"
               width="100%"
               frameborder="0"
+              scrolling="no"
               @load="onIframeLoad"
-              style="display: block;"
+              style="display: block; overflow: hidden;"
       ></iframe>
     </el-main>
-    <el-footer style="height: 290px;background-color: #6879e2;color: rgb(233 238 243)">
+    <el-footer style="height: 290px;background-color: #1a1a1a;color: rgb(233 238 243)">
       <div>
         <template>
           <div  class="label-footer" style="margin-top: 30px">
@@ -450,16 +634,17 @@
   </div>
 </div>
 <!-- 开发环境版本，包含了有帮助的命令行警告 -->
-<script src="plugins/vue/vue.js"></script>
+<script src="/gateway/plugins/vue/vue.js"></script>
 <!-- 引入组件库 -->
-<script src="plugins/element-ui/index.js"></script>
+<script src="/gateway/plugins/element-ui/index.js"></script>
 <!-- 引入axios -->
-<script src="plugins/axios/axios.min.js"></script>
-<script src="js/request.js"></script>
-<script src="js/customer-service.js"></script>
-<script src="./api/system.js"></script>
-<script src="./api/carousel.js"></script>
-<script src="./api/product.js"></script>
+<script src="/gateway/plugins/axios/axios.min.js"></script>
+<script src="/gateway/js/request.js"></script>
+<script src="/gateway/js/customer-service.js"></script>
+<script src="/gateway/api/system.js"></script>
+<script src="/gateway/api/carousel.js"></script>
+<script src="/gateway/api/product.js"></script>
+<script src="/gateway/api/productCategory.js"></script>
 <script>
   new Vue({
     el: '#combo-app',
@@ -478,14 +663,16 @@
         activeIndex:'home.html',
         activeNav: 'home.html',
         page: 1,
-        iframeUrl:'page/home.html',
+        iframeUrl:'/gateway/page/home.html',
         pageSize: 12,
         tableData : [],
         dishState : '',
         checkList: [],
         loading: false,
         productList: [], // 产品列表
-        showSearchResult: false // 是否显示搜索结果
+        showSearchResult: false, // 是否显示搜索结果
+        hotKeywords: [], // 热门关键词（前5个一级分类）
+        longImage1Url: '' // 长图1
       }
     },
     computed: {
@@ -494,6 +681,36 @@
 
       this.init()
       this.getImgList();
+      this.getHotKeywords();
+      // SEO路由：读取URL参数跳转到对应页面
+      const urlParams = new URLSearchParams(window.location.search);
+      const page = urlParams.get('page');
+      if (page && page !== 'home') {
+        const type = urlParams.get('articleType');
+        let navVal, iframeSrc;
+        if (page === 'product') { navVal = 'product.html'; iframeSrc = '/gateway/page/product.html'; }
+        else if (page === 'afterSales') { navVal = 'afterSales.html'; iframeSrc = '/gateway/page/afterSales.html'; }
+        else if (page === 'news') {
+          const t = type || '2';
+          navVal = t === '1' ? 'news1' : 'news2';
+          iframeSrc = '/gateway/page/news.html?articleType=' + t;
+        }
+        else if (page === 'honor') { navVal = 'honor.html'; iframeSrc = '/gateway/page/honor.html'; }
+        else if (page === 'message') { navVal = 'message.html'; iframeSrc = '/gateway/page/message.html'; }
+        else if (page === 'about') { navVal = 'about.html'; iframeSrc = '/gateway/page/about.html'; }
+        else {
+          // 未知page值 → 当作产品名称，加载产品详情
+          navVal = 'product.html';
+          iframeSrc = '/gateway/page/product.html?name=' + encodeURIComponent(page);
+        }
+        if (navVal) {
+          this.activeNav = navVal;
+          this.iframeUrl = iframeSrc;
+          // 设置标题
+          const titleMap = { product:'产品中心', afterSales:'售后服务', news:'技术文章', honor:'工厂展示', message:'在线留言', about:'关于我们' };
+          document.title = titleMap[page] ? titleMap[page] + '-上海洛钧科技有限公司' : '上海洛钧科技有限公司';
+        }
+      }
     },
     mounted() {
       // 监听子页面发送的高度调整消息
@@ -531,9 +748,10 @@
         getSystemPage(params).then(res => {
           if (String(res.code) === '1') {
             this.ruleForm = res.data;
-            this.imageUrl1 = `/common/download?name=${res.data.logImg}`
-            this.imageUrl2 = `/common/download?name=${res.data.hostImg}`
-            this.imageUrl3 = `/common/download?name=${res.data.contactImg}`
+            this.imageUrl1 = `/img/${res.data.logImg}`
+            this.imageUrl2 = `/img/${res.data.hostImg}`
+            this.imageUrl3 = `/img/${res.data.contactImg}`
+            this.longImage1Url = res.data.longImage1 ? `/img/${res.data.longImage1}` : ''
           }
         }).catch(err => {
           this.$message.error('请求出错了：' + err)
@@ -543,7 +761,7 @@
         getlist().then(res => {
           this.imgFrom = res.data;
           for(let item of this.imgFrom){
-            item.carouselImage = `/common/download?name=${item.carouselImage}`
+            item.carouselImage = `/img/${item.carouselImage}`
           }
           // 预加载第一张图获取自然宽高比
           if (this.imgFrom.length > 0) {
@@ -601,9 +819,30 @@
         if (event.data && event.data.type === 'updateTitle') {
           document.title = event.data.title + '-上海洛钧科技有限公司';
         }
+        // 处理子页面URL更新（产品详情）
+        if (event.data && event.data.type === 'updateUrl') {
+          history.replaceState(null, '', event.data.url);
+        }
         // 处理子页面导航请求
         if (event.data && event.data.type === 'navigate') {
-          this.iframeUrl = event.data.url;
+          this.iframeUrl = event.data.url.startsWith('/') ? event.data.url : '/gateway/' + event.data.url;
+          // 同步更新 activeNav 以控制首页专属模块显隐
+          const url = event.data.url || '';
+          if (url.includes('product.html')) {
+            this.activeNav = 'product.html';
+          } else if (url.includes('afterSales.html')) {
+            this.activeNav = 'afterSales.html';
+          } else if (url.includes('honor.html')) {
+            this.activeNav = 'honor.html';
+          } else if (url.includes('message.html')) {
+            this.activeNav = 'message.html';
+          } else if (url.includes('about.html')) {
+            this.activeNav = 'about.html';
+          } else if (url.includes('news.html')) {
+            this.activeNav = url.includes('articleType=2') ? 'news2' : 'news1';
+          } else {
+            this.activeNav = 'home.html';
+          }
           setTimeout(() => {
             this.startHeightCheck();
           }, 500);
@@ -625,7 +864,7 @@
       //   })
       // },
       getImage (image) {
-        return `/common/download?name=${image}`
+        return `/img/${image}`
       },
       handleQuery() {
         if (this.input && this.input.trim()) {
@@ -656,11 +895,11 @@
             // 处理图片路径
             for(let item of this.productList) {
               if (item.productMainImage) {
-                item.productMainImage = `/common/download?name=${item.productMainImage}`;
+                item.productMainImage = `/img/thumb_${item.productMainImage}`;
               }
             }
             // 切换到产品中心页面展示搜索结果
-            this.iframeUrl = 'page/product.html?keyword=' + encodeURIComponent(this.input.trim());
+            this.iframeUrl = '/gateway/page/product.html?keyword=' + encodeURIComponent(this.input.trim());
             setTimeout(() => {
               this.startHeightCheck();
             }, 500);
@@ -672,6 +911,26 @@
         });
       },
 
+      // 获取热门关键词（一级分类按sortValue降序前五）
+      getHotKeywords() {
+        getSelectList(1).then(res => {
+          if (String(res.code) === '1' && res.data) {
+            this.hotKeywords = res.data.slice(0, 5);
+          }
+        }).catch(err => {
+          console.log('获取热门关键词失败:', err);
+        });
+      },
+      // 点击热门关键词跳转到产品中心并筛选分类
+      clickHotKeyword(item) {
+        this.activeNav = 'product.html';
+        this.iframeUrl = '/gateway/page/product.html?parentProId=' + item.id;
+        document.title = '产品中心-上海洛钧科技有限公司';
+        history.replaceState(null, '', '?page=product');
+        setTimeout(() => {
+          this.startHeightCheck();
+        }, 500);
+      },
       // 删除
       deleteHandle (type, id) {
         this.$confirm('是否删除该文档?', '提示', {
@@ -703,7 +962,7 @@
       //导航栏选择页面
       handleSelect(val){
         this.activeNav = val.includes('?') ? (val.includes('articleType=1') ? 'news1' : 'news2') : val;
-        this.iframeUrl = 'page/' + val;
+        this.iframeUrl = '/gateway/page/' + val;
         // 根据导航页面设置浏览器标题
         const titleMap = {
           'product.html': '产品中心',
@@ -716,6 +975,14 @@
         const matchedKey = Object.keys(titleMap).find(k => val.includes(k));
         const pageName = matchedKey ? titleMap[matchedKey] : '';
         document.title = pageName ? pageName + '-上海洛钧科技有限公司' : '上海洛钧科技有限公司';
+        // 更新浏览器URL参数（SEO）
+        if (val.includes('articleType=2')) {
+          history.replaceState(null, '', '?page=news&articleType=2');
+        } else if (val.includes('articleType=1')) {
+          history.replaceState(null, '', '?page=news&articleType=1');
+        } else {
+          history.replaceState(null, '', '?page=' + val.replace('.html', ''));
+        }
         // 切换页面后启动高度检查
         setTimeout(() => {
           this.startHeightCheck();

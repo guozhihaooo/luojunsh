@@ -13390,9 +13390,9 @@ input[type="number"] {
 
 /* 服务优势区块 - 所有页面通用 */
 .service-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #ffffff;
   padding: 60px 10%;
-  color: #fff;
+  color: #333;
   position: relative;
   overflow: hidden;
   clear: both;
@@ -13406,7 +13406,7 @@ input[type="number"] {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #ffffff;
   z-index: 0;
 }
 .service-section > * {
@@ -13420,7 +13420,7 @@ input[type="number"] {
   z-index: 1;
 }
 .service-section .section-title h2 {
-  color: #fff;
+  color: #333;
   font-size: 32px;
   font-weight: bold;
   margin-bottom: 10px;
@@ -13428,7 +13428,7 @@ input[type="number"] {
   z-index: 1;
 }
 .service-section .section-title p {
-  color: rgba(255,255,255,0.8);
+  color: #666;
   font-size: 14px;
   letter-spacing: 2px;
   position: relative;
@@ -13437,7 +13437,7 @@ input[type="number"] {
 .service-section .section-title .line {
   width: 60px;
   height: 3px;
-  background-color: rgba(255,255,255,0.5);
+  background-color: #409eff;
   margin: 15px auto 0;
   border-radius: 2px;
   position: relative;
@@ -13454,22 +13454,20 @@ input[type="number"] {
 }
 .service-card {
   flex: 1;
-  background: rgba(255,255,255,0.15);
+  background: linear-gradient(135deg, #667eea, #764ba2);
   border-radius: 15px;
   padding: 35px 20px;
   text-align: center;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
   transition: all 0.3s ease;
   cursor: pointer;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid transparent;
   position: relative;
   z-index: 1;
 }
 .service-card:hover {
   transform: translateY(-10px);
-  background: rgba(255,255,255,0.25);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
 }
 .service-icon {
   width: 100px;
